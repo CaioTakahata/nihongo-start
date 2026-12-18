@@ -308,8 +308,6 @@ export function levelTrailView(lv, tabsHtml, srsHtml) {
   const done = (i) => (getTrailBest(key(lv, i)) || 0) >= 70
   const doneN = ph.filter((_, i) => done(i)).length
   const next = ph.findIndex((_, i) => !done(i))
-  // Em ordem, como no N5: libera a fase quando a anterior tem ★.
-  const isOpen = (i) => i === 0 || done(i) || done(i - 1)
   const openSecs = state.trailOpenSecs || {}
   const items = (sec) => ph.map((p, i) => ({ p, i })).filter(({ p }) => p.type === sec.type)
 
@@ -325,8 +323,7 @@ export function levelTrailView(lv, tabsHtml, srsHtml) {
       .map(({ p, i }) => {
         const best = getTrailBest(key(lv, i))
         const sub = [preview(p), best != null ? `${tx('melhor', 'best')}: ${best}%` : ''].filter(Boolean).join(' · ')
-        const open = isOpen(i)
-        return `<button type="button" class="trail-item" ${open ? `onclick="ltStart('${lv}',${i})"` : 'disabled style="opacity:.5"'}><span class="num">${i + 1}</span><span style="font-size:1.35rem;min-width:32px;text-align:center">${done(i) ? '⭐' : !open ? '🔒' : p.review ? '🔁' : s.e}</span><span><b>${tx(p.t, p.tEn || p.t)}</b><br><small style="color:var(--mu)">${sub}</small></span></button>`
+        return `<button type="button" class="trail-item" onclick="ltStart('${lv}',${i})"><span class="num">${i + 1}</span><span style="font-size:1.35rem;min-width:32px;text-align:center">${done(i) ? '⭐' : p.review ? '🔁' : s.e}</span><span><b>${tx(p.t, p.tEn || p.t)}</b><br><small style="color:var(--mu)">${sub}</small></span></button>`
       })
       .join('')
     return `<div class="trail-sec${openSecs[s.id] ? ' open' : ''}" data-sec="${s.id}" style="--sec:${s.color}"><button type="button" class="trail-sec-hd" data-trail-sec="${s.id}"><span style="font-size:1.4rem;color:var(--sec)">${s.e}</span><span><b>${tx(s.t, s.tEn || s.t)}</b><br><small style="color:var(--mu)">${l.filter(({ i }) => done(i)).length}/${l.length} ${tx('concluídas', 'done')} · ${tx(s.d, s.dEn)}</small></span><span class="chev">▸</span></button><div class="trail-sec-bd">${body}</div></div>`
@@ -341,7 +338,7 @@ export function levelTrailView(lv, tabsHtml, srsHtml) {
   return `<div class="panel" style="text-align:left">
     <p style="margin:0 0 10px">${tabsHtml}</p>
     <b>${tx('Trilha', 'Path')} ${lv.toUpperCase()}</b>
-    <p class="sub">${doneN}/${ph.length} ${tx('fases', 'stages')} ★ · ${total} kanji${C ? ` · ${C.vocab.length} ${tx('palavras', 'words')} · ${C.grammar.length} ${tx('pontos de gramática', 'grammar points')}` : ''} (${FURI.areas}). ${tx('Siga em ordem: cada fase libera quando a anterior tem ★ (70%). A cada 6 fases vem uma 🎯 Prática que mistura o que você já estudou.', 'Go in order: each stage unlocks when the previous one has ★ (70%). Every 6 stages there is a 🎯 Practice mixing what you already studied.')}</p>
+    <p class="sub">${doneN}/${ph.length} ${tx('fases', 'stages')} ★ · ${total} kanji${C ? ` · ${C.vocab.length} ${tx('palavras', 'words')} · ${C.grammar.length} ${tx('pontos de gramática', 'grammar points')}` : ''} (${FURI.areas}). ${tx('Recomendado: seguir em ordem pelo botão Continuar. A cada 6 fases vem uma 🎯 Prática que mistura o que você já estudou. Todas as fases ficam abertas.', 'Recommended: go in order with Continue. Every 6 stages there is a 🎯 Practice mixing what you already studied. All stages stay open.')}</p>
     ${srsHtml}
     ${cont}
     ${home}
