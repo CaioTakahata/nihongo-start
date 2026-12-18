@@ -2,7 +2,7 @@ import { LS, PQ, GQ, LQ, RQ } from '../../data/index.js'
 import { requiresSatisfied, pickWithRepeat } from '../../data/known-lexemes.js'
 import { say } from '../audio.js'
 import { saveResume, clearResume, getResume } from '../progress.js'
-import { state, hooks, render, sh, uq, xp } from '../state.js'
+import { state, hooks, render, sh, uq, xp, tx } from '../state.js'
 import { srsAdd, srsDue, srsGrade, srsKey, srsStats } from '../srs.js'
 
 const MODES = 'vlkpgm'
@@ -23,7 +23,7 @@ export function mkV(a, b, lis, n) {
       const ot = pool.filter((x) => x[2] !== r[2] && x[0] !== r[0])
       if (lis)
         return Q(
-          '🔊 Ouça e escolha',
+          tx('🔊 Ouça e escolha', '🔊 Listen and choose'),
           r[0],
           uq(sh(ot).map((x) => x[0])).slice(0, 3),
           r[0] + ' (' + r[1] + ') = ' + r[2],
@@ -106,7 +106,7 @@ export const mkS = (n, known = null) => {
   return picked.map((item) => {
     const s = choukaiLine(item)
     const [j, a, w] = s.split('|')
-    return Q('🔊 O que você ouviu?', a, w.split(','), j + ' = ' + a, j)
+    return Q(tx('🔊 O que você ouviu?', '🔊 What did you hear?'), a, w.split(','), j + ' = ' + a, j)
   })
 }
 
@@ -122,7 +122,7 @@ export const mkR = (n, known = null) => {
       `<span style="display:block;font-size:1.05rem;text-align:left;line-height:1.7;margin-bottom:8px">${r.text}</span><b style="font-size:1rem">${r.q}</b>`,
       r.a,
       String(r.w).split(','),
-      'Resposta: ' + r.a,
+      tx('Resposta: ', 'Answer: ') + r.a,
     )
   })
 }
@@ -154,13 +154,13 @@ function buildExList(i) {
   ])
 }
 
-const EX_LABELS = [
-  '語彙 Vocabulário',
-  '聴解 Ouvir',
+const EX_LABELS = () => [
+  tx('語彙 Vocabulário', '語彙 Vocabulary'),
+  tx('聴解 Ouvir', '聴解 Listening'),
   '漢字 Kanji',
-  'は Partículas',
-  '文法 Gramática',
-  'Simulado misto',
+  tx('は Partículas', 'は Particles'),
+  tx('文法 Gramática', '文法 Grammar'),
+  tx('Simulado misto', 'Mixed mock exam'),
 ]
 
 const SRS_SESSION = 20
@@ -180,12 +180,12 @@ export function srsStart() {
 export function srsCardHtml() {
   const { due, total, learned } = srsStats()
   if (!total) {
-    return `<div class="srs-card"><b>🔁 Revisão espaçada</b><p class="sub" style="margin:4px 0 0">Cada questão que você errar volta aqui em 1, 3, 7, 14 e 30 dias até fixar.</p></div>`
+    return `<div class="srs-card"><b>🔁 ${tx('Revisão espaçada', 'Spaced review')}</b><p class="sub" style="margin:4px 0 0">${tx('Cada questão que você errar volta aqui em 1, 3, 7, 14 e 30 dias até fixar.', 'Every question you miss comes back here after 1, 3, 7, 14 and 30 days until it sticks.')}</p></div>`
   }
-  return `<div class="srs-card"><b>🔁 Revisão de hoje</b><p class="sub" style="margin:4px 0 8px">${due} para revisar · ${learned}/${total} fixados</p>${
+  return `<div class="srs-card"><b>🔁 ${tx('Revisão de hoje', "Today's review")}</b><p class="sub" style="margin:4px 0 8px">${due} ${tx('para revisar', 'to review')} · ${learned}/${total} ${tx('fixados', 'learned')}</p>${
     due
-      ? `<button type="button" onclick="srsStart()" style="background:var(--ac);color:#fff">▶ Revisar ${Math.min(due, SRS_SESSION)}</button>`
-      : '<span class="sub">Tudo em dia ✓ Volte amanhã.</span>'
+      ? `<button type="button" onclick="srsStart()" style="background:var(--ac);color:#fff">▶ ${tx('Revisar', 'Review')} ${Math.min(due, SRS_SESSION)}</button>`
+      : `<span class="sub">${tx('Tudo em dia ✓ Volte amanhã.', 'All caught up ✓ Come back tomorrow.')}</span>`
   }</div>`
 }
 
@@ -282,18 +282,18 @@ export function exView() {
     const resume = getResume()
     let cont = ''
     if (resume && resume.kind === 'exercises' && resume.exMi != null) {
-      const label = EX_LABELS[resume.exMi] || 'exercício'
-      cont = `<div style="margin:0 0 12px;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)"><b>Continuar de onde parou</b><p class="sub" style="margin:4px 0 8px">${label} · questão ${(resume.qIndex || 0) + 1}</p><button type="button" onclick="exContinue()" style="background:var(--ac);color:#fff">▶ Continuar</button></div>`
+      const label = EX_LABELS()[resume.exMi] || tx('exercício', 'exercise')
+      cont = `<div style="margin:0 0 12px;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)"><b>${tx('Continuar de onde parou', 'Continue where you left off')}</b><p class="sub" style="margin:4px 0 8px">${label} · ${tx('questão', 'question')} ${(resume.qIndex || 0) + 1}</p><button type="button" onclick="exContinue()" style="background:var(--ac);color:#fff">▶ ${tx('Continuar', 'Continue')}</button></div>`
     }
     return (
-      `<div class='panel' style='${st}'><b>Exercícios N5</b><p class='sub'>Escolha um tipo de prática. Cada sessão tem 15 questões (o simulado misto tem 30). Progresso e XP ficam salvos neste navegador. +XP a cada acerto.</p>${srsCardHtml()}${cont}` +
+      `<div class='panel' style='${st}'><b>${tx('Exercícios N5', 'N5 Exercises')}</b><p class='sub'>${tx('Escolha um tipo de prática. Cada sessão tem 15 questões (o simulado misto tem 30). Progresso e XP ficam salvos neste navegador. +XP a cada acerto.', 'Pick a practice type. Each session has 15 questions (the mixed mock exam has 30). Progress and XP are saved in this browser. +XP for each correct answer.')}</p>${srsCardHtml()}${cont}` +
       [
-        '語彙 Vocabulário N5 (15)',
-        '聴解 Ouvir e escolher (15)',
-        '漢字 Kanji: significado (15)',
-        'は Partículas (15)',
-        '文法 Gramática N5 (15)',
-        '🎯 Simulado misto (30)',
+        tx('語彙 Vocabulário N5 (15)', '語彙 N5 Vocabulary (15)'),
+        tx('聴解 Ouvir e escolher (15)', '聴解 Listen and choose (15)'),
+        tx('漢字 Kanji: significado (15)', '漢字 Kanji: meaning (15)'),
+        tx('は Partículas (15)', 'は Particles (15)'),
+        tx('文法 Gramática N5 (15)', '文法 N5 Grammar (15)'),
+        tx('🎯 Simulado misto (30)', '🎯 Mixed mock exam (30)'),
       ]
         .map(
           (x, i) =>
@@ -305,11 +305,11 @@ export function exView() {
   }
   if (ex.i >= ex.l.length)
     return (
-      `<div class='panel' style='${st}'><h2 style='margin:0 0 8px'>Resultado: ${ex.s}/${ex.l.length}</h2>${
-        ex.w.length ? '<b>Para revisar:</b>' : '<p>Perfeito! 🎉</p>'
+      `<div class='panel' style='${st}'><h2 style='margin:0 0 8px'>${tx('Resultado', 'Result')}: ${ex.s}/${ex.l.length}</h2>${
+        ex.w.length ? `<b>${tx('Para revisar:', 'To review:')}</b>` : `<p>${tx('Perfeito! 🎉', 'Perfect! 🎉')}</p>`
       }` +
       ex.w.map((q) => `<p>${q.q} → <b>${q.a}</b><br><small>${q.e}</small></p>`).join('') +
-      `${ex.srs ? (srsStats().due ? `<button onclick='srsStart()'>Revisar mais</button>` : '') : `<button onclick='exStart(${ex.mi})'>Refazer</button>`} <button onclick='exQuit()'>Menu</button></div>`
+      `${ex.srs ? (srsStats().due ? `<button onclick='srsStart()'>${tx('Revisar mais', 'Review more')}</button>` : '') : `<button onclick='exStart(${ex.mi})'>${tx('Refazer', 'Redo')}</button>`} <button onclick='exQuit()'>Menu</button></div>`
     )
   const q = ex.l[ex.i]
   const pct = Math.round((100 * ex.i) / Math.max(1, ex.l.length))
@@ -339,9 +339,9 @@ export function exView() {
       <div class="duo-footer ${footClass}">
         ${
           ex.a
-            ? `<p class="duo-feedback"><b>${answeredOk ? 'Correto!' : 'Quase…'}</b> ${q.e}</p>
-               <button type="button" class="duo-cta" onclick="exNext()">${ex.i + 1 < ex.l.length ? 'CONTINUAR' : 'VER RESULTADO'}</button>`
-            : `<p class="sub" style="text-align:center;margin:0">Escolha a resposta</p>`
+            ? `<p class="duo-feedback"><b>${answeredOk ? tx('Correto!', 'Correct!') : tx('Quase…', 'Not quite…')}</b> ${q.e}</p>
+               <button type="button" class="duo-cta" onclick="exNext()">${ex.i + 1 < ex.l.length ? tx('CONTINUAR', 'CONTINUE') : tx('VER RESULTADO', 'SEE RESULT')}</button>`
+            : `<p class="sub" style="text-align:center;margin:0">${tx('Escolha a resposta', 'Choose the answer')}</p>`
         }
       </div>
     </div>`

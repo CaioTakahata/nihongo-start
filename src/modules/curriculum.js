@@ -15,7 +15,7 @@ import {
   saveResume,
   addXp,
 } from './progress.js'
-import { state } from './state.js'
+import { state, tx } from './state.js'
 import { FURI } from './furigana.js'
 
 const lessonsByLevel = {
@@ -104,15 +104,15 @@ function phaseSection(p) {
 }
 
 const TRAIL_SECS = [
-  { id: 'hira', e: 'あ', t: 'Hiragana', d: 'Linhas + dakuten', color: '#5b9fd4' },
-  { id: 'kata', e: 'ア', t: 'Katakana', d: 'Linhas + palavras estrangeiras', color: '#5ecf98' },
-  { id: 'joshi', e: 'は', t: FURI.joshi, d: 'は ・ が ・ か ・ montar frases', color: '#f0a060' },
-  { id: 'goi', e: '語', t: FURI.goi, d: 'Estudar palavras → exercício', color: '#e0a04a' },
-  { id: 'bunpou', e: '文', t: FURI.bunpou, d: 'Estudar regras → exercício', color: '#c97bdb' },
-  { id: 'choukai', e: '聴', t: FURI.choukai, d: 'Revisar → ouvir', color: '#4db8c4' },
-  { id: 'dokkai', e: '読', t: FURI.dokkai, d: 'Revisar → ler', color: '#e07a6a' },
-  { id: 'kanji', e: '漢', t: FURI.kanji, d: 'Traços → leituras → exercícios', color: '#d45b6a' },
-  { id: 'sim', e: '🏆', t: 'Simulados', d: 'Revisão → prova', color: '#d4a84b' },
+  { id: 'hira', e: 'あ', t: 'Hiragana', d: 'Linhas + dakuten', dEn: 'Rows + dakuten', color: '#5b9fd4' },
+  { id: 'kata', e: 'ア', t: 'Katakana', d: 'Linhas + palavras estrangeiras', dEn: 'Rows + loanwords', color: '#5ecf98' },
+  { id: 'joshi', e: 'は', get t() { return FURI.joshi }, d: 'は ・ が ・ か ・ montar frases', dEn: 'は ・ が ・ か ・ build sentences', color: '#f0a060' },
+  { id: 'goi', e: '語', get t() { return FURI.goi }, d: 'Estudar palavras → exercício', dEn: 'Study words → exercise', color: '#e0a04a' },
+  { id: 'bunpou', e: '文', get t() { return FURI.bunpou }, d: 'Estudar regras → exercício', dEn: 'Study rules → exercise', color: '#c97bdb' },
+  { id: 'choukai', e: '聴', get t() { return FURI.choukai }, d: 'Revisar → ouvir', dEn: 'Review → listen', color: '#4db8c4' },
+  { id: 'dokkai', e: '読', get t() { return FURI.dokkai }, d: 'Revisar → ler', dEn: 'Review → read', color: '#e07a6a' },
+  { id: 'kanji', e: '漢', get t() { return FURI.kanji }, d: 'Traços → leituras → exercícios', dEn: 'Strokes → readings → exercises', color: '#d45b6a' },
+  { id: 'sim', e: '🏆', t: 'Simulados', tEn: 'Mock exams', d: 'Revisão → prova', dEn: 'Review → exam', color: '#d4a84b' },
 ]
 
 export function trailListView(levelId) {
@@ -127,11 +127,11 @@ export function trailListView(levelId) {
     const p = phases[resume.phase]
     const qLabel =
       resume.kind === 'learn'
-        ? 'tela de aprendizado'
-        : `questão ${(resume.qIndex || 0) + 1}`
-    cont = `<div style="margin:0 0 12px;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)"><b>Continuar de onde parou</b><p class="sub" style="margin:4px 0 8px">Fase ${(resume.phase || 0) + 1}${p ? `: ${p.t}` : ''} · ${qLabel}</p><button type="button" onclick="trContinue()" style="background:var(--ac);color:#fff">▶ Continuar</button></div>`
+        ? tx('tela de aprendizado', 'study screen')
+        : `${tx('questão', 'question')} ${(resume.qIndex || 0) + 1}`
+    cont = `<div style="margin:0 0 12px;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)"><b>${tx('Continuar de onde parou', 'Continue where you left off')}</b><p class="sub" style="margin:4px 0 8px">${tx('Fase', 'Stage')} ${(resume.phase || 0) + 1}${p ? `: ${p.t}` : ''} · ${qLabel}</p><button type="button" onclick="trContinue()" style="background:var(--ac);color:#fff">▶ ${tx('Continuar', 'Continue')}</button></div>`
   } else if (nxt != null) {
-    cont = `<p style="margin:0 0 10px"><button type="button" data-phase="${nxt}" style="background:var(--ac);color:#fff">▶ Continuar fase ${nxt + 1}</button></p>`
+    cont = `<p style="margin:0 0 10px"><button type="button" data-phase="${nxt}" style="background:var(--ac);color:#fff">▶ ${tx('Continuar fase', 'Continue stage')} ${nxt + 1}</button></p>`
   }
   const doneN = phases.filter((_, i) => isPhaseDone(i)).length
   const openSecs = state.trailOpenSecs || {}
@@ -144,7 +144,7 @@ export function trailListView(levelId) {
   const home = `<div class="home-grid">${TRAIL_SECS.map((s) => {
     const items = buckets[s.id] || []
     const done = items.filter(({ i }) => isPhaseDone(i)).length
-    return `<button type="button" class="home-tile" data-trail-jump="${s.id}" style="--sec:${s.color}"><span class="big-ico">${s.e}</span><b>${s.t}</b><span>${done}/${items.length} ★ · ${s.d}</span></button>`
+    return `<button type="button" class="home-tile" data-trail-jump="${s.id}" style="--sec:${s.color}"><span class="big-ico">${s.e}</span><b>${tx(s.t, s.tEn || s.t)}</b><span>${done}/${items.length} ★ · ${tx(s.d, s.dEn)}</span></button>`
   }).join('')}</div>`
 
   const secs = TRAIL_SECS.map((s) => {
@@ -157,14 +157,14 @@ export function trailListView(levelId) {
         const donePh = isPhaseDone(i)
         const open = isPhaseOpen(i)
         const best = getTrailBest(i)
-        const bestTxt = best != null ? ` · melhor: ${best}%` : ''
+        const bestTxt = best != null ? ` · ${tx('melhor', 'best')}: ${best}%` : ''
         return `<button ${open ? '' : 'disabled'} class="trail-item" data-phase="${i}" style="${open ? '' : 'opacity:.5'}"><span class="num">${i + 1}</span><span style="font-size:1.35rem;min-width:32px;text-align:center">${donePh ? '⭐' : open ? p.e : '🔒'}</span><span><b>${p.t.replace(/^Hiragana:\s*|^Katakana:\s*/, '')}</b><br><small style="color:var(--mu)">${p.d}${bestTxt}</small></span></button>`
       })
       .join('')
-    return `<div class="trail-sec${isOpen ? ' open' : ''}" data-sec="${s.id}" style="--sec:${s.color}"><button type="button" class="trail-sec-hd" data-trail-sec="${s.id}"><span style="font-size:1.4rem;color:var(--sec)">${s.e}</span><span><b>${s.t}</b><br><small style="color:var(--mu)">${done}/${items.length} concluídas · ${s.d}</small></span><span class="chev">▸</span></button><div class="trail-sec-bd">${body}</div></div>`
+    return `<div class="trail-sec${isOpen ? ' open' : ''}" data-sec="${s.id}" style="--sec:${s.color}"><button type="button" class="trail-sec-hd" data-trail-sec="${s.id}"><span style="font-size:1.4rem;color:var(--sec)">${s.e}</span><span><b>${tx(s.t, s.tEn || s.t)}</b><br><small style="color:var(--mu)">${done}/${items.length} ${tx('concluídas', 'done')} · ${tx(s.d, s.dEn)}</small></span><span class="chev">▸</span></button><div class="trail-sec-bd">${body}</div></div>`
   }).join('')
 
-  return `<div class="panel" style="text-align:left"><p style="margin:0 0 10px">${levelTabsHtml(levelId)}</p><b>Trilha ${levelId.toUpperCase()}</b><p class="sub">${doneN}/${phases.length} fases ★ · caminho principal do N5 (${FURI.areas}). Em cada fase: estudar o conteúdo e depois fazer o exercício.</p>${srsCardHtml()}${cont}${home}${secs}</div>`
+  return `<div class="panel" style="text-align:left"><p style="margin:0 0 10px">${levelTabsHtml(levelId)}</p><b>${tx('Trilha', 'Path')} ${levelId.toUpperCase()}</b><p class="sub">${doneN}/${phases.length} ${tx('fases', 'stages')} ★ · ${tx(`caminho principal do N5 (${FURI.areas}). Em cada fase: estudar o conteúdo e depois fazer o exercício.`, `main N5 path (${FURI.areas}). In each stage: study the content, then do the exercise. Lesson content is in Portuguese for now.`)}</p>${srsCardHtml()}${cont}${home}${secs}</div>`
 }
 
 export function levelTabsHtml(selected = 'n5') {

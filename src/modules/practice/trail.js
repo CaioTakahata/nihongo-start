@@ -23,7 +23,7 @@ import {
   setTrailBest,
   xpOnce,
 } from '../progress.js'
-import { state, hooks, render, sh, uq } from '../state.js'
+import { state, hooks, render, sh, uq, tx } from '../state.js'
 import { Q, exView, mkG, mkGs, mkPs, mkR, mkS, mkV } from './exercises.js'
 import { kMode, kOpen } from './kanji.js'
 import { kwOpen } from './writing.js'
@@ -93,7 +93,7 @@ export function kanaQ(g, pack = KG) {
       k,
     )
   const qb = (k) => Q(KR[k], k, wr(k, cum), KR[k] + ' = ' + k)
-  const qc = (k) => Q('🔊 Qual caractere você ouviu?', k, wr(k, cum), KR[k] + ' = ' + k, k)
+  const qc = (k) => Q(tx('🔊 Qual caractere você ouviu?', '🔊 Which character did you hear?'), k, wr(k, cum), KR[k] + ' = ' + k, k)
   /** Palavra → significado (as mesmas da tela “Palavras”). */
   const qw = (w) =>
     Q(
@@ -118,7 +118,7 @@ export function kanaQ(g, pack = KG) {
   /** Ouvir a palavra. */
   const qwListen = (w) =>
     Q(
-      '🔊 Qual palavra você ouviu?',
+      tx('🔊 Qual palavra você ouviu?', '🔊 Which word did you hear?'),
       w[0],
       wr(
         w[0],
@@ -351,8 +351,8 @@ export function learnKanjiView(learnI) {
         <div class="klearn-meta"><b>${row.pt || '—'}</b><small>${reading || ''}</small></div>
         <div class="klearn-actions">
           <button type="button" data-say="${encodeURIComponent(row.c)}">🔊</button>
-          <button type="button" data-klearn-stroke="${encodeURIComponent(row.c)}" data-klearn-host="${host}">▶ Traços</button>
-          <button type="button" data-klearn-write="${encodeURIComponent(row.c)}">✍ Escrever</button>
+          <button type="button" data-klearn-stroke="${encodeURIComponent(row.c)}" data-klearn-host="${host}">▶ ${tx('Traços', 'Strokes')}</button>
+          <button type="button" data-klearn-write="${encodeURIComponent(row.c)}">✍ ${tx('Escrever', 'Write')}</button>
         </div>
         <div id="${host}" class="klearn-stroke"></div>
       </div>`
@@ -365,10 +365,10 @@ export function learnKanjiView(learnI) {
       <div class="duo-bar"><i style="width:35%"></i></div>
     </div>
     <h2 style="margin:0;text-align:center">${ruby('漢字', 'かんじ')}: ${title}</h2>
-    <p class="sub" style="text-align:center">Aprenda traços, leitura e significado. Depois vem o exercício.</p>
-    <p style="text-align:center"><button type="button" onclick="learnAll()">🐢 Ouvir todos</button></p>
+    <p class="sub" style="text-align:center">${tx('Aprenda traços, leitura e significado. Depois vem o exercício.', 'Learn strokes, reading and meaning. Then comes the exercise.')}</p>
+    <p style="text-align:center"><button type="button" onclick="learnAll()">🐢 ${tx('Ouvir todos', 'Listen to all')}</button></p>
     <div class="klearn-grid">${cards || '<p class="sub">Nenhum kanji neste pacote.</p>'}</div>
-    <div class="duo-footer"><button type="button" class="duo-cta" onclick="trGo(${learnI})">COMEÇAR EXERCÍCIO</button></div>
+    <div class="duo-footer"><button type="button" class="duo-cta" onclick="trGo(${learnI})">${tx('COMEÇAR EXERCÍCIO', 'START EXERCISE')}</button></div>
   </div>`
 }
 
@@ -624,7 +624,7 @@ export function learnParticlesView(learnI) {
     ${phraseList}
     ${showBuilder ? `<h3 style="margin:18px 0 8px;text-align:center">Montar a frase</h3>${sentenceBuilderHtml()}` : ''}
     ${builds ? `<h3 style="margin:18px 0 8px;text-align:center">Exemplos</h3><div class="sent-list">${builds}</div>` : ''}
-    <div class="duo-footer"><button type="button" class="duo-cta" onclick="trGo(${learnI})">COMEÇAR EXERCÍCIO</button></div>
+    <div class="duo-footer"><button type="button" class="duo-cta" onclick="trGo(${learnI})">${tx('COMEÇAR EXERCÍCIO', 'START EXERCISE')}</button></div>
   </div>`
 }
 
@@ -694,15 +694,15 @@ export function learnContentView(learnI) {
       <div class="duo-bar"><i style="width:30%"></i></div>
     </div>
     <h2 style="margin:0;text-align:center">${P.e || ''} ${P.t}</h2>
-    <p class="sub" style="text-align:center">Estude primeiro. Depois faça o exercício.</p>
+    <p class="sub" style="text-align:center">${tx('Estude primeiro. Depois faça o exercício.', 'Study first. Then do the exercise.')}</p>
     ${notes}
     ${hasVocab ? `<h3 style="margin:12px 0 6px;text-align:center">${ruby('語彙', 'ごい')}</h3>
-    <p style="text-align:center"><button type="button" onclick="learnAll()">🐢 Ouvir</button></p>
+    <p style="text-align:center"><button type="button" onclick="learnAll()">🐢 ${tx('Ouvir', 'Listen')}</button></p>
     ${moreNote}
     <div class="vlearn-grid">${vocabCards}</div>` : ''}
     ${grammarBlock}
     ${empty}
-    <div class="duo-footer"><button type="button" class="duo-cta" onclick="trGo(${learnI})">COMEÇAR EXERCÍCIO</button></div>
+    <div class="duo-footer"><button type="button" class="duo-cta" onclick="trGo(${learnI})">${tx('COMEÇAR EXERCÍCIO', 'START EXERCISE')}</button></div>
   </div>`
 }
 
@@ -717,7 +717,7 @@ export function learnView() {
     const W = G.w.split(';').map((s) => s.split('|'))
     const cols = Math.min(5, G.k.length)
     return (
-      `<div class="duo-lesson"><div class="duo-lesson-top"><button type="button" class="duo-x" onclick="learnClose()">✕</button><div class="duo-bar"><i style="width:25%"></i></div></div><h2 style="margin:0;text-align:center">${kana.label}: ${G.t}</h2><p class="sub" style="text-align:center">Ouça, repita e treine a escrita. Depois vem o exercício.</p><div class="grid" style="grid-template-columns:repeat(${cols},1fr)">` +
+      `<div class="duo-lesson"><div class="duo-lesson-top"><button type="button" class="duo-x" onclick="learnClose()">✕</button><div class="duo-bar"><i style="width:25%"></i></div></div><h2 style="margin:0;text-align:center">${kana.label}: ${G.t}</h2><p class="sub" style="text-align:center">${tx('Ouça, repita e treine a escrita. Depois vem o exercício.', 'Listen, repeat and practice writing. Then comes the exercise.')}</p><div class="grid" style="grid-template-columns:repeat(${cols},1fr)">` +
       [...G.k]
         .map(
           (k) =>
@@ -731,12 +731,12 @@ export function learnView() {
             `<button class="cell" data-kana-stroke="${encodeURIComponent(k)}"><b>✍</b><span>${k}</span></button>`,
         )
         .join('') +
-      `</div><p style="text-align:center"><button onclick="learnAll()">🐢 Ouvir</button> <button onclick="kwOpen(${kana.i},'p','${kana.key}')">✍ Escrever</button> <button onclick="kwOpen(${kana.i},'t','${kana.key}')">📝 Teste</button></p><h3 style="margin:10px 0 4px;text-align:center">Palavras</h3>` +
+      `</div><p style="text-align:center"><button onclick="learnAll()">🐢 ${tx('Ouvir', 'Listen')}</button> <button onclick="kwOpen(${kana.i},'p','${kana.key}')">✍ ${tx('Escrever', 'Write')}</button> <button onclick="kwOpen(${kana.i},'t','${kana.key}')">📝 ${tx('Teste', 'Test')}</button></p><h3 style="margin:10px 0 4px;text-align:center">${tx('Palavras', 'Words')}</h3>` +
       W.map(
         (w) =>
           `<p style="margin:4px 0;text-align:center"><button data-say="${encodeURIComponent(w[0])}">${w[0]} 🔊</button> ${w[1]} — ${w[2]}</p>`,
       ).join('') +
-      `<div class="duo-footer"><button type="button" class="duo-cta" onclick="trGo(${learnI})">COMEÇAR EXERCÍCIO</button></div></div>`
+      `<div class="duo-footer"><button type="button" class="duo-cta" onclick="trGo(${learnI})">${tx('COMEÇAR EXERCÍCIO', 'START EXERCISE')}</button></div></div>`
     )
   }
   return learnContentView(learnI)
@@ -752,17 +752,17 @@ export function trResult() {
       <div class="duo-lesson-top"><button type="button" class="duo-x" onclick="exQuit()">✕</button><div class="duo-bar"><i style="width:100%"></i></div></div>
       <div class="duo-prompt">
         <div style="font-size:3rem">${ok ? '⭐' : '💪'}</div>
-        <h2 style="margin:0">${ok ? 'Lição concluída!' : 'Quase lá'}</h2>
-        <p class="sub">${ex.s}/${ex.l.length} · ${pct}%${ok ? '' : ' · precisa 70% para ★'}</p>
+        <h2 style="margin:0">${ok ? tx('Lição concluída!', 'Lesson complete!') : tx('Quase lá', 'Almost there')}</h2>
+        <p class="sub">${ex.s}/${ex.l.length} · ${pct}%${ok ? '' : tx(' · precisa 70% para ★', ' · need 70% for ★')}</p>
       </div>
-      <div style="text-align:left">${ex.w.length ? '<b>Para revisar</b>' : ''}` +
+      <div style="text-align:left">${ex.w.length ? `<b>${tx('Para revisar', 'To review')}</b>` : ''}` +
     ex.w
       .map((q) => `<p>${q.q.replace(/<[^>]+>/g, ' ')} → <b>${q.a}</b><br><small>${q.e}</small></p>`)
       .join('') +
     `</div>
       <div class="duo-footer">
-        ${ok && i + 1 < PH.length ? `<button type="button" class="duo-cta" onclick="trStart(${i + 1})">PRÓXIMA LIÇÃO</button>` : `<button type="button" class="duo-cta" onclick="trStart(${i})">REFAZER</button>`}
-        <p style="text-align:center;margin:10px 0 0"><button type="button" onclick="trWrite()">✍ Escrita</button> <button type="button" onclick="exQuit()">Trilha</button></p>
+        ${ok && i + 1 < PH.length ? `<button type="button" class="duo-cta" onclick="trStart(${i + 1})">${tx('PRÓXIMA LIÇÃO', 'NEXT LESSON')}</button>` : `<button type="button" class="duo-cta" onclick="trStart(${i})">${tx('REFAZER', 'REDO')}</button>`}
+        <p style="text-align:center;margin:10px 0 0"><button type="button" onclick="trWrite()">✍ ${tx('Escrita', 'Writing')}</button> <button type="button" onclick="exQuit()">${tx('Trilha', 'Path')}</button></p>
       </div>
     </div>`
   )

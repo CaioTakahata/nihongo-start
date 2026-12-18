@@ -2,7 +2,7 @@ import { T, H, Kt } from '../data/index.js'
 import { say, mountSpeedControl } from './audio.js'
 import { finishLesson } from './curriculum.js'
 import { loadProgress, renderXpBar, consumeTrailSchemaNotice, toast } from './progress.js'
-import { state, hooks, $ } from './state.js'
+import { state, hooks, $, tx } from './state.js'
 import { exView, exStart, exContinue, exAns, exNext, exQuit, exSay, srsStart } from './practice/exercises.js'
 import { kanaGrid } from './practice/kana-grid.js'
 import { kanjiList, kC, kOpen, kClose, kMode, kFlip, kGo, kRand, kPlay, kSay, setKLevel } from './practice/kanji.js'
@@ -51,34 +51,33 @@ import { applyTheme, getThemeId, themePickerHtml } from './theme.js'
 
 /** Curso removido do menu: a Trilha é o caminho principal do N5. */
 const TABS = [
-  { id: 'trail', ico: '🗺', label: (t) => t.trail || 'Trilha' },
+  { id: 'trail', ico: '🗺', label: () => tx('Trilha', 'Path') },
   { id: 'hira', ico: 'あ', label: (t) => t.hira || 'Hiragana' },
   { id: 'kata', ico: 'ア', label: (t) => t.kata || 'Katakana' },
   { id: 'kanji', ico: '漢', label: (t) => t.kanji || 'Kanji' },
   { id: 'quiz', ico: '✅', label: (t) => t.quiz || 'Quiz' },
-  { id: 'ex', ico: '📝', label: () => 'Exercícios' },
+  { id: 'ex', ico: '📝', label: () => tx('Exercícios', 'Exercises') },
   { id: 'tips', ico: '💡', label: (t) => t.tips || 'Dicas' },
 ]
 
 /** Quick jumps into trail study areas (語彙・文法・聴解・読解…). */
 const DRAWER_CATS = [
-  { sec: 'joshi', ico: 'は', label: FURI.joshi },
-  { sec: 'goi', ico: '語', label: FURI.goi },
-  { sec: 'bunpou', ico: '文', label: FURI.bunpou },
-  { sec: 'choukai', ico: '聴', label: FURI.choukai },
-  { sec: 'dokkai', ico: '読', label: FURI.dokkai },
-  { sec: 'kanji', ico: '漢', label: FURI.kanji },
-  { sec: 'sim', ico: '🏆', label: 'Simulados N5' },
+  { sec: 'joshi', ico: 'は', get label() { return FURI.joshi } },
+  { sec: 'goi', ico: '語', get label() { return FURI.goi } },
+  { sec: 'bunpou', ico: '文', get label() { return FURI.bunpou } },
+  { sec: 'choukai', ico: '聴', get label() { return FURI.choukai } },
+  { sec: 'dokkai', ico: '読', get label() { return FURI.dokkai } },
+  { sec: 'kanji', ico: '漢', get label() { return FURI.kanji } },
+  { sec: 'sim', ico: '🏆', get label() { return tx('Simulados N5', 'N5 mock exams') } },
 ]
 
 const TAB_TITLES = {
-  trail: 'Trilha N5',
-  hira: 'Hiragana',
-  kata: 'Katakana',
-  kanji: 'Kanji',
-  quiz: 'Quiz',
-  ex: 'Exercícios N5',
-  tips: 'Dicas',
+  hira: () => 'Hiragana',
+  kata: () => 'Katakana',
+  kanji: () => 'Kanji',
+  quiz: () => 'Quiz',
+  ex: () => tx('Exercícios N5', 'N5 Exercises'),
+  tips: () => tx('Dicas', 'Tips'),
 }
 
 export function setTab(k) {
@@ -122,7 +121,7 @@ function renderDrawer(t) {
       `<button type="button" class="${tab.id === state.tab ? 'on' : ''}" data-tab="${tab.id}"><span class="ico">${tab.ico}</span><span>${tab.label(t)}</span></button>`,
   ).join('')
   const cats =
-    `<div style="margin:10px 8px 4px;font-size:.75rem;color:var(--mu);letter-spacing:.04em">ÁREAS N5</div>` +
+    `<div style="margin:10px 8px 4px;font-size:.75rem;color:var(--mu);letter-spacing:.04em">${tx('ÁREAS N5', 'N5 AREAS')}</div>` +
     DRAWER_CATS.map(
       (c) =>
         `<button type="button" data-trail-jump="${c.sec}"><span class="ico">${c.ico}</span><span>${c.label}</span></button>`,
@@ -158,7 +157,7 @@ export function render() {
     tab = 'trail'
   }
   const title = $('#app-title')
-  if (title) title.textContent = tab === 'trail' ? `Trilha ${state.levelId.toUpperCase()}` : TAB_TITLES[tab] || 'Nihongo Start'
+  if (title) title.textContent = tab === 'trail' ? `${tx('Trilha', 'Path')} ${state.levelId.toUpperCase()}` : TAB_TITLES[tab]?.() || 'Nihongo Start'
   $('#sub').textContent = t.sub
   $('#note').textContent = t.note
   renderDrawer(t)
@@ -344,12 +343,25 @@ export function boot() {
   const schemaNote = consumeTrailSchemaNotice()
   if (schemaNote) setTimeout(() => toast(schemaNote), 400)
   const lang = $('#lang')
+  try {
+    const saved = localStorage.getItem('nh-lang')
+    if (saved === 'pt' || saved === 'en') state.L = saved
+  } catch {
+    /* private mode */
+  }
+  renderXpBar()
   if (lang) {
     lang.value = state.L
     document.documentElement.lang = state.L
     lang.onchange = (e) => {
       state.L = e.target.value
+      try {
+        localStorage.setItem('nh-lang', state.L)
+      } catch {
+        /* private mode */
+      }
       document.documentElement.lang = state.L
+      renderXpBar()
       render()
     }
   }

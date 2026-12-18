@@ -1,4 +1,5 @@
 import { ruby } from './furigana.js'
+import { tx } from './state.js'
 
 const KEYS = { lessons: 'nh', xp: 'nhxp', speed: 'nhspd' }
 const TRAIL_SCHEMA = 2
@@ -130,8 +131,11 @@ export function levelFromXp(xp) {
   return [l, x, n]
 }
 
+const TITLES_EN = ['Beginner', 'Apprentice', 'Student', 'Dedicated', 'Veteran', 'Master']
+
 export function titleForLevel(l) {
-  return TITLES[Math.min(5, Math.floor((l - 1) / 2))]
+  const i = Math.min(5, Math.floor((l - 1) / 2))
+  return tx(TITLES[i], TITLES[i].replace(/ [^ ]+$/, ' ' + TITLES_EN[i]))
 }
 
 export function addXp(n) {
@@ -225,7 +229,7 @@ export function renderXpBar() {
     else document.querySelector('main')?.prepend(b)
   }
   const [l, r, n] = levelFromXp(state.xp)
-  b.innerHTML = `<div style="display:flex;justify-content:space-between;font-size:.9rem"><b>Nível ${l} · ${titleForLevel(l)}</b><span style="color:var(--mu)">${state.xp} XP</span></div><div style="height:8px;background:var(--bd);border-radius:6px;margin-top:6px;overflow:hidden"><div style="height:100%;width:${(r / n) * 100}%;background:var(--ac);transition:width .4s"></div></div><div style="font-size:.75rem;color:var(--mu);margin-top:2px">${r}/${n} para o próximo nível</div>`
+  b.innerHTML = `<div style="display:flex;justify-content:space-between;font-size:.9rem"><b>${tx('Nível', 'Level')} ${l} · ${titleForLevel(l)}</b><span style="color:var(--mu)">${state.xp} XP</span></div><div style="height:8px;background:var(--bd);border-radius:6px;margin-top:6px;overflow:hidden"><div style="height:100%;width:${(r / n) * 100}%;background:var(--ac);transition:width .4s"></div></div><div style="font-size:.75rem;color:var(--mu);margin-top:2px">${r}/${n} ${tx('para o próximo nível', 'to next level')}</div>`
 }
 
 export function toast(t) {
@@ -239,6 +243,6 @@ export function toast(t) {
 
 export function notifyXp(result) {
   if (!result) return
-  toast(result.leveledUp ? `🎉 Nível ${result.level}! +${result.gained} XP` : `+${result.gained} XP`)
+  toast(result.leveledUp ? `🎉 ${tx('Nível', 'Level')} ${result.level}! +${result.gained} XP` : `+${result.gained} XP`)
   renderXpBar()
 }

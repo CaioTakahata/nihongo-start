@@ -1,7 +1,7 @@
 import { T, LI } from '../../data/index.js'
 import { say } from '../audio.js'
 import { currentKanji, kanjiLevelCounts, setKanjiLevel, KANJI_LEVEL_IDS } from '../kanji-store.js'
-import { state, hooks, render, $ } from '../state.js'
+import { state, hooks, render, $, tx } from '../state.js'
 import { practiceView, testView, kNew, ensureOverlay, kClose } from './writing.js'
 import { mountStrokeAnimation } from './stroke-anim.js'
 
@@ -29,7 +29,7 @@ export function kanjiList() {
   const list = currentKanji()
   const li = LI[state.L]
   let h = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${levelTabs()}</div>`
-  h += `<p class="sub">${list.length} kanji · ${state.kanjiLevel.toUpperCase()}. Toque para card, traços animados e prática de escrita.</p>`
+  h += `<p class="sub">${list.length} kanji · ${state.kanjiLevel.toUpperCase()}. ${tx('Toque para card, traços animados e prática de escrita.', 'Tap for card, animated strokes and writing practice.')}</p>`
   h += `<div class="kgrid">`
   h += list
     .map(
@@ -45,7 +45,7 @@ export function cardView() {
   const { ki, kfl, L } = state
   const list = currentKanji()
   const k = list[ki]
-  if (!k) return '<p class="sub">Kanji não encontrado.</p>'
+  if (!k) return `<p class="sub">${tx('Kanji não encontrado.', 'Kanji not found.')}</p>`
   const t = T[L]
   return `<div style="text-align:center"><div class="fc${kfl ? ' fl' : ''}" onclick="kFlip()"><div class="fcf"><div class="big" style="font-size:7rem">${
     k[0]
@@ -55,7 +55,7 @@ export function cardView() {
     k[5]
   }</small><div id="ksv"></div></div></div><p><button onclick="kGo(-1)">←</button> ${ki + 1}/${
     list.length
-  } <button onclick="kGo(1)">→</button> <button onclick="kRand()">🔀</button> <button onclick="kSay()">🔊</button> <button onclick="kPlay()">▶ Traços</button></p></div>`
+  } <button onclick="kGo(1)">→</button> <button onclick="kRand()">🔀</button> <button onclick="kSay()">🔊</button> <button onclick="kPlay()">▶ ${tx('Traços', 'Strokes')}</button></p></div>`
 }
 
 export function kSay() {
@@ -88,7 +88,7 @@ export function kShow() {
     kt ? '' : on
   }">🎴 Estudar</button><button onclick="kMode(1)" style="${
     kt ? on : ''
-  }">📝 Teste de escrita</button><button onclick="kClose()" style="margin-left:auto">✕</button></div>`
+  }">📝 ${tx('Teste de escrita', 'Writing test')}</button><button onclick="kClose()" style="margin-left:auto">✕</button></div>`
   o.innerHTML =
     `<div style="background:var(--bg);color:var(--tx);border-radius:16px;padding:12px;max-width:380px;margin:0 auto">${bar}` +
     (kt ? `<div id="pw">${testView()}</div>` : cardView() + `<div id="pw">${practiceView()}</div>`) +

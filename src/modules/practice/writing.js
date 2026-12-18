@@ -2,7 +2,7 @@ import { T, LI, KG, KKG, ST, SC, H, R } from '../../data/index.js'
 import { currentKanji } from '../kanji-store.js'
 import { say } from '../audio.js'
 import { xpOnce, notifyXp } from '../progress.js'
-import { state, hooks, $, sh } from '../state.js'
+import { state, hooks, $, sh, tx } from '../state.js'
 import { mountStrokeAnimation } from './stroke-anim.js'
 
 /* ---------- geometry helpers ---------- */
@@ -97,7 +97,7 @@ export function kClose() {
 
 /** Legacy sync placeholder; prefer mountStrokeAnimation (KanjiVG) via kPlay / showKanaStroke. */
 export function strokeSVG(c) {
-  return `<div id="ksv-fallback"><p class="sub">Carregando traços de ${c}…</p></div>`
+  return `<div id="ksv-fallback"><p class="sub">${tx('Carregando traços de', 'Loading strokes for')} ${c}…</p></div>`
 }
 
 export async function showCharStroke(hostOrSelector, ch) {
@@ -125,7 +125,7 @@ export function practiceView() {
     state.kmsg = ''
   }
   let s = `<div style='text-align:center'><p class='sub'>${
-    state.kmsg || 'Desenhe o kanji com o mouse ou o dedo, seguindo a ordem dos traços.'
+    state.kmsg || tx('Desenhe o kanji com o mouse ou o dedo, seguindo a ordem dos traços.', 'Draw the kanji with your mouse or finger, following the stroke order.')
   }</p><svg id='psv' viewBox='0 0 100 100' width='260' height='260' style='${SVG_STYLE}' ${SVG_EV}><path d='M50 0V100M0 50H100' stroke='var(--bd)' stroke-dasharray='3 3'/><text x='50' y='78' font-size='80' text-anchor='middle' fill='var(--tx)' opacity='.1'>${c}</text>`
   state.kdone.forEach(
     (d) =>
@@ -149,11 +149,11 @@ export function testView() {
   const p = ST[c]
   const t = T[L]
   const strokes = k.strokes || SC[c] || '?'
-  let s = `<div style='text-align:center'><p class='sub'>Pontos: ${kscore.ok}/${kscore.n}</p><p style='margin:6px 0'>Escreva o kanji, sem olhar:<br><b style='font-size:1.3rem'>${
+  let s = `<div style='text-align:center'><p class='sub'>${tx('Pontos', 'Score')}: ${kscore.ok}/${kscore.n}</p><p style='margin:6px 0'>${tx('Escreva o kanji, sem olhar:', 'Write the kanji without looking:')}<br><b style='font-size:1.3rem'>${
     k[LI[L]]
   }</b><br><small style='color:var(--mu)'>${t.on}: ${k[4]} · ${t.kun}: ${k[5]}</small><br><small style='color:var(--mu)'>${
     strokes
-  } traços</small></p><svg id='psv' viewBox='0 0 100 100' width='260' height='260' style='${SVG_STYLE}' ${SVG_EV}><path d='M50 0V100M0 50H100' stroke='var(--bd)' stroke-dasharray='3 3'/>`
+  } ${tx('traços', 'strokes')}</small></p><svg id='psv' viewBox='0 0 100 100' width='260' height='260' style='${SVG_STYLE}' ${SVG_EV}><path d='M50 0V100M0 50H100' stroke='var(--bd)' stroke-dasharray='3 3'/>`
   if (kres) {
     s += `<text x='50' y='78' font-size='80' text-anchor='middle' fill='var(--tx)' opacity='.15'>${c}</text>`
     if (p)
@@ -170,11 +170,11 @@ export function testView() {
   )
   s += `<path id='pcur' d='' fill='none' stroke='var(--tx)' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>`
   if (!kres)
-    s += `<p><button onclick='tUndo()'>↩</button> <button onclick='tClear()'>🗑</button> <button onclick='tCheck()' style='background:var(--ac);color:#fff'>Conferir</button></p>`
+    s += `<p><button onclick='tUndo()'>↩</button> <button onclick='tClear()'>🗑</button> <button onclick='tCheck()' style='background:var(--ac);color:#fff'>${tx('Conferir', 'Check')}</button></p>`
   else {
     s += `<p class='sub'>${kres.msg}</p>`
     if (!kres.perfect) s += `<div id='stroke-model' style='margin:8px auto'></div>`
-    s += `<p><button onclick='tNext()'>Próximo →</button></p>`
+    s += `<p><button onclick='tNext()'>${tx('Próximo →', 'Next →')}</button></p>`
   }
   return s + '</div>'
 }
@@ -234,35 +234,35 @@ export function pU() {
     }
     const ref = ptsOf(p[n])
     if (Dst(a[0], ref[0]) > 30 || Dst(a[a.length - 1], ref[ref.length - 1]) > 30) {
-      state.kmsg = 'Esse não é o traço ' + (n + 1) + '. Veja o modelo abaixo e comece no ponto vermelho.'
+      state.kmsg = tx('Esse não é o traço ' + (n + 1) + '. Veja o modelo abaixo e comece no ponto vermelho.', 'That is not stroke ' + (n + 1) + '. See the model below and start at the red dot.')
       prac()
       mountPracticeErrorModel(c)
       return
     }
     state.kdone.push(d)
     state.kmsg =
-      state.kdone.length === p.length ? 'Parabéns! 🎉 Kanji completo.' : 'Certo! Agora o traço ' + (n + 2) + '.'
+      state.kdone.length === p.length ? tx('Parabéns! 🎉 Kanji completo.', 'Great! 🎉 Kanji complete.') : tx('Certo! Agora o traço ' + (n + 2) + '.', 'Right! Now stroke ' + (n + 2) + '.')
   } else {
     const n = SC[c] || 99
     if (state.kdone.length >= n) {
-      state.kmsg = 'Você já fez os ' + n + ' traços.'
+      state.kmsg = tx('Você já fez os ' + n + ' traços.', 'You already drew all ' + n + ' strokes.')
       prac()
       return
     }
     if (strokePrec(a, c) < 0.6) {
-      state.kmsg = 'Esse traço não segue o kanji. Veja o modelo animado abaixo.'
+      state.kmsg = tx('Esse traço não segue o kanji. Veja o modelo animado abaixo.', 'That stroke does not match the kanji. See the animated model below.')
       prac()
       mountPracticeErrorModel(c)
       return
     }
     if (!dirOK(a)) {
-      state.kmsg = 'Direção estranha: da esquerda para a direita e de cima para baixo. Veja o modelo.'
+      state.kmsg = tx('Direção estranha: da esquerda para a direita e de cima para baixo. Veja o modelo.', 'Odd direction: left to right and top to bottom. See the model.')
       prac()
       mountPracticeErrorModel(c)
       return
     }
     state.kdone.push(d)
-    state.kmsg = 'Traço ' + state.kdone.length + ' de ' + n + ' (a ordem não é verificada neste kanji).'
+    state.kmsg = tx('Traço ' + state.kdone.length + ' de ' + n + ' (a ordem não é verificada neste kanji).', 'Stroke ' + state.kdone.length + ' of ' + n + ' (order is not checked for this kanji).')
   }
   prac()
   const need = SC[c] || currentKanji()[state.ki]?.strokes || 0
@@ -346,8 +346,8 @@ export function tCheck() {
     const okc = good.filter(Boolean).length
     perfect = state.kdone.length === p.length && okc === p.length
     msg = perfect
-      ? 'Perfeito! 🎉 Todos os traços na ordem certa.'
-      : `Traços certos: ${okc}/${p.length} (você fez ${state.kdone.length}). Em tracejado, o modelo.`
+      ? tx('Perfeito! 🎉 Todos os traços na ordem certa.', 'Perfect! 🎉 All strokes in the right order.')
+      : tx(`Traços certos: ${okc}/${p.length} (você fez ${state.kdone.length}). Em tracejado, o modelo.`, `Correct strokes: ${okc}/${p.length} (you drew ${state.kdone.length}). Dashed: the model.`)
   } else {
     const n = SC[c] || row.strokes || 0
     good = state.kpts.map((a) => dirOK(a) && strokePrec(a, c) >= 0.7)
@@ -356,8 +356,8 @@ export function tCheck() {
     const cov = state.cov
     perfect = state.kdone.length === n && okc === n && cov >= 0.55
     msg = perfect
-      ? `Certo! ✅ Traços no lugar e na direção certos (cobertura ${Math.round(cov * 100)}%). A ordem exata não é verificada neste kanji.`
-      : `Traços certos: ${okc}/${state.kdone.length}. Esse kanji tem ${n} traços e você fez ${state.kdone.length}. Cobertura do kanji: ${Math.round(cov * 100)}%. Em vermelho: traços fora do lugar ou na direção errada.`
+      ? tx(`Certo! ✅ Traços no lugar e na direção certos (cobertura ${Math.round(cov * 100)}%). A ordem exata não é verificada neste kanji.`, `Right! ✅ Strokes in the right place and direction (coverage ${Math.round(cov * 100)}%). Exact order is not checked for this kanji.`)
+      : tx(`Traços certos: ${okc}/${state.kdone.length}. Esse kanji tem ${n} traços e você fez ${state.kdone.length}. Cobertura do kanji: ${Math.round(cov * 100)}%. Em vermelho: traços fora do lugar ou na direção errada.`, `Correct strokes: ${okc}/${state.kdone.length}. This kanji has ${n} strokes and you drew ${state.kdone.length}. Coverage: ${Math.round(cov * 100)}%. Red: strokes out of place or in the wrong direction.`)
   }
   state.kscore.n++
   if (perfect) state.kscore.ok++
@@ -423,19 +423,19 @@ export function kwShow() {
   const t = kw.m === 't'
   const box = 'background:var(--bg);color:var(--tx);border-radius:16px;padding:12px;max-width:380px;margin:0 auto'
   if (kw.fin) {
-    o.innerHTML = `<div style='${box}'><h2>Resultado: ${kw.sc}/${kw.l.length}</h2><p><button onclick='kwOpen(${kw.g},"${kw.m}","${kw.packKey || 'kg'}")'>Refazer</button> <button onclick='kClose()'>Fechar</button></p></div>`
+    o.innerHTML = `<div style='${box}'><h2>${tx('Resultado', 'Result')}: ${kw.sc}/${kw.l.length}</h2><p><button onclick='kwOpen(${kw.g},"${kw.m}","${kw.packKey || 'kg'}")'>${tx('Refazer', 'Redo')}</button> <button onclick='kClose()'>${tx('Fechar', 'Close')}</button></p></div>`
     return
   }
   const c = kw.l[kw.i]
   const N = SC[c] || 3
   const last = kw.i + 1 >= kw.l.length
   let s = `<div style='${box}'><div style='display:flex;justify-content:space-between;align-items:center'><b>${
-    t ? '📝 Teste de escrita' : '✍ Aprender a escrever'
+    t ? tx('📝 Teste de escrita', '📝 Writing test') : tx('✍ Aprender a escrever', '✍ Learn to write')
   }</b><button onclick='kClose()'>✕</button></div><p class='sub' style='text-align:center'>${kw.i + 1}/${
     kw.l.length
   }</p><div style='text-align:center'><p style='margin:4px 0'>${
-    t ? 'Escreva o caractere:' : 'Escreva seguindo o modelo:'
-  }<br><b style='font-size:${t ? '2rem' : '1.2rem'}'>${KRm[c]}</b> · ${N} traço${
+    t ? tx('Escreva o caractere:', 'Write the character:') : tx('Escreva seguindo o modelo:', 'Write following the model:')
+  }<br><b style='font-size:${t ? '2rem' : '1.2rem'}'>${KRm[c]}</b> · ${N} ${tx('traço', 'stroke')}${
     N > 1 ? 's' : ''
   } <button onclick='say("${c}")'>🔊</button></p><svg id='kwsv' viewBox='0 0 100 100' width='260' height='260' style='${SVG_STYLE};touch-action:none' onpointerdown='kwD(event)' onpointermove='kwM(event)' onpointerup='kwU(event)' onpointerleave='kwU(event)' onpointercancel='kwU(event)'><path d='M50 0V100M0 50H100' stroke='var(--bd)' stroke-dasharray='3 3'/>`
   if (!t || kw.res)
@@ -447,13 +447,13 @@ export function kwShow() {
       }' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/>`),
   )
   s += `<path id='kwpc' d='' fill='none' stroke='var(--tx)' stroke-width='4' stroke-linecap='round'/></svg><p class='sub'>${
-    kw.msg || (t ? 'Escreva de memória e toque em Conferir.' : 'Trace por cima do modelo, traço por traço.')
+    kw.msg || (t ? tx('Escreva de memória e toque em Conferir.', 'Write from memory and tap Check.') : tx('Trace por cima do modelo, traço por traço.', 'Trace over the model, stroke by stroke.'))
   }</p><p><button onclick='kwUndo()'>↩</button> <button onclick='kwClear()'>🗑</button>`
   if (t && !kw.res)
-    s += ` <button onclick='kwCheck()' style='background:var(--ac);color:#fff'>Conferir</button>`
+    s += ` <button onclick='kwCheck()' style='background:var(--ac);color:#fff'>${tx('Conferir', 'Check')}</button>`
   if ((t && kw.res) || (!t && kw.ok))
     s += ` <button onclick='kwNext()' style='background:var(--ac);color:#fff'>${
-      last ? 'Ver resultado' : 'Próximo →'
+      last ? tx('Ver resultado', 'See result') : tx('Próximo →', 'Next →')
     }</button>`
   s += '</p>'
   if (kw.showModel || (kw.res && !kw.res.perfect)) {
@@ -461,7 +461,7 @@ export function kwShow() {
   } else if (!t) {
     s += `<p><button type='button' onclick='showKanaStroke(decodeURIComponent("${encodeURIComponent(
       c,
-    )}"))' style='color:var(--ac)'>▶ Ver ordem dos traços</button></p>`
+    )}"))' style='color:var(--ac)'>▶ ${tx('Ver ordem dos traços', 'See stroke order')}</button></p>`
   }
   o.innerHTML = s + '</div></div>'
   if (kw.showModel || (kw.res && !kw.res.perfect)) {
@@ -513,13 +513,13 @@ export function kwU() {
     return
   }
   if (strokePrec(a, c) < 0.6) {
-    kw.msg = 'Esse traço não segue o modelo. Veja a ordem abaixo e tente de novo.'
+    kw.msg = tx('Esse traço não segue o modelo. Veja a ordem abaixo e tente de novo.', 'That stroke does not match the model. See the order below and try again.')
     kw.showModel = true
     kwShow()
     return
   }
   if (!dirOK(a)) {
-    kw.msg = 'Direção estranha: da esquerda para a direita e de cima para baixo.'
+    kw.msg = tx('Direção estranha: da esquerda para a direita e de cima para baixo.', 'Odd direction: left to right and top to bottom.')
     kw.showModel = true
     kwShow()
     return
@@ -531,13 +531,13 @@ export function kwU() {
     if (kwCov(c) >= 0.5) {
       kw.ok = true
       kw.sc++
-      kw.msg = '✅ Muito bem!'
+      kw.msg = tx('✅ Muito bem!', '✅ Well done!')
       notifyXp(xpOnce('kwp' + c, 10))
     } else {
-      kw.msg = 'Faltou cobrir parte do caractere. Veja o modelo e toque em 🗑.'
+      kw.msg = tx('Faltou cobrir parte do caractere. Veja o modelo e toque em 🗑.', 'Part of the character is missing. See the model and tap 🗑.')
       kw.showModel = true
     }
-  } else kw.msg = 'Traço ' + kw.done.length + ' de ' + N + '.'
+  } else kw.msg = tx('Traço ' + kw.done.length + ' de ' + N + '.', 'Stroke ' + kw.done.length + ' of ' + N + '.')
   kwShow()
 }
 
@@ -557,8 +557,8 @@ export function kwCheck() {
   kw.res = { good, perfect }
   kw.showModel = !perfect
   kw.msg = perfect
-    ? 'Certo! ✅ (cobertura ' + Math.round(cv * 100) + '%)'
-    : `Traços certos: ${okc}/${kw.done.length}. O caractere tem ${N} traços. Cobertura: ${Math.round(cv * 100)}%. Em vermelho: errados — veja o modelo abaixo.`
+    ? tx('Certo! ✅ (cobertura ', 'Right! ✅ (coverage ') + Math.round(cv * 100) + '%)'
+    : tx(`Traços certos: ${okc}/${kw.done.length}. O caractere tem ${N} traços. Cobertura: ${Math.round(cv * 100)}%. Em vermelho: errados — veja o modelo abaixo.`, `Correct strokes: ${okc}/${kw.done.length}. The character has ${N} strokes. Coverage: ${Math.round(cv * 100)}%. Red: wrong — see the model below.`)
   kwShow()
 }
 

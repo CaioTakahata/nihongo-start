@@ -70,6 +70,9 @@ export const render = () => hooks.render()
 
 export const $ = (s) => document.querySelector(s)
 
+/** Texto no idioma escolhido (pt padrão, en opcional). */
+export const tx = (pt, en) => (state.L === 'en' ? en : pt)
+
 /** Award XP and show toast / refresh bar. */
 export const xp = (n) => notifyXp(addXp(n))
 

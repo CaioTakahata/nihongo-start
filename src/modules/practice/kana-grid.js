@@ -1,6 +1,6 @@
 import { T, R } from '../../data/index.js'
 import { say } from '../audio.js'
-import { state, render } from '../state.js'
+import { state, render, tx } from '../state.js'
 import { ensureOverlay, kClose } from './writing.js'
 import { mountStrokeAnimation } from './stroke-anim.js'
 
@@ -25,7 +25,7 @@ export function toggleKanaStrokeMode() {
 export async function showKanaStroke(ch) {
   const o = ensureOverlay()
   const enc = encodeURIComponent(ch)
-  o.innerHTML = `<div style="background:var(--bg);color:var(--tx);border-radius:16px;padding:16px;max-width:380px;margin:40px auto;text-align:center"><button onclick="kClose()" style="float:right">✕</button><div style="clear:both"></div><h2 style="margin:0 0 8px;font-size:3rem">${ch}</h2><p class="sub">Ordem dos traços (KanjiVG)</p><div id="kana-stroke-host"></div><p><button onclick="say(decodeURIComponent('${enc}'))">🔊</button> <button onclick="showKanaStroke(decodeURIComponent('${enc}'))">▶ Replay</button></p></div>`
+  o.innerHTML = `<div style="background:var(--bg);color:var(--tx);border-radius:16px;padding:16px;max-width:380px;margin:40px auto;text-align:center"><button onclick="kClose()" style="float:right">✕</button><div style="clear:both"></div><h2 style="margin:0 0 8px;font-size:3rem">${ch}</h2><p class="sub">${tx('Ordem dos traços', 'Stroke order')} (KanjiVG)</p><div id="kana-stroke-host"></div><p><button onclick="say(decodeURIComponent('${enc}'))">🔊</button> <button onclick="showKanaStroke(decodeURIComponent('${enc}'))">▶ Replay</button></p></div>`
   await mountStrokeAnimation(document.querySelector('#kana-stroke-host'), ch, { size: 240 })
 }
 
@@ -33,8 +33,8 @@ export async function showKanaStroke(ch) {
 export function kanaGrid(arr) {
   const mode = state.kanaStrokeMode
   let h = `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px">`
-  h += `<p class="note" style="margin:0;flex:1">${mode ? 'Toque em um caractere para ver a ordem dos traços.' : T[state.L].tap}</p>`
-  h += `<button type="button" data-kana-stroke-toggle style="${mode ? 'background:var(--ac);color:#fff' : ''}">✍ Ordem dos traços</button></div>`
+  h += `<p class="note" style="margin:0;flex:1">${mode ? tx('Toque em um caractere para ver a ordem dos traços.', 'Tap a character to see its stroke order.') : T[state.L].tap}</p>`
+  h += `<button type="button" data-kana-stroke-toggle style="${mode ? 'background:var(--ac);color:#fff' : ''}">✍ ${tx('Ordem dos traços', 'Stroke order')}</button></div>`
   h += `<div class="grid">`
   ROWS.forEach(([a, b]) => {
     const sl = arr.slice(a, b)
