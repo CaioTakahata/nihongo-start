@@ -15,7 +15,7 @@ export const LEVELS = [
       "en": "N4",
       "es": "N4"
     },
-    "status": "soon"
+    "status": "active"
   },
   {
     "id": "n3",
@@ -24,7 +24,7 @@ export const LEVELS = [
       "en": "N3",
       "es": "N3"
     },
-    "status": "soon"
+    "status": "active"
   },
   {
     "id": "n2",
@@ -33,7 +33,7 @@ export const LEVELS = [
       "en": "N2",
       "es": "N2"
     },
-    "status": "soon"
+    "status": "active"
   },
   {
     "id": "n1",
@@ -42,6 +42,6 @@ export const LEVELS = [
       "en": "N1",
       "es": "N1"
     },
-    "status": "soon"
+    "status": "active"
   }
 ];

@@ -222,6 +222,10 @@ export function exAns(j) {
     return
   }
   if (!ok) srsAdd(q)
+  if (ex.lt) {
+    render()
+    return
+  }
   if (ex.tr != null) saveResume({ tab: 'trail', phase: ex.tr, qIndex: ex.i, kind: 'trail' })
   else saveResume({ tab: 'ex', exMi: ex.mi, qIndex: ex.i, kind: 'exercises' })
   render()
@@ -237,8 +241,11 @@ export function exNext() {
   if (finished && ex.s >= ex.l.length * 0.7) xp(ex.tr != null ? 35 : 30)
   if (finished && ex.s === ex.l.length) xp(25)
   render()
-  if (ex.srs) {
-    if (ex.l[ex.i]?.s) say(ex.l[ex.i].s)
+  if (ex.srs || ex.lt) {
+    if (finished && ex.lt && !ex.saved) {
+      hooks.ltSave()
+      render()
+    } else if (ex.l[ex.i]?.s) say(ex.l[ex.i].s)
     return
   }
   if (finished && ex.tr != null && !ex.saved) {

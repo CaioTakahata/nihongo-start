@@ -27,6 +27,9 @@ import { state, hooks, render, sh, uq } from '../state.js'
 import { Q, exView, mkG, mkGs, mkPs, mkR, mkS, mkV } from './exercises.js'
 import { kMode, kOpen } from './kanji.js'
 import { kwOpen } from './writing.js'
+import { levelTrailView, ltLearnView, ltResult } from './level-trail.js'
+import { levelTabsHtml } from '../curriculum.js'
+import { srsCardHtml } from './exercises.js'
 
 const KR = {}
 H.forEach((c, i) => (KR[c] = R[i]))
@@ -312,7 +315,7 @@ export function learnAll() {
 
 /** Open writing practice for a kanji character from the learn screen. */
 export function learnKanjiWrite(ch) {
-  setKanjiLevel('n5')
+  setKanjiLevel(state.levelId || 'n5')
   const list = currentKanji()
   let idx = list.findIndex((k) => k[0] === ch)
   if (idx < 0) idx = 0
@@ -767,6 +770,9 @@ export function trResult() {
 
 export function trailView() {
   const { ex, learnI } = state
+  if (state.ltLearn && !ex) return ltLearnView()
+  if (ex && ex.lt) return ex.i >= ex.l.length ? ltResult() : exView()
+  if (state.levelId !== 'n5') return levelTrailView(state.levelId, levelTabsHtml(state.levelId), srsCardHtml())
   if (learnI != null && !ex) return learnView()
   if (ex && ex.tr != null) return ex.i >= ex.l.length ? trResult() : exView()
   return trailListView(state.levelId)

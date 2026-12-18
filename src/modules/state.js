@@ -63,6 +63,7 @@ export const hooks = {
   render: () => {},
   kShow: () => {},
   trSave: () => {},
+  ltSave: () => {},
 }
 
 export const render = () => hooks.render()

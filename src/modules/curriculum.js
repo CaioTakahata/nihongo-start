@@ -164,7 +164,7 @@ export function trailListView(levelId) {
     return `<div class="trail-sec${isOpen ? ' open' : ''}" data-sec="${s.id}" style="--sec:${s.color}"><button type="button" class="trail-sec-hd" data-trail-sec="${s.id}"><span style="font-size:1.4rem;color:var(--sec)">${s.e}</span><span><b>${s.t}</b><br><small style="color:var(--mu)">${done}/${items.length} concluídas · ${s.d}</small></span><span class="chev">▸</span></button><div class="trail-sec-bd">${body}</div></div>`
   }).join('')
 
-  return `<div class="panel" style="text-align:left"><b>Trilha ${levelId.toUpperCase()}</b><p class="sub">${doneN}/${phases.length} fases ★ · caminho principal do N5 (${FURI.areas}). Em cada fase: estudar o conteúdo e depois fazer o exercício.</p>${srsCardHtml()}${cont}${home}${secs}</div>`
+  return `<div class="panel" style="text-align:left"><p style="margin:0 0 10px">${levelTabsHtml(levelId)}</p><b>Trilha ${levelId.toUpperCase()}</b><p class="sub">${doneN}/${phases.length} fases ★ · caminho principal do N5 (${FURI.areas}). Em cada fase: estudar o conteúdo e depois fazer o exercício.</p>${srsCardHtml()}${cont}${home}${secs}</div>`
 }
 
 export function levelTabsHtml(selected = 'n5') {

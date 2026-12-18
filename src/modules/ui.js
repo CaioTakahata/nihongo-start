@@ -25,6 +25,7 @@ import {
   sbNext,
   sbReset,
 } from './practice/trail.js'
+import { ltStart, ltGo, ltClose } from './practice/level-trail.js'
 import {
   pD,
   pM,
@@ -157,7 +158,7 @@ export function render() {
     tab = 'trail'
   }
   const title = $('#app-title')
-  if (title) title.textContent = TAB_TITLES[tab] || 'Nihongo Start'
+  if (title) title.textContent = tab === 'trail' ? `Trilha ${state.levelId.toUpperCase()}` : TAB_TITLES[tab] || 'Nihongo Start'
   $('#sub').textContent = t.sub
   $('#note').textContent = t.note
   renderDrawer(t)
@@ -197,6 +198,9 @@ function exposeWindowHandlers() {
     exStart,
     exContinue,
     srsStart,
+    ltStart,
+    ltGo,
+    ltClose,
     exAns,
     exNext,
     exQuit,
@@ -298,6 +302,9 @@ function wireDelegation() {
     if ((b = el.closest('[data-level]'))) {
       state.levelId = b.dataset.level
       state.kcat = -1
+      state.ex = null
+      state.ltLearn = null
+      state.learnI = null
       render()
       return
     }
