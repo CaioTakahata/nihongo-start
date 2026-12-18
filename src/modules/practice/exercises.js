@@ -106,7 +106,8 @@ export const mkS = (n, known = null) => {
   return picked.map((item) => {
     const s = choukaiLine(item)
     const [j, a, w] = s.split('|')
-    return Q(tx('🔊 O que você ouviu?', '🔊 What did you hear?'), a, w.split(','), j + ' = ' + a, j)
+    const prompt = item?.q ? `🔊 ${item.q}` : tx('🔊 O que você ouviu?', '🔊 What did you hear?')
+    return Q(prompt, a, w.split(','), j + ' = ' + a, j)
   })
 }
 

@@ -823,6 +823,11 @@ export const GOI_I_ADJ = [
     "jp": "だいじ",
     "r": "daiji",
     "pt": "importante"
+  },
+  {
+    "jp": "うつくしい",
+    "r": "utsukushii",
+    "pt": "bonito, belo"
   }
 ]
 /** Listas 語彙 N5 (escopo PDF). Glosses PT do app. */

@@ -184,6 +184,11 @@ export const N5_I_ADJ = [
     "jp": "だいじ",
     "r": "daiji",
     "pt": "importante"
+  },
+  {
+    "jp": "うつくしい",
+    "r": "utsukushii",
+    "pt": "bonito, belo"
   }
 ]
 export const N5_NA_ADJ = [

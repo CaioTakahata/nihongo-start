@@ -1,4 +1,5 @@
 import { N5_CHOUKAI } from './n5/choukai.js'
+import { N5_CHOUKAI_EXTRA } from './n5/choukai-extra.js'
 import { N5_DOKKAI } from './n5/dokkai.js'
 import { N5_GRAMMAR_QUIZ } from './n5/grammar.js'
 import { N5_SENTENCE_QUIZ } from './n5/particles.js'
@@ -148,6 +149,7 @@ export const GQ = [
 
 export const LQ = [
   ...N5_CHOUKAI,
+  ...N5_CHOUKAI_EXTRA,
 ];
 
 export const P1 = "わたしの なまえは マリアです。ブラジルじんです。にほんごの がくせいです。まいにち にほんごを べんきょうします。";
