@@ -3,7 +3,7 @@ import { say, mountSpeedControl } from './audio.js'
 import { finishLesson } from './curriculum.js'
 import { loadProgress, renderXpBar, consumeTrailSchemaNotice, toast } from './progress.js'
 import { state, hooks, $ } from './state.js'
-import { exView, exStart, exContinue, exAns, exNext, exQuit, exSay } from './practice/exercises.js'
+import { exView, exStart, exContinue, exAns, exNext, exQuit, exSay, srsStart } from './practice/exercises.js'
 import { kanaGrid } from './practice/kana-grid.js'
 import { kanjiList, kC, kOpen, kClose, kMode, kFlip, kGo, kRand, kPlay, kSay, setKLevel } from './practice/kanji.js'
 import { toggleKanaStrokeMode, showKanaStroke } from './practice/kana-grid.js'
@@ -196,6 +196,7 @@ function exposeWindowHandlers() {
     // exercises
     exStart,
     exContinue,
+    srsStart,
     exAns,
     exNext,
     exQuit,

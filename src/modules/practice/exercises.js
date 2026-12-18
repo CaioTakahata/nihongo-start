@@ -3,6 +3,7 @@ import { requiresSatisfied, pickWithRepeat } from '../../data/known-lexemes.js'
 import { say } from '../audio.js'
 import { saveResume, clearResume, getResume } from '../progress.js'
 import { state, hooks, render, sh, uq, xp } from '../state.js'
+import { srsAdd, srsDue, srsGrade, srsKey, srsStats } from '../srs.js'
 
 const MODES = 'vlkpgm'
 const PARTICLES = ['は', 'の', 'を', 'に', 'で', 'と', 'も', 'が', 'から']
@@ -162,6 +163,32 @@ const EX_LABELS = [
   'Simulado misto',
 ]
 
+const SRS_SESSION = 20
+
+/** Revisão espaçada: até 20 itens vencidos (os mais atrasados primeiro). */
+export function srsStart() {
+  const due = srsDue().sort((x, y) => x.due - y.due).slice(0, SRS_SESSION)
+  if (!due.length) return
+  const l = sh(due).map((x) => ({ ...Q(x.q, x.a, x.w, x.e, x.s), k: x.k }))
+  state.ex = { mi: -1, srs: true, l, i: 0, s: 0, w: [], a: false, c: -1 }
+  state.tab = 'ex'
+  render()
+  if (l[0]?.s) say(l[0].s)
+}
+
+/** Cartão “Revisão de hoje” (usado no menu de exercícios e na trilha). */
+export function srsCardHtml() {
+  const { due, total, learned } = srsStats()
+  if (!total) {
+    return `<div class="srs-card"><b>🔁 Revisão espaçada</b><p class="sub" style="margin:4px 0 0">Cada questão que você errar volta aqui em 1, 3, 7, 14 e 30 dias até fixar.</p></div>`
+  }
+  return `<div class="srs-card"><b>🔁 Revisão de hoje</b><p class="sub" style="margin:4px 0 8px">${due} para revisar · ${learned}/${total} fixados</p>${
+    due
+      ? `<button type="button" onclick="srsStart()" style="background:var(--ac);color:#fff">▶ Revisar ${Math.min(due, SRS_SESSION)}</button>`
+      : '<span class="sub">Tudo em dia ✓ Volte amanhã.</span>'
+  }</div>`
+}
+
 export function exStart(i, fromQ = 0) {
   const l = buildExList(i)
   const start = Math.max(0, Math.min(fromQ, l.length - 1))
@@ -184,10 +211,17 @@ export function exAns(j) {
   const q = ex.l[ex.i]
   ex.a = true
   ex.c = j
-  if (q.o[j] === q.a) {
+  const ok = q.o[j] === q.a
+  if (ok) {
     ex.s++
     xp(ex.tr != null ? 8 : 6)
   } else ex.w.push(q)
+  if (ex.srs) {
+    srsGrade(q.k || srsKey(q), ok)
+    render()
+    return
+  }
+  if (!ok) srsAdd(q)
   if (ex.tr != null) saveResume({ tab: 'trail', phase: ex.tr, qIndex: ex.i, kind: 'trail' })
   else saveResume({ tab: 'ex', exMi: ex.mi, qIndex: ex.i, kind: 'exercises' })
   render()
@@ -203,6 +237,10 @@ export function exNext() {
   if (finished && ex.s >= ex.l.length * 0.7) xp(ex.tr != null ? 35 : 30)
   if (finished && ex.s === ex.l.length) xp(25)
   render()
+  if (ex.srs) {
+    if (ex.l[ex.i]?.s) say(ex.l[ex.i].s)
+    return
+  }
   if (finished && ex.tr != null && !ex.saved) {
     hooks.trSave()
     clearResume()
@@ -241,7 +279,7 @@ export function exView() {
       cont = `<div style="margin:0 0 12px;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)"><b>Continuar de onde parou</b><p class="sub" style="margin:4px 0 8px">${label} · questão ${(resume.qIndex || 0) + 1}</p><button type="button" onclick="exContinue()" style="background:var(--ac);color:#fff">▶ Continuar</button></div>`
     }
     return (
-      `<div class='panel' style='${st}'><b>Exercícios N5</b><p class='sub'>Escolha um tipo de prática. Cada sessão tem 15 questões (o simulado misto tem 30). Progresso e XP ficam salvos neste navegador. +XP a cada acerto.</p>${cont}` +
+      `<div class='panel' style='${st}'><b>Exercícios N5</b><p class='sub'>Escolha um tipo de prática. Cada sessão tem 15 questões (o simulado misto tem 30). Progresso e XP ficam salvos neste navegador. +XP a cada acerto.</p>${srsCardHtml()}${cont}` +
       [
         '語彙 Vocabulário N5 (15)',
         '聴解 Ouvir e escolher (15)',
@@ -264,7 +302,7 @@ export function exView() {
         ex.w.length ? '<b>Para revisar:</b>' : '<p>Perfeito! 🎉</p>'
       }` +
       ex.w.map((q) => `<p>${q.q} → <b>${q.a}</b><br><small>${q.e}</small></p>`).join('') +
-      `<button onclick='exStart(${ex.mi})'>Refazer</button> <button onclick='exQuit()'>Menu</button></div>`
+      `${ex.srs ? (srsStats().due ? `<button onclick='srsStart()'>Revisar mais</button>` : '') : `<button onclick='exStart(${ex.mi})'>Refazer</button>`} <button onclick='exQuit()'>Menu</button></div>`
     )
   const q = ex.l[ex.i]
   const pct = Math.round((100 * ex.i) / Math.max(1, ex.l.length))
