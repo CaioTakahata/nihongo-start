@@ -1,8 +1,9 @@
 /**
- * Trilhas N4–N1: fases de 10 kanji (estudar → exercício) + revisão a cada 5 fases.
- * Progresso salvo como `tr["n4:3"]` na mesma estrutura da trilha N5 (não colide com índices numéricos).
+ * Trilhas N4–N1: fases de kanji (+ revisão a cada 5) intercaladas com vocabulário, gramática, leitura e escuta.
+ * Progresso salvo como `tr["n4:<id>"]`: kanji usam o índice antigo (`n4:3`), o resto `n4:v0`, `n4:g0`, `n4:d0`, `n4:c0`.
  */
 import { KANJI_BY_LEVEL } from '../../data/kanji/index.js'
+import { LEVEL_CONTENT } from '../../data/levels-content/index.js'
 import { say } from '../audio.js'
 import { addXp, getTrailBest, notifyXp, renderXpBar, setTrailBest, xpOnce } from '../progress.js'
 import { state, hooks, render, sh, tx } from '../state.js'
@@ -11,19 +12,44 @@ import { Q } from './exercises.js'
 const CHUNK = 10
 const REVIEW_EVERY = 5
 
+/** tipo, itens por fase, prefixo do id, ícone, nome pt, nome en */
+const EXTRA = [
+  ['vocab', 10, 'v', '語', 'Vocabulário', 'Vocabulary'],
+  ['grammar', 5, 'g', '文', 'Gramática', 'Grammar'],
+  ['dokkai', 2, 'd', '読', 'Leitura', 'Reading'],
+  ['choukai', 4, 'c', '聴', 'Escuta', 'Listening'],
+]
+
 const cache = {}
 export function levelPhases(lv) {
   if (cache[lv]) return cache[lv]
   const list = KANJI_BY_LEVEL[lv] || []
   const ph = []
   for (let i = 0, n = 0; i < list.length; i += CHUNK) {
-    ph.push({ t: `Kanji ${i + 1}–${Math.min(i + CHUNK, list.length)}`, k: list.slice(i, i + CHUNK) })
+    ph.push({ type: 'kanji', id: String(ph.length), t: `Kanji ${i + 1}–${Math.min(i + CHUNK, list.length)}`, k: list.slice(i, i + CHUNK) })
     if (++n % REVIEW_EVERY === 0) {
       const from = Math.max(0, i + CHUNK - CHUNK * REVIEW_EVERY)
-      ph.push({ t: `Revisão ${from + 1}–${i + CHUNK}`, tEn: `Review ${from + 1}–${i + CHUNK}`, k: list.slice(from, i + CHUNK), review: true })
+      ph.push({ type: 'kanji', id: String(ph.length), t: `Revisão ${from + 1}–${i + CHUNK}`, tEn: `Review ${from + 1}–${i + CHUNK}`, k: list.slice(from, i + CHUNK), review: true })
     }
   }
-  return (cache[lv] = ph)
+  const C = LEVEL_CONTENT[lv]
+  const extras = []
+  if (C)
+    for (const [type, n, p, icon, pt, en] of EXTRA) {
+      const m = Math.ceil(C[type].length / n)
+      for (let j = 0; j < m; j++)
+        extras.push({ type, id: p + j, icon, t: `${pt} ${j + 1}`, tEn: `${en} ${j + 1}`, items: C[type].slice(j * n, j * n + n), pos: (j + 0.5) / m })
+    }
+  extras.sort((a, b) => a.pos - b.pos)
+  // Espalha os extras entre as fases de kanji; o primeiro vem antes do primeiro kanji.
+  const out = []
+  let e = 0
+  ph.forEach((k, i) => {
+    while (e < extras.length && e * ph.length <= i * extras.length) out.push(extras[e++])
+    out.push(k)
+  })
+  while (e < extras.length) out.push(extras[e++])
+  return (cache[lv] = out)
 }
 
 const split = (s) =>
@@ -40,8 +66,45 @@ function wrong(right, pool) {
   return [...new Set(sh(pool).filter((x) => x && x !== right))].slice(0, 3)
 }
 
+const vm = (v) => tx(v.pt, v.en)
+const gm = (g) => tx(g.pt, g.en)
+const gFull = (g) => g.s.replace('＿＿', g.a)
+
+function vocabQs(lv, P) {
+  const all = LEVEL_CONTENT[lv].vocab
+  const allM = all.map(vm)
+  const allW = all.map((v) => v.w)
+  const allR = all.map((v) => v.r)
+  const e = (v) => `${v.w}（${v.r}）= ${vm(v)}`
+  const qMean = (v) => Q(v.w, vm(v), wrong(vm(v), allM), e(v))
+  const qRead = (v) => Q(`${v.w} — ${tx('leitura?', 'reading?')}`, v.r, wrong(v.r, allR), e(v))
+  const qRev = (v) => Q(vm(v), v.w, wrong(v.w, allW), e(v))
+  const qListen = (v) => Q(tx('🔊 Qual palavra você ouviu?', '🔊 Which word did you hear?'), v.w, wrong(v.w, allW), e(v), v.r)
+  const ks = P.items
+  return sh([...ks.map(qMean), ...sh(ks).slice(0, 4).map(qRead), ...sh(ks).slice(0, 3).map(qRev), ...sh(ks).slice(0, 3).map(qListen)])
+}
+
+function grammarQs(lv, P) {
+  const allM = LEVEL_CONTENT[lv].grammar.map(gm)
+  const e = (g) => `<b>${g.jp}</b> = ${gm(g)}<br>${gFull(g)}<br><small>${tx(g.tp, g.te)}</small>`
+  const meanQ = (g) => Q(g.jp, gm(g), wrong(gm(g), allM), e(g))
+  const fillQ = (g) => Q(`${g.s.replace('＿＿', '<u>　？　</u>')}<br><small class="sub">${tx(g.tp, g.te)}</small>`, g.a, g.w, e(g))
+  return [...sh(P.items).map(meanQ), ...sh(P.items).map(fillQ)]
+}
+
+const dokkaiQs = (P) =>
+  P.items.flatMap((d) => d.q.map(([q, a, w]) => Q(`<div class="lt-read">${d.t}</div><div class="lt-q">${q}</div>`, a, w.split(','), tx(d.pt, d.en))))
+
+const choukaiQs = (P) =>
+  sh(P.items).map((c) => Q(`<div class="lt-q">🔊 ${c.q}</div>`, c.a, c.w, `${c.s}<br><small>${tx(c.pt, c.en)}</small>`, c.s))
+
 export function ltQuestions(lv, i) {
   const P = levelPhases(lv)[i]
+  const ok = (l) => l.filter((q) => q.a && q.o.length >= 2)
+  if (P.type === 'vocab') return ok(vocabQs(lv, P))
+  if (P.type === 'grammar') return ok(grammarQs(lv, P))
+  if (P.type === 'dokkai') return ok(dokkaiQs(P))
+  if (P.type === 'choukai') return ok(choukaiQs(P))
   const all = KANJI_BY_LEVEL[lv]
   const allM = all.map(meaning)
   const allC = all.map((k) => k.c)
@@ -59,7 +122,7 @@ export function ltQuestions(lv, i) {
   return sh(l.filter((q) => q.a && q.o.length >= 2))
 }
 
-const key = (lv, i) => `${lv}:${i}`
+const key = (lv, i) => `${lv}:${levelPhases(lv)[i].id}`
 
 export function ltStart(lv, i) {
   state.ex = null
@@ -93,7 +156,7 @@ hooks.ltSave = ltSave
 export function ltLearnView() {
   const { lv, i } = state.ltLearn
   const P = levelPhases(lv)[i]
-  const cards = P.k
+  const cards = P.type !== 'kanji' ? extraLearnHtml(P) : P.k
     .map((k, j) => {
       const host = `lt-stroke-${j}`
       return `<div class="klearn-card">
@@ -114,10 +177,33 @@ export function ltLearnView() {
       <div class="duo-bar"><i style="width:30%"></i></div>
     </div>
     <h2 style="margin:0;text-align:center">${lv.toUpperCase()} · ${tx(P.t, P.tEn || P.t)}</h2>
-    <p class="sub" style="text-align:center">${P.review ? tx('Revise os kanji abaixo. O exercício sorteia 16 deles.', 'Review the kanji below. The exercise picks 16 of them.') : tx('Aprenda significado, leituras e traços. Depois vem o exercício.', 'Learn meaning, readings and strokes. Then comes the exercise.')}</p>
+    <p class="sub" style="text-align:center">${P.type !== 'kanji' ? extraLearnSub(P) : P.review ? tx('Revise os kanji abaixo. O exercício sorteia 16 deles.', 'Review the kanji below. The exercise picks 16 of them.') : tx('Aprenda significado, leituras e traços. Depois vem o exercício.', 'Learn meaning, readings and strokes. Then comes the exercise.')}</p>
     <div class="klearn-grid">${cards}</div>
     <div class="duo-footer"><button type="button" class="duo-cta" onclick="ltGo('${lv}',${i})">${tx('COMEÇAR EXERCÍCIO', 'START EXERCISE')}</button></div>
   </div>`
+}
+
+const sayBtn = (t, label = '🔊') => `<button type="button" data-say="${encodeURIComponent(t)}">${label}</button>`
+
+function extraLearnHtml(P) {
+  if (P.type === 'vocab')
+    return P.items
+      .map((v) => `<div class="klearn-card"><div class="klearn-char" style="font-size:2rem"><ruby>${v.w}<rt>${v.r}</rt></ruby></div><div class="klearn-meta"><b>${vm(v)}</b></div><div class="klearn-actions">${sayBtn(v.r)}</div></div>`)
+      .join('')
+  if (P.type === 'grammar')
+    return P.items
+      .map((g) => `<div class="klearn-card"><div class="klearn-char" style="font-size:1.5rem">${g.jp}</div><div class="klearn-meta"><b>${gm(g)}</b><small>${gFull(g)}<br>${tx(g.tp, g.te)}</small></div><div class="klearn-actions">${sayBtn(gFull(g), tx('🔊 Exemplo', '🔊 Example'))}</div></div>`)
+      .join('')
+  return ''
+}
+
+function extraLearnSub(P) {
+  return {
+    vocab: tx('Aprenda as palavras e a leitura. Toque em 🔊 para ouvir.', 'Learn the words and readings. Tap 🔊 to listen.'),
+    grammar: tx('Leia cada ponto e o exemplo. No exercício você escolhe o significado e completa frases.', 'Read each point and example. In the exercise you pick meanings and complete sentences.'),
+    dokkai: tx('Leia cada texto e responda em japonês, como na prova. A tradução aparece depois de responder.', 'Read each text and answer in Japanese, like the exam. The translation appears after you answer.'),
+    choukai: tx('Escute o áudio (🔊 repete, 🐢 mais devagar) e escolha a resposta, como na prova. O texto e a tradução aparecem depois de responder.', 'Listen to the audio (🔊 replay, 🐢 slower) and choose the answer, like the exam. The script and translation appear after you answer.'),
+  }[P.type]
 }
 
 export function ltClose() {
@@ -150,6 +236,13 @@ export function ltResult() {
   )
 }
 
+function preview(p) {
+  if (p.k) return p.k.map((k) => k.c).join('').slice(0, 10)
+  if (p.type === 'vocab') return p.items.slice(0, 3).map((v) => v.w).join('・')
+  if (p.type === 'grammar') return p.items.slice(0, 2).map((g) => g.jp).join('・')
+  return ''
+}
+
 /** Lista de fases do nível, agrupada em blocos de 10 fases. */
 export function levelTrailView(lv, tabsHtml, srsHtml) {
   const ph = levelPhases(lv)
@@ -161,17 +254,18 @@ export function levelTrailView(lv, tabsHtml, srsHtml) {
     const items = ph.slice(g, g + 10).map((p, j) => {
       const i = g + j
       const best = getTrailBest(key(lv, i))
-      return `<button type="button" style="display:block;width:100%;text-align:left;margin:4px 0" onclick="ltStart('${lv}',${i})">${done(i) ? '⭐' : p.review ? '🔁' : '漢'} ${i + 1}. ${tx(p.t, p.tEn || p.t)} <small class="sub">${p.k.map((k) => k.c).join('').slice(0, 10)}${best != null ? ` · ${best}%` : ''}</small></button>`
+      return `<button type="button" style="display:block;width:100%;text-align:left;margin:4px 0" onclick="ltStart('${lv}',${i})">${done(i) ? '⭐' : p.review ? '🔁' : p.icon || '漢'} ${i + 1}. ${tx(p.t, p.tEn || p.t)} <small class="sub">${preview(p)}${best != null ? ` · ${best}%` : ''}</small></button>`
     })
     const gDone = ph.slice(g, g + 10).filter((_, j) => done(g + j)).length
     const open = next >= g && next < g + 10
     groups.push(`<details ${open ? 'open' : ''}><summary><b>${tx('Fases', 'Stages')} ${g + 1}–${Math.min(g + 10, ph.length)}</b> <span class="sub">${gDone}/${Math.min(10, ph.length - g)} ★</span></summary>${items.join('')}</details>`)
   }
   const total = (KANJI_BY_LEVEL[lv] || []).length
+  const C = LEVEL_CONTENT[lv]
   return `<div class="panel" style="text-align:left">
     <p style="margin:0 0 10px">${tabsHtml}</p>
-    <b>${tx('Trilha', 'Path')} ${lv.toUpperCase()} · ${total} kanji</b>
-    <p class="sub">${doneN}/${ph.length} ${tx('fases', 'stages')} ★ · ${tx('Cada fase: estudar 10 kanji (significado, 音/訓, traços) → exercício. Erros vão para a revisão espaçada.', 'Each stage: study 10 kanji (meaning, 音/訓, strokes) → exercise. Mistakes go to spaced review.')}</p>
+    <b>${tx('Trilha', 'Path')} ${lv.toUpperCase()} · ${total} kanji${C ? ` · ${C.vocab.length} ${tx('palavras', 'words')} · ${C.grammar.length} ${tx('pontos de gramática', 'grammar points')}` : ''}</b>
+    <p class="sub">${doneN}/${ph.length} ${tx('fases', 'stages')} ★ · ${tx('As fases misturam 漢 kanji, 語 vocabulário, 文 gramática, 読 leitura e 聴 escuta, as partes da prova. Cada fase: estudar → exercício. Erros vão para a revisão espaçada.', 'Stages mix 漢 kanji, 語 vocabulary, 文 grammar, 読 reading and 聴 listening, the parts of the exam. Each stage: study → exercise. Mistakes go to spaced review.')}</p>
     ${srsHtml}
     ${next >= 0 ? `<p style="margin:0 0 10px"><button type="button" onclick="ltStart('${lv}',${next})" style="background:var(--ac);color:#fff">▶ ${tx('Continuar fase', 'Continue stage')} ${next + 1}</button></p>` : `<p>🎉 ${tx('Trilha completa!', 'Path complete!')}</p>`}
     ${groups.join('')}
