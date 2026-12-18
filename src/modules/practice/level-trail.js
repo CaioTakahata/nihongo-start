@@ -10,6 +10,7 @@ import { say } from '../audio.js'
 import { addXp, getTrailBest, notifyXp, renderXpBar, setTrailBest, xpOnce } from '../progress.js'
 import { state, hooks, render, sh, tx } from '../state.js'
 import { Q } from './exercises.js'
+import { FURI } from '../furigana.js'
 
 const CHUNK = 10
 const REVIEW_EVERY = 5
@@ -265,31 +266,55 @@ function preview(p) {
   return ''
 }
 
-/** Lista de fases do nível, agrupada em blocos de 10 fases. */
+/** Áreas da trilha, com as mesmas cores e ícones do N5. */
+const SECS = [
+  { id: 'goi', type: 'vocab', e: '語', get t() { return FURI.goi }, d: 'Estudar palavras → exercício', dEn: 'Study words → exercise', color: '#e0a04a' },
+  { id: 'bunpou', type: 'grammar', e: '文', get t() { return FURI.bunpou }, d: 'Estudar regras → exercício', dEn: 'Study rules → exercise', color: '#c97bdb' },
+  { id: 'choukai', type: 'choukai', e: '聴', get t() { return FURI.choukai }, d: 'Ouvir → responder', dEn: 'Listen → answer', color: '#4db8c4' },
+  { id: 'dokkai', type: 'dokkai', e: '読', get t() { return FURI.dokkai }, d: 'Ler → responder', dEn: 'Read → answer', color: '#e07a6a' },
+  { id: 'kanji', type: 'kanji', e: '漢', get t() { return FURI.kanji }, d: 'Significado, leituras, traços', dEn: 'Meaning, readings, strokes', color: '#d45b6a' },
+]
+
+/** Trilha do nível no mesmo visual do N5: cartões por área + seções que abrem a lista de fases. */
 export function levelTrailView(lv, tabsHtml, srsHtml) {
   const ph = levelPhases(lv)
   const done = (i) => (getTrailBest(key(lv, i)) || 0) >= 70
   const doneN = ph.filter((_, i) => done(i)).length
   const next = ph.findIndex((_, i) => !done(i))
-  const groups = []
-  for (let g = 0; g < ph.length; g += 10) {
-    const items = ph.slice(g, g + 10).map((p, j) => {
-      const i = g + j
-      const best = getTrailBest(key(lv, i))
-      return `<button type="button" style="display:block;width:100%;text-align:left;margin:4px 0" onclick="ltStart('${lv}',${i})">${done(i) ? '⭐' : p.review ? '🔁' : p.icon || '漢'} ${i + 1}. ${tx(p.t, p.tEn || p.t)} <small class="sub">${preview(p)}${best != null ? ` · ${best}%` : ''}</small></button>`
-    })
-    const gDone = ph.slice(g, g + 10).filter((_, j) => done(g + j)).length
-    const open = next >= g && next < g + 10
-    groups.push(`<details ${open ? 'open' : ''}><summary><b>${tx('Fases', 'Stages')} ${g + 1}–${Math.min(g + 10, ph.length)}</b> <span class="sub">${gDone}/${Math.min(10, ph.length - g)} ★</span></summary>${items.join('')}</details>`)
-  }
+  const openSecs = state.trailOpenSecs || {}
+  const items = (sec) => ph.map((p, i) => ({ p, i })).filter(({ p }) => p.type === sec.type)
+
+  const home = `<div class="home-grid">${SECS.map((s) => {
+    const l = items(s)
+    return `<button type="button" class="home-tile" data-trail-jump="${s.id}" style="--sec:${s.color}"><span class="big-ico">${s.e}</span><b>${s.t}</b><span>${l.filter(({ i }) => done(i)).length}/${l.length} ★ · ${tx(s.d, s.dEn)}</span></button>`
+  }).join('')}</div>`
+
+  const secs = SECS.map((s) => {
+    const l = items(s)
+    if (!l.length) return ''
+    const body = l
+      .map(({ p, i }) => {
+        const best = getTrailBest(key(lv, i))
+        const sub = [preview(p), best != null ? `${tx('melhor', 'best')}: ${best}%` : ''].filter(Boolean).join(' · ')
+        return `<button type="button" class="trail-item" onclick="ltStart('${lv}',${i})"><span class="num">${i + 1}</span><span style="font-size:1.35rem;min-width:32px;text-align:center">${done(i) ? '⭐' : p.review ? '🔁' : s.e}</span><span><b>${tx(p.t, p.tEn || p.t)}</b><br><small style="color:var(--mu)">${sub}</small></span></button>`
+      })
+      .join('')
+    return `<div class="trail-sec${openSecs[s.id] ? ' open' : ''}" data-sec="${s.id}" style="--sec:${s.color}"><button type="button" class="trail-sec-hd" data-trail-sec="${s.id}"><span style="font-size:1.4rem;color:var(--sec)">${s.e}</span><span><b>${s.t}</b><br><small style="color:var(--mu)">${l.filter(({ i }) => done(i)).length}/${l.length} ${tx('concluídas', 'done')} · ${tx(s.d, s.dEn)}</small></span><span class="chev">▸</span></button><div class="trail-sec-bd">${body}</div></div>`
+  }).join('')
+
   const total = (KANJI_BY_LEVEL[lv] || []).length
   const C = LEVEL_CONTENT[lv]
+  const cont =
+    next >= 0
+      ? `<div style="margin:0 0 12px;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)"><b>${tx('Próxima fase', 'Next stage')}</b><p class="sub" style="margin:4px 0 8px">${tx('Fase', 'Stage')} ${next + 1}: ${ph[next].icon || '漢'} ${tx(ph[next].t, ph[next].tEn || ph[next].t)}</p><button type="button" onclick="ltStart('${lv}',${next})" style="background:var(--ac);color:#fff">▶ ${tx('Continuar', 'Continue')}</button></div>`
+      : `<p>🎉 ${tx('Trilha completa!', 'Path complete!')}</p>`
   return `<div class="panel" style="text-align:left">
     <p style="margin:0 0 10px">${tabsHtml}</p>
-    <b>${tx('Trilha', 'Path')} ${lv.toUpperCase()} · ${total} kanji${C ? ` · ${C.vocab.length} ${tx('palavras', 'words')} · ${C.grammar.length} ${tx('pontos de gramática', 'grammar points')}` : ''}</b>
-    <p class="sub">${doneN}/${ph.length} ${tx('fases', 'stages')} ★ · ${tx('As fases misturam 漢 kanji, 語 vocabulário, 文 gramática, 読 leitura e 聴 escuta, as partes da prova. Cada fase: estudar → exercício. Erros vão para a revisão espaçada.', 'Stages mix 漢 kanji, 語 vocabulary, 文 grammar, 読 reading and 聴 listening, the parts of the exam. Each stage: study → exercise. Mistakes go to spaced review.')}</p>
+    <b>${tx('Trilha', 'Path')} ${lv.toUpperCase()}</b>
+    <p class="sub">${doneN}/${ph.length} ${tx('fases', 'stages')} ★ · ${total} kanji${C ? ` · ${C.vocab.length} ${tx('palavras', 'words')} · ${C.grammar.length} ${tx('pontos de gramática', 'grammar points')}` : ''} (${FURI.areas}). ${tx('Siga as fases em ordem pelo botão Continuar, ou escolha uma área abaixo.', 'Follow the stages in order with Continue, or pick an area below.')}</p>
     ${srsHtml}
-    ${next >= 0 ? `<p style="margin:0 0 10px"><button type="button" onclick="ltStart('${lv}',${next})" style="background:var(--ac);color:#fff">▶ ${tx('Continuar fase', 'Continue stage')} ${next + 1}</button></p>` : `<p>🎉 ${tx('Trilha completa!', 'Path complete!')}</p>`}
-    ${groups.join('')}
+    ${cont}
+    ${home}
+    ${secs}
   </div>`
 }
