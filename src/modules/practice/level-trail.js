@@ -4,6 +4,8 @@
  */
 import { KANJI_BY_LEVEL } from '../../data/kanji/index.js'
 import { LEVEL_CONTENT } from '../../data/levels-content/index.js'
+import { FURI_TEXT } from '../../data/levels-content/furi.js'
+import { alignRuby, renderFuri } from './furi-text.js'
 import { say } from '../audio.js'
 import { addXp, getTrailBest, notifyXp, renderXpBar, setTrailBest, xpOnce } from '../progress.js'
 import { state, hooks, render, sh, tx } from '../state.js'
@@ -66,6 +68,20 @@ function wrong(right, pool) {
   return [...new Set(sh(pool).filter((x) => x && x !== right))].slice(0, 3)
 }
 
+/** Kanji já aprendidos: níveis anteriores + fases de kanji concluídas (★) deste nível. */
+const ORDER = ['n5', 'n4', 'n3', 'n2', 'n1']
+let known = new Set()
+function setKnown(lv) {
+  known = new Set()
+  for (const l of ORDER.slice(0, ORDER.indexOf(lv))) KANJI_BY_LEVEL[l].forEach((k) => known.add(k.c))
+  levelPhases(lv).forEach((p, i) => {
+    if (p.type === 'kanji' && (getTrailBest(key(lv, i)) || 0) >= 70) p.k.forEach((k) => known.add(k.c))
+  })
+}
+/** Texto com furigana só nos kanji ainda não aprendidos. */
+const f = (s) => renderFuri(FURI_TEXT[s] ?? s, known)
+const fv = (v) => renderFuri(alignRuby(v.w, v.r), known)
+
 const vm = (v) => tx(v.pt, v.en)
 const gm = (g) => tx(g.pt, g.en)
 const gFull = (g) => g.s.replace('＿＿', g.a)
@@ -75,31 +91,36 @@ function vocabQs(lv, P) {
   const allM = all.map(vm)
   const allW = all.map((v) => v.w)
   const allR = all.map((v) => v.r)
+  const byW = Object.fromEntries(all.map((v) => [v.w, v]))
+  const fw = (w) => fv(byW[w])
   const e = (v) => `${v.w}（${v.r}）= ${vm(v)}`
-  const qMean = (v) => Q(v.w, vm(v), wrong(vm(v), allM), e(v))
+  const qMean = (v) => Q(fv(v), vm(v), wrong(vm(v), allM), e(v))
   const qRead = (v) => Q(`${v.w} — ${tx('leitura?', 'reading?')}`, v.r, wrong(v.r, allR), e(v))
-  const qRev = (v) => Q(vm(v), v.w, wrong(v.w, allW), e(v))
-  const qListen = (v) => Q(tx('🔊 Qual palavra você ouviu?', '🔊 Which word did you hear?'), v.w, wrong(v.w, allW), e(v), v.r)
+  const qRev = (v) => Q(vm(v), fv(v), wrong(v.w, allW).map(fw), e(v))
+  const qListen = (v) => Q(tx('🔊 Qual palavra você ouviu?', '🔊 Which word did you hear?'), fv(v), wrong(v.w, allW).map(fw), e(v), v.r)
   const ks = P.items
-  return sh([...ks.map(qMean), ...sh(ks).slice(0, 4).map(qRead), ...sh(ks).slice(0, 3).map(qRev), ...sh(ks).slice(0, 3).map(qListen)])
+  // Perguntar a leitura só de palavras cujos kanji a pessoa já aprendeu (sem furigana).
+  const readable = sh(ks.filter((v) => fv(v) === v.w)).slice(0, 4)
+  return sh([...ks.map(qMean), ...readable.map(qRead), ...sh(ks).slice(0, 7 - readable.length).map(qRev), ...sh(ks).slice(0, 3).map(qListen)])
 }
 
 function grammarQs(lv, P) {
   const allM = LEVEL_CONTENT[lv].grammar.map(gm)
-  const e = (g) => `<b>${g.jp}</b> = ${gm(g)}<br>${gFull(g)}<br><small>${tx(g.tp, g.te)}</small>`
-  const meanQ = (g) => Q(g.jp, gm(g), wrong(gm(g), allM), e(g))
-  const fillQ = (g) => Q(`${g.s.replace('＿＿', '<u>　？　</u>')}<br><small class="sub">${tx(g.tp, g.te)}</small>`, g.a, g.w, e(g))
+  const e = (g) => `<b>${f(g.jp)}</b> = ${gm(g)}<br>${f(gFull(g))}<br><small>${tx(g.tp, g.te)}</small>`
+  const meanQ = (g) => Q(f(g.jp), gm(g), wrong(gm(g), allM), e(g))
+  const fillQ = (g) => Q(`${f(g.s).replace('＿＿', '<u>　？　</u>')}<br><small class="sub">${tx(g.tp, g.te)}</small>`, f(g.a), g.w.map(f), e(g))
   return [...sh(P.items).map(meanQ), ...sh(P.items).map(fillQ)]
 }
 
 const dokkaiQs = (P) =>
-  P.items.flatMap((d) => d.q.map(([q, a, w]) => Q(`<div class="lt-read">${d.t}</div><div class="lt-q">${q}</div>`, a, w.split(','), tx(d.pt, d.en))))
+  P.items.flatMap((d) => d.q.map(([q, a, w]) => Q(`<div class="lt-read">${f(d.t)}</div><div class="lt-q">${f(q)}</div>`, f(a), w.split(',').map(f), tx(d.pt, d.en))))
 
 const choukaiQs = (P) =>
-  sh(P.items).map((c) => Q(`<div class="lt-q">🔊 ${c.q}</div>`, c.a, c.w, `${c.s}<br><small>${tx(c.pt, c.en)}</small>`, c.s))
+  sh(P.items).map((c) => Q(`<div class="lt-q">🔊 ${f(c.q)}</div>`, f(c.a), c.w.map(f), `${f(c.s)}<br><small>${tx(c.pt, c.en)}</small>`, c.s))
 
 export function ltQuestions(lv, i) {
   const P = levelPhases(lv)[i]
+  setKnown(lv)
   const ok = (l) => l.filter((q) => q.a && q.o.length >= 2)
   if (P.type === 'vocab') return ok(vocabQs(lv, P))
   if (P.type === 'grammar') return ok(grammarQs(lv, P))
@@ -156,6 +177,7 @@ hooks.ltSave = ltSave
 export function ltLearnView() {
   const { lv, i } = state.ltLearn
   const P = levelPhases(lv)[i]
+  setKnown(lv)
   const cards = P.type !== 'kanji' ? extraLearnHtml(P) : P.k
     .map((k, j) => {
       const host = `lt-stroke-${j}`
@@ -192,7 +214,7 @@ function extraLearnHtml(P) {
       .join('')
   if (P.type === 'grammar')
     return P.items
-      .map((g) => `<div class="klearn-card"><div class="klearn-char" style="font-size:1.5rem">${g.jp}</div><div class="klearn-meta"><b>${gm(g)}</b><small>${gFull(g)}<br>${tx(g.tp, g.te)}</small></div><div class="klearn-actions">${sayBtn(gFull(g), tx('🔊 Exemplo', '🔊 Example'))}</div></div>`)
+      .map((g) => `<div class="klearn-card"><div class="klearn-char" style="font-size:1.5rem">${f(g.jp)}</div><div class="klearn-meta"><b>${gm(g)}</b><small>${f(gFull(g))}<br>${tx(g.tp, g.te)}</small></div><div class="klearn-actions">${sayBtn(gFull(g), tx('🔊 Exemplo', '🔊 Example'))}</div></div>`)
       .join('')
   return ''
 }

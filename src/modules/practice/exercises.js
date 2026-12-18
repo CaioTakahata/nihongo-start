@@ -323,7 +323,7 @@ export function exView() {
         <span class="sub" style="margin:0;white-space:nowrap">${ex.s} ✓</span>
       </div>
       <div class="duo-prompt">
-        <div class="big" style="font-size:${q.q.length > 6 ? '1.55rem' : '3.6rem'}">${q.q}</div>
+        <div class="big" style="font-size:${q.q.replace(/<rt>.*?<\/rt>|<[^>]+>/g, '').length > 6 ? '1.55rem' : '3.6rem'}">${q.q}</div>
         ${q.s ? `<p><button type="button" onclick="exSay(1)">🔊</button> <button type="button" onclick="exSay(0.5)">🐢</button></p>` : ''}
       </div>
       <div class="duo-opts-stack">` +

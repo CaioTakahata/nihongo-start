@@ -1,5 +1,6 @@
 // Checa formato dos dados N4–N1 (vocab, gramática, leitura, escuta).
 import assert from 'node:assert'
+import { FURI_TEXT } from '../src/data/levels-content/furi.js'
 for (const lv of ['n4', 'n3', 'n2', 'n1']) {
   const m = await import(`../src/data/levels-content/${lv}.js`)
   const v = m.VOCAB.split('\n').map((l) => l.split('|'))
@@ -14,6 +15,8 @@ for (const lv of ['n4', 'n3', 'n2', 'n1']) {
   m.DOKKAI.forEach((d) => d.q.forEach((q) => assert.ok(q.length === 3 && !q[2].split(',').includes(q[1]), `${lv} dokkai: ${q[0]}`)))
   const c = m.CHOUKAI.split('\n').map((l) => l.split('|'))
   c.forEach((r) => assert.ok(r.length === 6 && r[3].split(',').length === 3, `${lv} choukai: ${r[1]}`))
+  for (const x of [...g.map((r) => r[3]), ...m.DOKKAI.map((d) => d.t), ...c.map((r) => r[0])])
+    assert.ok(FURI_TEXT[x], `${lv} sem furigana (rode node scripts/gen-furigana.mjs): ${x.slice(0, 20)}`)
   console.log(lv, `vocab ${v.length} · gramática ${g.length} · leitura ${m.DOKKAI.length} · escuta ${c.length}`)
 }
 console.log('content ok')
