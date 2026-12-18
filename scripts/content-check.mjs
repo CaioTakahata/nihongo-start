@@ -16,7 +16,7 @@ for (const lv of ['n4', 'n3', 'n2', 'n1']) {
   const c = m.CHOUKAI.split('\n').map((l) => l.split('|'))
   c.forEach((r) => assert.ok(r.length === 6 && r[3].split(',').length === 3, `${lv} choukai: ${r[1]}`))
   for (const x of [...g.map((r) => r[3]), ...m.DOKKAI.map((d) => d.t), ...c.map((r) => r[0])])
-    assert.ok(FURI_TEXT[x], `${lv} sem furigana (rode node scripts/gen-furigana.mjs): ${x.slice(0, 20)}`)
+    assert.ok(!/[\u4e00-\u9fff]/.test(x) || FURI_TEXT[x], `${lv} sem furigana (rode node scripts/gen-furigana.mjs): ${x.slice(0, 20)}`)
   console.log(lv, `vocab ${v.length} · gramática ${g.length} · leitura ${m.DOKKAI.length} · escuta ${c.length}`)
 }
 console.log('content ok')
