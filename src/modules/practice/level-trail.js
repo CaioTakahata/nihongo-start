@@ -14,6 +14,7 @@ import { FURI } from '../furigana.js'
 
 const CHUNK = 10
 const REVIEW_EVERY = 5
+const PRACTICE_EVERY = 6
 
 /** tipo, itens por fase, prefixo do id, ícone, nome pt, nome en */
 const EXTRA = [
@@ -52,7 +53,18 @@ export function levelPhases(lv) {
     out.push(k)
   })
   while (e < extras.length) out.push(extras[e++])
-  return (cache[lv] = out)
+  // A cada PRACTICE_EVERY fases, uma prática que mistura o que já foi estudado (e uma final no fim).
+  const full = []
+  let n = 0
+  out.forEach((p, j) => {
+    full.push(p)
+    const last = j === out.length - 1
+    if ((j + 1) % PRACTICE_EVERY === 0 || last) {
+      n++
+      full.push({ type: 'practice', id: 'p' + n, icon: '🎯', t: last ? 'Prática final' : `Prática ${n}`, tEn: last ? 'Final practice' : `Practice ${n}` })
+    }
+  })
+  return (cache[lv] = full)
 }
 
 const split = (s) =>
@@ -120,8 +132,21 @@ const choukaiQs = (P) =>
   sh(P.items).map((c) => Q(`<div class="lt-q">🔊 ${f(c.q)}</div>`, f(c.a), c.w.map(f), `${f(c.s)}<br><small>${tx(c.pt, c.en)}</small>`, c.s))
 
 export function ltQuestions(lv, i) {
-  const P = levelPhases(lv)[i]
   setKnown(lv)
+  const P = levelPhases(lv)[i]
+  return P.type === 'practice' ? practiceQs(lv, i) : phaseQs(lv, P)
+}
+
+/** Prática: mais perguntas das últimas fases, algumas das antigas (todas já liberadas antes dela). */
+function practiceQs(lv, i) {
+  const prev = levelPhases(lv).slice(0, i).filter((p) => p.type !== 'practice')
+  const recent = prev.slice(-PRACTICE_EVERY)
+  const older = prev.slice(0, -PRACTICE_EVERY)
+  const take = (ps, n) => sh(ps.flatMap((p) => sh(phaseQs(lv, p)).slice(0, p.type === 'dokkai' || p.type === 'choukai' ? 1 : 3))).slice(0, n)
+  return sh([...take(recent, older.length ? 9 : 15), ...take(older, 6)])
+}
+
+function phaseQs(lv, P) {
   const ok = (l) => l.filter((q) => q.a && q.o.length >= 2)
   if (P.type === 'vocab') return ok(vocabQs(lv, P))
   if (P.type === 'grammar') return ok(grammarQs(lv, P))
@@ -225,6 +250,7 @@ function extraLearnSub(P) {
     vocab: tx('Aprenda as palavras e a leitura. Toque em 🔊 para ouvir.', 'Learn the words and readings. Tap 🔊 to listen.'),
     grammar: tx('Leia cada ponto e o exemplo. No exercício você escolhe o significado e completa frases.', 'Read each point and example. In the exercise you pick meanings and complete sentences.'),
     dokkai: tx('Leia cada texto e responda em japonês, como na prova. A tradução aparece depois de responder.', 'Read each text and answer in Japanese, like the exam. The translation appears after you answer.'),
+    practice: tx('Prática: perguntas das últimas fases e algumas das antigas, misturando kanji, vocabulário, gramática, leitura e escuta.', 'Practice: questions from the latest stages plus some older ones, mixing kanji, vocabulary, grammar, reading and listening.'),
     choukai: tx('Escute o áudio (🔊 repete, 🐢 mais devagar) e escolha a resposta, como na prova. O texto e a tradução aparecem depois de responder.', 'Listen to the audio (🔊 replay, 🐢 slower) and choose the answer, like the exam. The script and translation appear after you answer.'),
   }[P.type]
 }
@@ -273,6 +299,7 @@ const SECS = [
   { id: 'choukai', type: 'choukai', e: '聴', get t() { return FURI.choukai }, d: 'Ouvir → responder', dEn: 'Listen → answer', color: '#4db8c4' },
   { id: 'dokkai', type: 'dokkai', e: '読', get t() { return FURI.dokkai }, d: 'Ler → responder', dEn: 'Read → answer', color: '#e07a6a' },
   { id: 'kanji', type: 'kanji', e: '漢', get t() { return FURI.kanji }, d: 'Significado, leituras, traços', dEn: 'Meaning, readings, strokes', color: '#d45b6a' },
+  { id: 'pratica', type: 'practice', e: '🎯', t: 'Prática', tEn: 'Practice', d: 'Mistura do que você já estudou', dEn: 'Mix of what you studied', color: '#d4a84b' },
 ]
 
 /** Trilha do nível no mesmo visual do N5: cartões por área + seções que abrem a lista de fases. */
@@ -281,12 +308,14 @@ export function levelTrailView(lv, tabsHtml, srsHtml) {
   const done = (i) => (getTrailBest(key(lv, i)) || 0) >= 70
   const doneN = ph.filter((_, i) => done(i)).length
   const next = ph.findIndex((_, i) => !done(i))
+  // Em ordem, como no N5: libera a fase quando a anterior tem ★.
+  const isOpen = (i) => i === 0 || done(i) || done(i - 1)
   const openSecs = state.trailOpenSecs || {}
   const items = (sec) => ph.map((p, i) => ({ p, i })).filter(({ p }) => p.type === sec.type)
 
   const home = `<div class="home-grid">${SECS.map((s) => {
     const l = items(s)
-    return `<button type="button" class="home-tile" data-trail-jump="${s.id}" style="--sec:${s.color}"><span class="big-ico">${s.e}</span><b>${s.t}</b><span>${l.filter(({ i }) => done(i)).length}/${l.length} ★ · ${tx(s.d, s.dEn)}</span></button>`
+    return `<button type="button" class="home-tile" data-trail-jump="${s.id}" style="--sec:${s.color}"><span class="big-ico">${s.e}</span><b>${tx(s.t, s.tEn || s.t)}</b><span>${l.filter(({ i }) => done(i)).length}/${l.length} ★ · ${tx(s.d, s.dEn)}</span></button>`
   }).join('')}</div>`
 
   const secs = SECS.map((s) => {
@@ -296,10 +325,11 @@ export function levelTrailView(lv, tabsHtml, srsHtml) {
       .map(({ p, i }) => {
         const best = getTrailBest(key(lv, i))
         const sub = [preview(p), best != null ? `${tx('melhor', 'best')}: ${best}%` : ''].filter(Boolean).join(' · ')
-        return `<button type="button" class="trail-item" onclick="ltStart('${lv}',${i})"><span class="num">${i + 1}</span><span style="font-size:1.35rem;min-width:32px;text-align:center">${done(i) ? '⭐' : p.review ? '🔁' : s.e}</span><span><b>${tx(p.t, p.tEn || p.t)}</b><br><small style="color:var(--mu)">${sub}</small></span></button>`
+        const open = isOpen(i)
+        return `<button type="button" class="trail-item" ${open ? `onclick="ltStart('${lv}',${i})"` : 'disabled style="opacity:.5"'}><span class="num">${i + 1}</span><span style="font-size:1.35rem;min-width:32px;text-align:center">${done(i) ? '⭐' : !open ? '🔒' : p.review ? '🔁' : s.e}</span><span><b>${tx(p.t, p.tEn || p.t)}</b><br><small style="color:var(--mu)">${sub}</small></span></button>`
       })
       .join('')
-    return `<div class="trail-sec${openSecs[s.id] ? ' open' : ''}" data-sec="${s.id}" style="--sec:${s.color}"><button type="button" class="trail-sec-hd" data-trail-sec="${s.id}"><span style="font-size:1.4rem;color:var(--sec)">${s.e}</span><span><b>${s.t}</b><br><small style="color:var(--mu)">${l.filter(({ i }) => done(i)).length}/${l.length} ${tx('concluídas', 'done')} · ${tx(s.d, s.dEn)}</small></span><span class="chev">▸</span></button><div class="trail-sec-bd">${body}</div></div>`
+    return `<div class="trail-sec${openSecs[s.id] ? ' open' : ''}" data-sec="${s.id}" style="--sec:${s.color}"><button type="button" class="trail-sec-hd" data-trail-sec="${s.id}"><span style="font-size:1.4rem;color:var(--sec)">${s.e}</span><span><b>${tx(s.t, s.tEn || s.t)}</b><br><small style="color:var(--mu)">${l.filter(({ i }) => done(i)).length}/${l.length} ${tx('concluídas', 'done')} · ${tx(s.d, s.dEn)}</small></span><span class="chev">▸</span></button><div class="trail-sec-bd">${body}</div></div>`
   }).join('')
 
   const total = (KANJI_BY_LEVEL[lv] || []).length
@@ -311,7 +341,7 @@ export function levelTrailView(lv, tabsHtml, srsHtml) {
   return `<div class="panel" style="text-align:left">
     <p style="margin:0 0 10px">${tabsHtml}</p>
     <b>${tx('Trilha', 'Path')} ${lv.toUpperCase()}</b>
-    <p class="sub">${doneN}/${ph.length} ${tx('fases', 'stages')} ★ · ${total} kanji${C ? ` · ${C.vocab.length} ${tx('palavras', 'words')} · ${C.grammar.length} ${tx('pontos de gramática', 'grammar points')}` : ''} (${FURI.areas}). ${tx('Siga as fases em ordem pelo botão Continuar, ou escolha uma área abaixo.', 'Follow the stages in order with Continue, or pick an area below.')}</p>
+    <p class="sub">${doneN}/${ph.length} ${tx('fases', 'stages')} ★ · ${total} kanji${C ? ` · ${C.vocab.length} ${tx('palavras', 'words')} · ${C.grammar.length} ${tx('pontos de gramática', 'grammar points')}` : ''} (${FURI.areas}). ${tx('Siga em ordem: cada fase libera quando a anterior tem ★ (70%). A cada 6 fases vem uma 🎯 Prática que mistura o que você já estudou.', 'Go in order: each stage unlocks when the previous one has ★ (70%). Every 6 stages there is a 🎯 Practice mixing what you already studied.')}</p>
     ${srsHtml}
     ${cont}
     ${home}
