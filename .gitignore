@@ -8,3 +8,4 @@ dist/
 .vscode/
 .idea/
 scripts/_n*.json
+scripts/pdf-extract/*.txt

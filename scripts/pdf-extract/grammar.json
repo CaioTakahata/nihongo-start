@@ -1,0 +1,402 @@
+[
+  {
+    "jp": "ちゃいけない",
+    "r": "cha ikenai / ja ikenai",
+    "m": "must not do (spoken Japanese)"
+  },
+  {
+    "jp": "だ・です",
+    "r": "da / desu",
+    "m": "to be (am, is, are, were, used to)"
+  },
+  {
+    "jp": "だけ",
+    "r": "dake",
+    "m": "only; just; as much as"
+  },
+  {
+    "jp": "だろう",
+    "r": "darou",
+    "m": "I think; it seems; probably; right?"
+  },
+  {
+    "jp": "で",
+    "r": "in; at; on; by; with; via",
+    "m": "de"
+  },
+  {
+    "jp": "でも",
+    "r": "demo",
+    "m": "but; however"
+  },
+  {
+    "jp": "でしょう",
+    "r": "deshou",
+    "m": "I think; it seems; probably; right?"
+  },
+  {
+    "jp": "どんな",
+    "r": "donna",
+    "m": "what kind of; what sort of"
+  },
+  {
+    "jp": "どうして",
+    "r": "doushite",
+    "m": "why; for what reason; how"
+  },
+  {
+    "jp": "どうやって",
+    "r": "douyatte",
+    "m": "how; in what way; by what means​"
+  },
+  {
+    "jp": "が",
+    "r": "subject marker; however; but",
+    "m": "ga"
+  },
+  {
+    "jp": "があります",
+    "r": "ga arimasu",
+    "m": "there is; is (non-living things)"
+  },
+  {
+    "jp": "がほしい",
+    "r": "ga hoshii",
+    "m": "to want something"
+  },
+  {
+    "jp": "がいます",
+    "r": "ga imasu",
+    "m": "there is; to be; is (living things)"
+  },
+  {
+    "jp": "ほうがいい",
+    "r": "hou ga ii",
+    "m": "had better; it'd be better to; should~"
+  },
+  {
+    "jp": "い",
+    "r": "-adjectives",
+    "m": "i-adjectives"
+  },
+  {
+    "jp": "一番",
+    "r": "ichiban",
+    "m": "the most; the best"
+  },
+  {
+    "jp": "一緒に",
+    "r": "issho ni",
+    "m": "together"
+  },
+  {
+    "jp": "いつも",
+    "r": "itsumo",
+    "m": "always; usually; habitually"
+  },
+  {
+    "jp": "じゃない",
+    "r": "janai / dewa nai",
+    "m": "to not be (am not; is not; are not)"
+  },
+  {
+    "jp": "か",
+    "r": "question particle",
+    "m": "ka"
+  },
+  {
+    "jp": "か～か",
+    "r": "ka~ka",
+    "m": "or"
+  },
+  {
+    "jp": "から",
+    "r": "kara",
+    "m": "because; since; from"
+  },
+  {
+    "jp": "方",
+    "r": "kata",
+    "m": "way of doing something; how to do"
+  },
+  {
+    "jp": "けど",
+    "r": "kedo",
+    "m": "but; however; although"
+  },
+  {
+    "jp": "けれども",
+    "r": "keredo mo",
+    "m": "but; however; although"
+  },
+  {
+    "jp": "まだ",
+    "r": "mada",
+    "m": "still; not yet"
+  },
+  {
+    "jp": "まだ～ていません",
+    "r": "mada ~te imasen",
+    "m": "have not yet"
+  },
+  {
+    "jp": "まで",
+    "r": "made",
+    "m": "until ~; as far as ~; to (an extent)"
+  },
+  {
+    "jp": "前に",
+    "r": "mae ni",
+    "m": "before ~; in front of ~"
+  },
+  {
+    "jp": "ませんか",
+    "r": "masen ka",
+    "m": "would you; do you want to; shall we~"
+  },
+  {
+    "jp": "ましょう",
+    "r": "mashou",
+    "m": "let's ~; shall we ~"
+  },
+  {
+    "jp": "ましょうか",
+    "r": "mashouka",
+    "m": "shall I ~; used to offer help"
+  },
+  {
+    "jp": "も",
+    "r": "too; also; as well",
+    "m": "mo"
+  },
+  {
+    "jp": "もう",
+    "r": "mou",
+    "m": "already; anymore; again; other"
+  },
+  {
+    "jp": "な",
+    "r": "-adjectives",
+    "m": "na-adjectives"
+  },
+  {
+    "jp": "なあ",
+    "r": "naa",
+    "m": "confirmation; admiration, etc"
+  },
+  {
+    "jp": "ないで",
+    "r": "naide",
+    "m": "without doing~"
+  },
+  {
+    "jp": "ないでください",
+    "r": "naide kudasai",
+    "m": "please don't do"
+  },
+  {
+    "jp": "なくてもいい",
+    "r": "naku temo ii",
+    "m": "don't have to"
+  },
+  {
+    "jp": "なくちゃ",
+    "r": "nakucha",
+    "m": "must do; need to; gotta do"
+  },
+  {
+    "jp": "なくてはいけない",
+    "r": "nakute wa ikenai",
+    "m": "must do; need to do"
+  },
+  {
+    "jp": "なくてはならない",
+    "r": "nakute wa naranai",
+    "m": "must do; need to do"
+  },
+  {
+    "jp": "なる",
+    "r": "naru",
+    "m": "to become"
+  },
+  {
+    "jp": "んです",
+    "r": "ndesu",
+    "m": "to explain something; emphasis"
+  },
+  {
+    "jp": "ね",
+    "r": null,
+    "m": "ne"
+  },
+  {
+    "jp": "に",
+    "r": "destination particle; in; at; on; to",
+    "m": "ni"
+  },
+  {
+    "jp": "にいく",
+    "r": "ni iku",
+    "m": "go to do"
+  },
+  {
+    "jp": "にする",
+    "r": "ni suru",
+    "m": "to decide on"
+  },
+  {
+    "jp": "に",
+    "r": "ni/e",
+    "m": "to (indicates direction / destination)"
+  },
+  {
+    "jp": "の",
+    "r": "possessive particle",
+    "m": "no"
+  },
+  {
+    "jp": "のです",
+    "r": "no desu",
+    "m": "to explain something; emphasis"
+  },
+  {
+    "jp": "のが下手",
+    "r": "no ga heta",
+    "m": "to be bad at doing something"
+  },
+  {
+    "jp": "のが上手",
+    "r": "no ga jouzu",
+    "m": "to be good at"
+  },
+  {
+    "jp": "のが好き",
+    "r": "no ga suki",
+    "m": "to like doing something"
+  },
+  {
+    "jp": "の中で",
+    "r": "[A]",
+    "m": "no naka de [A] ga"
+  },
+  {
+    "jp": "ので",
+    "r": "node",
+    "m": "because of; given that; since"
+  },
+  {
+    "jp": "を",
+    "r": "o / wo",
+    "m": "object marker particle"
+  },
+  {
+    "jp": "をください",
+    "r": "o kudasai",
+    "m": "please give me~"
+  },
+  {
+    "jp": "しかし",
+    "r": "shikashi",
+    "m": "but; however"
+  },
+  {
+    "jp": "すぎる",
+    "r": "sugiru",
+    "m": "too much"
+  },
+  {
+    "jp": "たことがある",
+    "r": "ta koto ga aru",
+    "m": "to have done something before"
+  },
+  {
+    "jp": "たい",
+    "r": "tai",
+    "m": "want to do something"
+  },
+  {
+    "jp": "たり～たり",
+    "r": "tari~tari",
+    "m": "do such things as A and B"
+  },
+  {
+    "jp": "てある",
+    "r": "te aru",
+    "m": "is/has been done (resulting state)"
+  },
+  {
+    "jp": "ている",
+    "r": "te iru",
+    "m": "ongoing action or current state"
+  },
+  {
+    "jp": "てから",
+    "r": "te kara",
+    "m": "after doing~"
+  },
+  {
+    "jp": "てください",
+    "r": "te kudasai",
+    "m": "please do"
+  },
+  {
+    "jp": "てはいけない",
+    "r": "te wa ikenai",
+    "m": "must not; may not; cannot"
+  },
+  {
+    "jp": "てもいいです",
+    "r": "temo ii desu",
+    "m": "is OK to..; is alright to..; may I..?"
+  },
+  {
+    "jp": "と",
+    "r": "and; with; as; connecting particle",
+    "m": "to"
+  },
+  {
+    "jp": "とき",
+    "r": "toki",
+    "m": "when; at this time"
+  },
+  {
+    "jp": "とても",
+    "r": "totemo",
+    "m": "very; awfully; exceedingly​"
+  },
+  {
+    "jp": "つもり",
+    "r": "tsumori",
+    "m": "plan to ~; intend to ~"
+  },
+  {
+    "jp": "は",
+    "r": "wa - topic marker",
+    "m": "topic marker"
+  },
+  {
+    "jp": "は〜より・・・です",
+    "r": "wa ~yori... desu",
+    "m": "[A] is more ~ than [B]"
+  },
+  {
+    "jp": "はどうですか",
+    "r": "wa dou desu ka",
+    "m": "how about; how is"
+  },
+  {
+    "jp": "や",
+    "r": "and; or; connecting particle",
+    "m": "ya"
+  },
+  {
+    "jp": "よ",
+    "r": "you know; emphasis (ending particle)",
+    "m": "yo"
+  },
+  {
+    "jp": "より～ほうが",
+    "r": "yori ~hou ga",
+    "m": "[A] is more than [B]"
+  }
+]

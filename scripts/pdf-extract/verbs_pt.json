@@ -1,0 +1,744 @@
+[
+  {
+    "jp": "あびます",
+    "dict": "浴びる",
+    "r": "abiru",
+    "pt": "shower",
+    "en": "shower"
+  },
+  {
+    "jp": "あげます",
+    "dict": "上げる",
+    "r": "ageru",
+    "pt": "to raise; to elevate",
+    "en": "to raise; to elevate"
+  },
+  {
+    "jp": "開ける",
+    "dict": "開ける",
+    "r": "akeru",
+    "pt": "to open",
+    "en": "to open"
+  },
+  {
+    "jp": "あきます",
+    "dict": "開く",
+    "r": "aku",
+    "pt": "to open",
+    "en": "to open"
+  },
+  {
+    "jp": "あらいます",
+    "dict": "洗う",
+    "r": "arau",
+    "pt": "to wash",
+    "en": "to wash"
+  },
+  {
+    "jp": "あります",
+    "dict": "ある",
+    "r": "aru",
+    "pt": "aru",
+    "en": ""
+  },
+  {
+    "jp": "あるきます",
+    "dict": "歩く",
+    "r": "aruku",
+    "pt": "to walk",
+    "en": "to walk"
+  },
+  {
+    "jp": "あそびます",
+    "dict": "遊ぶ",
+    "r": "asobu",
+    "pt": "to play",
+    "en": "to play"
+  },
+  {
+    "jp": "あいます",
+    "dict": "会う",
+    "r": "au",
+    "pt": "to meet",
+    "en": "to meet"
+  },
+  {
+    "jp": "ちがいます",
+    "dict": "違う",
+    "r": "chigau",
+    "pt": "to differ",
+    "en": "to differ"
+  },
+  {
+    "jp": "だします",
+    "dict": "出す",
+    "r": "dasu",
+    "pt": "to take out; to get out;",
+    "en": "to take out; to get out;"
+  },
+  {
+    "jp": "でかけます",
+    "dict": "出かける",
+    "r": "dekakeru",
+    "pt": "to go out; to leave; to depart",
+    "en": "to go out; to leave; to depart"
+  },
+  {
+    "jp": "でます",
+    "dict": "出る",
+    "r": "deru",
+    "pt": "to leave; to exit Present Positive Dictionary Form Meaning Present Positive form Present Negative form Past Positive form",
+    "en": "to leave; to exit Present Positive Dictionary Form Meaning Present Positive form Present Negative form Past Positive form"
+  },
+  {
+    "jp": "ふきます",
+    "dict": "吹く",
+    "r": "fuku",
+    "pt": "to blow",
+    "en": "to blow"
+  },
+  {
+    "jp": "ふります",
+    "dict": "降る",
+    "r": "furu",
+    "pt": "to fall",
+    "en": "to fall"
+  },
+  {
+    "jp": "はいります",
+    "dict": "入る",
+    "r": "hairu",
+    "pt": "to enter; to go into",
+    "en": "to enter; to go into"
+  },
+  {
+    "jp": "はじまります",
+    "dict": "始まる",
+    "r": "hajimaru",
+    "pt": "to begin",
+    "en": "to begin"
+  },
+  {
+    "jp": "はきます",
+    "dict": "履く",
+    "r": "haku",
+    "pt": "trousers",
+    "en": "trousers"
+  },
+  {
+    "jp": "はなします",
+    "dict": "話す",
+    "r": "hanasu",
+    "pt": "to speak; to talk",
+    "en": "to speak; to talk"
+  },
+  {
+    "jp": "はれます",
+    "dict": "晴れる",
+    "r": "hareru",
+    "pt": "to be sunny",
+    "en": "to be sunny"
+  },
+  {
+    "jp": "はります",
+    "dict": "貼る",
+    "r": "haru",
+    "pt": "to stick; to paste",
+    "en": "to stick; to paste"
+  },
+  {
+    "jp": "はしります",
+    "dict": "走る",
+    "r": "hashiru",
+    "pt": "to run",
+    "en": "to run"
+  },
+  {
+    "jp": "はたらきます",
+    "dict": "働く",
+    "r": "hataraku",
+    "pt": "to work",
+    "en": "to work"
+  },
+  {
+    "jp": "ひきます",
+    "dict": "引く",
+    "r": "hiku",
+    "pt": "to pull",
+    "en": "to pull"
+  },
+  {
+    "jp": "ひきます",
+    "dict": "弾く",
+    "r": "hiku",
+    "pt": "to play",
+    "en": "to play"
+  },
+  {
+    "jp": "いきます",
+    "dict": "行く",
+    "r": "iku",
+    "pt": "to go; to move",
+    "en": "to go; to move"
+  },
+  {
+    "jp": "いれます",
+    "dict": "入れる",
+    "r": "ireru",
+    "pt": "to put in; to let in",
+    "en": "to put in; to let in"
+  },
+  {
+    "jp": "います",
+    "dict": "居る",
+    "r": "iru",
+    "pt": "iru",
+    "en": ""
+  },
+  {
+    "jp": "いります",
+    "dict": "要る",
+    "r": "iru",
+    "pt": "to be needed Present Positive Dictionary Form Meaning Present Positive form Present Negative form Past Positive form",
+    "en": "to be needed Present Positive Dictionary Form Meaning Present Positive form Present Negative form Past Positive form"
+  },
+  {
+    "jp": "いいます",
+    "dict": "言う",
+    "r": "iu",
+    "pt": "to say; to call",
+    "en": "to say; to call"
+  },
+  {
+    "jp": "かえります",
+    "dict": "帰る",
+    "r": "kaeru",
+    "pt": "to go back",
+    "en": "to go back"
+  },
+  {
+    "jp": "かえします",
+    "dict": "返す",
+    "r": "kaesu",
+    "pt": "to return something",
+    "en": "to return something"
+  },
+  {
+    "jp": "かかります",
+    "dict": "掛かる",
+    "r": "kakaru",
+    "pt": "kakaru",
+    "en": ""
+  },
+  {
+    "jp": "かけます",
+    "dict": "掛ける",
+    "r": "kakeru",
+    "pt": "to hang up; to",
+    "en": "to hang up; to"
+  },
+  {
+    "jp": "かきます",
+    "dict": "書く",
+    "r": "kaku",
+    "pt": "to write",
+    "en": "to write"
+  },
+  {
+    "jp": "かります",
+    "dict": "借りる",
+    "r": "kariru",
+    "pt": "to borrow",
+    "en": "to borrow"
+  },
+  {
+    "jp": "かします",
+    "dict": "貸す",
+    "r": "kasu",
+    "pt": "to lend; to loan",
+    "en": "to lend; to loan"
+  },
+  {
+    "jp": "かいます",
+    "dict": "買う",
+    "r": "kau",
+    "pt": "to buy; to purchase",
+    "en": "to buy; to purchase"
+  },
+  {
+    "jp": "けします",
+    "dict": "消す",
+    "r": "kesu",
+    "pt": "off power",
+    "en": "off power"
+  },
+  {
+    "jp": "きえます",
+    "dict": "消える",
+    "r": "kieru",
+    "pt": "to disappear",
+    "en": "to disappear"
+  },
+  {
+    "jp": "ききます",
+    "dict": "聞く",
+    "r": "kiku",
+    "pt": "to hear; to listen; to ask",
+    "en": "to hear; to listen; to ask"
+  },
+  {
+    "jp": "きります",
+    "dict": "切る",
+    "r": "kiru",
+    "pt": "to cut",
+    "en": "to cut"
+  },
+  {
+    "jp": "きます",
+    "dict": "着る",
+    "r": "kiru",
+    "pt": "to wear Present Positive Dictionary Form Meaning Present Positive form Present Negative form Past Positive form",
+    "en": "to wear Present Positive Dictionary Form Meaning Present Positive form Present Negative form Past Positive form"
+  },
+  {
+    "jp": "こまります",
+    "dict": "困る",
+    "r": "komaru",
+    "pt": "to be troubled",
+    "en": "to be troubled"
+  },
+  {
+    "jp": "こたえます",
+    "dict": "答える",
+    "r": "kotaeru",
+    "pt": "to answer",
+    "en": "to answer"
+  },
+  {
+    "jp": "くもります",
+    "dict": "曇る",
+    "r": "kumoru",
+    "pt": "to become cloudy",
+    "en": "to become cloudy"
+  },
+  {
+    "jp": "きます",
+    "dict": "来る",
+    "r": "kuru",
+    "pt": "to come",
+    "en": "to come"
+  },
+  {
+    "jp": "まがります",
+    "dict": "曲がる",
+    "r": "magaru",
+    "pt": "magaru",
+    "en": ""
+  },
+  {
+    "jp": "まちます",
+    "dict": "待つ",
+    "r": "matsu",
+    "pt": "to wait",
+    "en": "to wait"
+  },
+  {
+    "jp": "みがきます",
+    "dict": "磨く",
+    "r": "migaku",
+    "pt": "to polish; to",
+    "en": "to polish; to"
+  },
+  {
+    "jp": "みます",
+    "dict": "見る",
+    "r": "miru",
+    "pt": "to see; to look",
+    "en": "to see; to look"
+  },
+  {
+    "jp": "みせます",
+    "dict": "見せる",
+    "r": "miseru",
+    "pt": "to show; to display",
+    "en": "to show; to display"
+  },
+  {
+    "jp": "もちます",
+    "dict": "持つ",
+    "r": "motsu",
+    "pt": "to hold",
+    "en": "to hold"
+  },
+  {
+    "jp": "なきます",
+    "dict": "鳴く",
+    "r": "naku",
+    "pt": "animal noise. to chirp",
+    "en": "animal noise. to chirp"
+  },
+  {
+    "jp": "なくします",
+    "dict": "無くす",
+    "r": "nakusu",
+    "pt": "to lose",
+    "en": "to lose"
+  },
+  {
+    "jp": "ならべます",
+    "dict": "並べる",
+    "r": "naraberu",
+    "pt": "up",
+    "en": "up"
+  },
+  {
+    "jp": "ならびます",
+    "dict": "並ぶ",
+    "r": "narabu",
+    "pt": "to line up",
+    "en": "to line up"
+  },
+  {
+    "jp": "ならいます",
+    "dict": "習う",
+    "r": "narau",
+    "pt": "to be taught; to learn Present Positive Dictionary Form Meaning Present Positive form Present Negative form Past Positive form",
+    "en": "to be taught; to learn Present Positive Dictionary Form Meaning Present Positive form Present Negative form Past Positive form"
+  },
+  {
+    "jp": "ねます",
+    "dict": "寝る",
+    "r": "neru",
+    "pt": "to sleep",
+    "en": "to sleep"
+  },
+  {
+    "jp": "のぼります",
+    "dict": "登る",
+    "r": "noboru",
+    "pt": "to climb",
+    "en": "to climb"
+  },
+  {
+    "jp": "のみます",
+    "dict": "飲む",
+    "r": "nomu",
+    "pt": "to drink",
+    "en": "to drink"
+  },
+  {
+    "jp": "のります",
+    "dict": "乗る",
+    "r": "noru",
+    "pt": "noru",
+    "en": ""
+  },
+  {
+    "jp": "ぬぎます",
+    "dict": "脱ぐ",
+    "r": "nugu",
+    "pt": "to take off clothes",
+    "en": "to take off clothes"
+  },
+  {
+    "jp": "おぼえます",
+    "dict": "覚える",
+    "r": "oboeru",
+    "pt": "to remember",
+    "en": "to remember"
+  },
+  {
+    "jp": "おきます",
+    "dict": "起きる",
+    "r": "okiru",
+    "pt": "to get up; to wake up",
+    "en": "to get up; to wake up"
+  },
+  {
+    "jp": "おきます",
+    "dict": "置く",
+    "r": "oku",
+    "pt": "to put; to place",
+    "en": "to put; to place"
+  },
+  {
+    "jp": "おります",
+    "dict": "降りる",
+    "r": "oriru",
+    "pt": "to get off",
+    "en": "to get off"
+  },
+  {
+    "jp": "おしえます",
+    "dict": "教える",
+    "r": "oshieru",
+    "pt": "to teach",
+    "en": "to teach"
+  },
+  {
+    "jp": "おします",
+    "dict": "押す",
+    "r": "osu",
+    "pt": "to push; to press",
+    "en": "to push; to press"
+  },
+  {
+    "jp": "おわります",
+    "dict": "終る",
+    "r": "owaru",
+    "pt": "to finish; to end",
+    "en": "to finish; to end"
+  },
+  {
+    "jp": "およぎます",
+    "dict": "泳ぐ",
+    "r": "oyogu",
+    "pt": "to swim",
+    "en": "to swim"
+  },
+  {
+    "jp": "りょうりをします",
+    "dict": "料理をする",
+    "r": "form",
+    "pt": "Present Negative form Past Positive form",
+    "en": "Present Negative form Past Positive form"
+  },
+  {
+    "jp": "さきます",
+    "dict": "咲く",
+    "r": "saku",
+    "pt": "to bloom",
+    "en": "to bloom"
+  },
+  {
+    "jp": "さします",
+    "dict": "差す",
+    "r": "sasu",
+    "pt": "to stretch out umbrella",
+    "en": "to stretch out umbrella"
+  },
+  {
+    "jp": "しまります",
+    "dict": "閉まる",
+    "r": "shimaru",
+    "pt": "closed",
+    "en": "closed"
+  },
+  {
+    "jp": "しめます",
+    "dict": "締める",
+    "r": "shimeru",
+    "pt": "to tie; to fasten; to tighten",
+    "en": "to tie; to fasten; to tighten"
+  },
+  {
+    "jp": "しめます",
+    "dict": "閉める",
+    "r": "shimeru",
+    "pt": "to close; to shut",
+    "en": "to close; to shut"
+  },
+  {
+    "jp": "しにます",
+    "dict": "死ぬ",
+    "r": "shinu",
+    "pt": "to die",
+    "en": "to die"
+  },
+  {
+    "jp": "しります",
+    "dict": "知る",
+    "r": "shiru",
+    "pt": "to know",
+    "en": "to know"
+  },
+  {
+    "jp": "すみます",
+    "dict": "住む",
+    "r": "sumu",
+    "pt": "to live in",
+    "en": "to live in"
+  },
+  {
+    "jp": "すいます",
+    "dict": "吸う",
+    "r": "suu",
+    "pt": "suu",
+    "en": ""
+  },
+  {
+    "jp": "すわります",
+    "dict": "座る",
+    "r": "suwaru",
+    "pt": "to sit",
+    "en": "to sit"
+  },
+  {
+    "jp": "たべます",
+    "dict": "食べる",
+    "r": "taberu",
+    "pt": "to eat Present Positive Dictionary Form Meaning Present Positive form Present Negative form Past Positive form",
+    "en": "to eat Present Positive Dictionary Form Meaning Present Positive form Present Negative form Past Positive form"
+  },
+  {
+    "jp": "たのみます",
+    "dict": "頼む",
+    "r": "tanomu",
+    "pt": "to ask",
+    "en": "to ask"
+  },
+  {
+    "jp": "たちます",
+    "dict": "立つ",
+    "r": "tatsu",
+    "pt": "to stand",
+    "en": "to stand"
+  },
+  {
+    "jp": "とびます",
+    "dict": "飛ぶ",
+    "r": "tobu",
+    "pt": "to fly; to hop",
+    "en": "to fly; to hop"
+  },
+  {
+    "jp": "とまります",
+    "dict": "止まる",
+    "r": "tomaru",
+    "pt": "to stop",
+    "en": "to stop"
+  },
+  {
+    "jp": "とります",
+    "dict": "撮る",
+    "r": "toru",
+    "pt": "to take a photo or record a film",
+    "en": "to take a photo or record a film"
+  },
+  {
+    "jp": "とります",
+    "dict": "取る",
+    "r": "toru",
+    "pt": "to take",
+    "en": "to take"
+  },
+  {
+    "jp": "つかれます",
+    "dict": "疲れる",
+    "r": "tsukareru",
+    "pt": "to get tired",
+    "en": "to get tired"
+  },
+  {
+    "jp": "つかいます",
+    "dict": "使う",
+    "r": "tsukau",
+    "pt": "to use",
+    "en": "to use"
+  },
+  {
+    "jp": "つけます",
+    "dict": "付ける",
+    "r": "tsukeru",
+    "pt": "to turn on",
+    "en": "to turn on"
+  },
+  {
+    "jp": "つきます",
+    "dict": "着く",
+    "r": "tsuku",
+    "pt": "to arrive at",
+    "en": "to arrive at"
+  },
+  {
+    "jp": "つくります",
+    "dict": "作る",
+    "r": "tsukuru",
+    "pt": "to make",
+    "en": "to make"
+  },
+  {
+    "jp": "つとめます",
+    "dict": "勤める",
+    "r": "tsutomeru",
+    "pt": "to work for someone",
+    "en": "to work for someone"
+  },
+  {
+    "jp": "うまれます",
+    "dict": "生まれる",
+    "r": "umareru",
+    "pt": "to be born",
+    "en": "to be born"
+  },
+  {
+    "jp": "うります",
+    "dict": "売る",
+    "r": "uru",
+    "pt": "to sell",
+    "en": "to sell"
+  },
+  {
+    "jp": "うたいます",
+    "dict": "歌う",
+    "r": "utau",
+    "pt": "to sing Present Positive Dictionary Form Meaning Present Positive form Present Negative form Past Positive form",
+    "en": "to sing Present Positive Dictionary Form Meaning Present Positive form Present Negative form Past Positive form"
+  },
+  {
+    "jp": "わかります",
+    "dict": "分かる",
+    "r": "wakaru",
+    "pt": "to understand",
+    "en": "to understand"
+  },
+  {
+    "jp": "わすれます",
+    "dict": "忘れる",
+    "r": "wasureru",
+    "pt": "to forget",
+    "en": "to forget"
+  },
+  {
+    "jp": "わたります",
+    "dict": "渡る",
+    "r": "wataru",
+    "pt": "to go across",
+    "en": "to go across"
+  },
+  {
+    "jp": "わたします",
+    "dict": "渡す",
+    "r": "watasu",
+    "pt": "to hand over",
+    "en": "to hand over"
+  },
+  {
+    "jp": "やります",
+    "dict": "やる",
+    "r": "yaru",
+    "pt": "to do",
+    "en": "to do"
+  },
+  {
+    "jp": "やすみます",
+    "dict": "休む",
+    "r": "yasumu",
+    "pt": "to be absent; to rest",
+    "en": "to be absent; to rest"
+  },
+  {
+    "jp": "よびます",
+    "dict": "呼ぶ",
+    "r": "yobu",
+    "pt": "to call out",
+    "en": "to call out"
+  },
+  {
+    "jp": "よみます",
+    "dict": "読む",
+    "r": "yomu",
+    "pt": "to read",
+    "en": "to read"
+  }
+]

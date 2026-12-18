@@ -1,0 +1,2949 @@
+[
+  {
+    "jp": "あか",
+    "kj": "赤",
+    "r": "aka",
+    "pt": "red; crimson; scarlet",
+    "en": "red; crimson; scarlet"
+  },
+  {
+    "jp": "あき",
+    "kj": "秋",
+    "r": "aki",
+    "pt": "autumn; fall",
+    "en": "autumn; fall"
+  },
+  {
+    "jp": "あめ",
+    "kj": "飴",
+    "r": "ame",
+    "pt": "candy",
+    "en": "candy"
+  },
+  {
+    "jp": "あめ",
+    "kj": "雨",
+    "r": "ame",
+    "pt": "rain",
+    "en": "rain"
+  },
+  {
+    "jp": "あね",
+    "kj": "姉",
+    "r": "ane",
+    "pt": "elder sister",
+    "en": "elder sister"
+  },
+  {
+    "jp": "あに",
+    "kj": "兄",
+    "r": "ani",
+    "pt": "elder brother",
+    "en": "elder brother"
+  },
+  {
+    "jp": "あお",
+    "kj": "青",
+    "r": "ao",
+    "pt": "blue; azure",
+    "en": "blue; azure"
+  },
+  {
+    "jp": "アパート",
+    "kj": null,
+    "r": "apaato",
+    "pt": "apartment",
+    "en": "apartment"
+  },
+  {
+    "jp": "あさ",
+    "kj": "朝",
+    "r": "asa",
+    "pt": "morning",
+    "en": "morning"
+  },
+  {
+    "jp": "あさごはん",
+    "kj": "朝ご飯",
+    "r": "asagohan",
+    "pt": "breakfast",
+    "en": "breakfast"
+  },
+  {
+    "jp": "あさって",
+    "kj": "明後日",
+    "r": "asatte",
+    "pt": "day after tomorrow",
+    "en": "day after tomorrow"
+  },
+  {
+    "jp": "あし",
+    "kj": "足",
+    "r": "ashi",
+    "pt": "foot; leg; paw; arm",
+    "en": "foot; leg; paw; arm"
+  },
+  {
+    "jp": "あした",
+    "kj": "明日",
+    "r": "ashita",
+    "pt": "tomorrow",
+    "en": "tomorrow"
+  },
+  {
+    "jp": "あたま",
+    "kj": "頭",
+    "r": "atama",
+    "pt": "head",
+    "en": "head"
+  },
+  {
+    "jp": "あと",
+    "kj": "後",
+    "r": "ato",
+    "pt": "behind; after; left; also",
+    "en": "behind; after; left; also"
+  },
+  {
+    "jp": "ばんごはん",
+    "kj": "晩ご飯",
+    "r": "bangohan",
+    "pt": "dinner; evening meal",
+    "en": "dinner; evening meal"
+  },
+  {
+    "jp": "ばんごう",
+    "kj": "番号",
+    "r": "bangou",
+    "pt": "number",
+    "en": "number"
+  },
+  {
+    "jp": "バス",
+    "kj": null,
+    "r": "basu",
+    "pt": "bus",
+    "en": "bus"
+  },
+  {
+    "jp": "バター",
+    "kj": null,
+    "r": "bataa",
+    "pt": "butter",
+    "en": "butter"
+  },
+  {
+    "jp": "ベッド",
+    "kj": null,
+    "r": "beddo",
+    "pt": "bed",
+    "en": "bed"
+  },
+  {
+    "jp": "べんきょう",
+    "kj": "勉強",
+    "r": "benkyou",
+    "pt": "to study",
+    "en": "to study"
+  },
+  {
+    "jp": "ボールペン",
+    "kj": null,
+    "r": "boorupen",
+    "pt": "ball-point pen",
+    "en": "ball-point pen"
+  },
+  {
+    "jp": "ボタン",
+    "kj": "名詞リスト",
+    "r": "botan",
+    "pt": "button https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 // N5 Nouns List By: JLPT SENSEI",
+    "en": "button https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 //  N5 Nouns List By: JLPT SENSEI"
+  },
+  {
+    "jp": "ぼうし",
+    "kj": "帽子",
+    "r": "boushi",
+    "pt": "hat; cap",
+    "en": "hat; cap"
+  },
+  {
+    "jp": "ぶんしょう",
+    "kj": "文章",
+    "r": "bunshou",
+    "pt": "sentence",
+    "en": "sentence"
+  },
+  {
+    "jp": "ぶたにく",
+    "kj": "豚肉",
+    "r": "butaniku",
+    "pt": "pork",
+    "en": "pork"
+  },
+  {
+    "jp": "びょういん",
+    "kj": "病院",
+    "r": "byouin",
+    "pt": "hospital",
+    "en": "hospital"
+  },
+  {
+    "jp": "びょうき",
+    "kj": "病気",
+    "r": "byouki",
+    "pt": "illness; disease; sickness",
+    "en": "illness; disease; sickness"
+  },
+  {
+    "jp": "ちゃいろ",
+    "kj": "茶色",
+    "r": "chairo",
+    "pt": "brown",
+    "en": "brown"
+  },
+  {
+    "jp": "ちゃわん",
+    "kj": "茶碗",
+    "r": "chawan",
+    "pt": "rice bowl; tea cup; teacup",
+    "en": "rice bowl; tea cup; teacup"
+  },
+  {
+    "jp": "ちち",
+    "kj": "父",
+    "r": "chichi",
+    "pt": "father",
+    "en": "father"
+  },
+  {
+    "jp": "ちかてつ",
+    "kj": "地下鉄",
+    "r": "chikatetsu",
+    "pt": "subway; underground train",
+    "en": "subway; underground train"
+  },
+  {
+    "jp": "ちず",
+    "kj": "地図",
+    "r": "chizu",
+    "pt": "map",
+    "en": "map"
+  },
+  {
+    "jp": "だいどころ",
+    "kj": "台所",
+    "r": "daidokoro",
+    "pt": "kitchen",
+    "en": "kitchen"
+  },
+  {
+    "jp": "だいがく",
+    "kj": "大学",
+    "r": "daigaku",
+    "pt": "university; college",
+    "en": "university; college"
+  },
+  {
+    "jp": "でぐち",
+    "kj": "出口",
+    "r": "deguchi",
+    "pt": "exit; gateway; way out",
+    "en": "exit; gateway; way out"
+  },
+  {
+    "jp": "でんき",
+    "kj": "電気",
+    "r": "denki",
+    "pt": "electricity",
+    "en": "electricity"
+  },
+  {
+    "jp": "でんしゃ",
+    "kj": "電車",
+    "r": "densha",
+    "pt": "train; electric train",
+    "en": "train; electric train"
+  },
+  {
+    "jp": "でんわ",
+    "kj": "電話",
+    "r": "denwa",
+    "pt": "telephone (call / device)l",
+    "en": "telephone (call / device)l"
+  },
+  {
+    "jp": "デパート",
+    "kj": null,
+    "r": "depaato",
+    "pt": "department store",
+    "en": "department store"
+  },
+  {
+    "jp": "ドア",
+    "kj": null,
+    "r": "doa",
+    "pt": "door",
+    "en": "door"
+  },
+  {
+    "jp": "どなた",
+    "kj": null,
+    "r": "donata",
+    "pt": "who",
+    "en": "who"
+  },
+  {
+    "jp": "どうぶつ",
+    "kj": "動物",
+    "r": "doubutsu",
+    "pt": "animal",
+    "en": "animal"
+  },
+  {
+    "jp": "どようび",
+    "kj": "土曜日",
+    "r": "doyoubi",
+    "pt": "Saturday",
+    "en": "Saturday"
+  },
+  {
+    "jp": "え",
+    "kj": "絵",
+    "r": "picture",
+    "pt": "e",
+    "en": "e"
+  },
+  {
+    "jp": "ええ",
+    "kj": null,
+    "r": "ee",
+    "pt": "yes; that is correct; right",
+    "en": "yes; that is correct; right"
+  },
+  {
+    "jp": "えいが",
+    "kj": "映画",
+    "r": "eiga",
+    "pt": "movie; film",
+    "en": "movie; film"
+  },
+  {
+    "jp": "えいがかん",
+    "kj": "映画館",
+    "r": "eigakan",
+    "pt": "movie theater; cinema",
+    "en": "movie theater; cinema"
+  },
+  {
+    "jp": "えいご",
+    "kj": "英語",
+    "r": "eigo",
+    "pt": "English language",
+    "en": "English language"
+  },
+  {
+    "jp": "えき",
+    "kj": "駅",
+    "r": "eki",
+    "pt": "station https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 // N5 Nouns List By: JLPT SENSEI",
+    "en": "station https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 //  N5 Nouns List By: JLPT SENSEI"
+  },
+  {
+    "jp": "えんぴつ",
+    "kj": "鉛筆",
+    "r": "enpitsu",
+    "pt": "pencil",
+    "en": "pencil"
+  },
+  {
+    "jp": "エレベーター",
+    "kj": null,
+    "r": "erebeetaa",
+    "pt": "elevator",
+    "en": "elevator"
+  },
+  {
+    "jp": "フィルム",
+    "kj": null,
+    "r": "firumu",
+    "pt": "film",
+    "en": "film"
+  },
+  {
+    "jp": "フォーク",
+    "kj": null,
+    "r": "fooku",
+    "pt": "fork",
+    "en": "fork"
+  },
+  {
+    "jp": "ふく",
+    "kj": "服",
+    "r": "fuku",
+    "pt": "clothes",
+    "en": "clothes"
+  },
+  {
+    "jp": "ふたり",
+    "kj": "二人",
+    "r": "futari",
+    "pt": "two people; pair; couple",
+    "en": "two people; pair; couple"
+  },
+  {
+    "jp": "ふたつ",
+    "kj": "二つ",
+    "r": "futatsu",
+    "pt": "two; 2",
+    "en": "two; 2"
+  },
+  {
+    "jp": "ふつか",
+    "kj": "二日",
+    "r": "futsuka",
+    "pt": "2nd day of month / 2 days",
+    "en": "2nd day of month / 2 days"
+  },
+  {
+    "jp": "ふうとう",
+    "kj": "封筒",
+    "r": "fuutou",
+    "pt": "envelope",
+    "en": "envelope"
+  },
+  {
+    "jp": "ふゆ",
+    "kj": "冬",
+    "r": "fuyu",
+    "pt": "winter",
+    "en": "winter"
+  },
+  {
+    "jp": "がいこく",
+    "kj": "外国",
+    "r": "gaikoku",
+    "pt": "foreign country",
+    "en": "foreign country"
+  },
+  {
+    "jp": "がいこくじん",
+    "kj": "外国人",
+    "r": "gaikokujin",
+    "pt": "foreigner",
+    "en": "foreigner"
+  },
+  {
+    "jp": "がっこう",
+    "kj": "学校",
+    "r": "gakkou",
+    "pt": "school",
+    "en": "school"
+  },
+  {
+    "jp": "がくせい",
+    "kj": "学生",
+    "r": "gakusei",
+    "pt": "student",
+    "en": "student"
+  },
+  {
+    "jp": "げんかん",
+    "kj": "玄関",
+    "r": "genkan",
+    "pt": "entrance",
+    "en": "entrance"
+  },
+  {
+    "jp": "げんき",
+    "kj": "元気",
+    "r": "genki",
+    "pt": "lively; energetic; healthy",
+    "en": "lively; energetic; healthy"
+  },
+  {
+    "jp": "げつようび",
+    "kj": "月曜日",
+    "r": "getsuyoubi",
+    "pt": "Monday",
+    "en": "Monday"
+  },
+  {
+    "jp": "ぎんこう",
+    "kj": "銀行",
+    "r": "ginkou",
+    "pt": "bank",
+    "en": "bank"
+  },
+  {
+    "jp": "ギター",
+    "kj": null,
+    "r": "gitaa",
+    "pt": "guitar",
+    "en": "guitar"
+  },
+  {
+    "jp": "ご",
+    "kj": "五",
+    "r": "go",
+    "pt": "five; 5",
+    "en": "five; 5"
+  },
+  {
+    "jp": "ごご",
+    "kj": "午後",
+    "r": "gogo",
+    "pt": "afternoon; p.m.",
+    "en": "afternoon; p.m."
+  },
+  {
+    "jp": "ごはん",
+    "kj": "ご飯",
+    "r": "gohan",
+    "pt": "cooked rice, meal",
+    "en": "cooked rice, meal"
+  },
+  {
+    "jp": "ごぜん",
+    "kj": "午前",
+    "r": "gozen",
+    "pt": "morning; a.m.",
+    "en": "morning; a.m."
+  },
+  {
+    "jp": "グラム",
+    "kj": null,
+    "r": "guramu",
+    "pt": "gram",
+    "en": "gram"
+  },
+  {
+    "jp": "ぎゅうにく",
+    "kj": "牛肉",
+    "r": "gyuuniku",
+    "pt": "beef",
+    "en": "beef"
+  },
+  {
+    "jp": "ぎゅうにゅう",
+    "kj": "牛乳",
+    "r": "gyuunyuu",
+    "pt": "(cow's) milk",
+    "en": "(cow's) milk"
+  },
+  {
+    "jp": "は",
+    "kj": "歯",
+    "r": "ha",
+    "pt": "tooth https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 // N5 Nouns List By: JLPT SENSEI",
+    "en": "tooth https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 //  N5 Nouns List By: JLPT SENSEI"
+  },
+  {
+    "jp": "はち",
+    "kj": "八",
+    "r": "hachi",
+    "pt": "eight: 8",
+    "en": "eight: 8"
+  },
+  {
+    "jp": "はがき",
+    "kj": "葉書",
+    "r": "hagaki",
+    "pt": "postcard",
+    "en": "postcard"
+  },
+  {
+    "jp": "はは",
+    "kj": "母",
+    "r": "haha",
+    "pt": "mother",
+    "en": "mother"
+  },
+  {
+    "jp": "はい",
+    "kj": null,
+    "r": "hai",
+    "pt": "yes; that is correct",
+    "en": "yes; that is correct"
+  },
+  {
+    "jp": "はいざら",
+    "kj": "灰皿",
+    "r": "haizara",
+    "pt": "ashtray",
+    "en": "ashtray"
+  },
+  {
+    "jp": "はこ",
+    "kj": "箱",
+    "r": "hako",
+    "pt": "box; crate",
+    "en": "box; crate"
+  },
+  {
+    "jp": "はん",
+    "kj": "半",
+    "r": "han",
+    "pt": "half; semi-; half-past",
+    "en": "half; semi-; half-past"
+  },
+  {
+    "jp": "はな",
+    "kj": "花",
+    "r": "hana",
+    "pt": "flower",
+    "en": "flower"
+  },
+  {
+    "jp": "はな",
+    "kj": "鼻",
+    "r": "hana",
+    "pt": "nose",
+    "en": "nose"
+  },
+  {
+    "jp": "はなし",
+    "kj": "話",
+    "r": "hanashi",
+    "pt": "talk; speech; conversation",
+    "en": "talk; speech; conversation"
+  },
+  {
+    "jp": "はんぶん",
+    "kj": "半分",
+    "r": "hanbun",
+    "pt": "half",
+    "en": "half"
+  },
+  {
+    "jp": "ハンカチ",
+    "kj": null,
+    "r": "hankachi",
+    "pt": "handkerchief",
+    "en": "handkerchief"
+  },
+  {
+    "jp": "はれ",
+    "kj": "晴れ",
+    "r": "hare",
+    "pt": "clear weather",
+    "en": "clear weather"
+  },
+  {
+    "jp": "はる",
+    "kj": "春",
+    "r": "haru",
+    "pt": "spring; springtime",
+    "en": "spring; springtime"
+  },
+  {
+    "jp": "はし",
+    "kj": "箸",
+    "r": "hashi",
+    "pt": "chopsticks",
+    "en": "chopsticks"
+  },
+  {
+    "jp": "はし",
+    "kj": "橋",
+    "r": "hashi",
+    "pt": "bridge",
+    "en": "bridge"
+  },
+  {
+    "jp": "はたち",
+    "kj": "二十歳",
+    "r": "hatachi",
+    "pt": "20 years old",
+    "en": "20 years old"
+  },
+  {
+    "jp": "はつか",
+    "kj": "二十日",
+    "r": "hatsuka",
+    "pt": "20th day of month",
+    "en": "20th day of month"
+  },
+  {
+    "jp": "へん",
+    "kj": "辺",
+    "r": "hen",
+    "pt": "area",
+    "en": "area"
+  },
+  {
+    "jp": "へた",
+    "kj": "下手",
+    "r": "heta",
+    "pt": "unskillful; poor; awkward",
+    "en": "unskillful; poor; awkward"
+  },
+  {
+    "jp": "へや",
+    "kj": "部屋",
+    "r": "heya",
+    "pt": "room",
+    "en": "room"
+  },
+  {
+    "jp": "ひだり",
+    "kj": "左",
+    "r": "hidari",
+    "pt": "left; left hand side",
+    "en": "left; left hand side"
+  },
+  {
+    "jp": "ひがし",
+    "kj": "東",
+    "r": "higashi",
+    "pt": "east",
+    "en": "east"
+  },
+  {
+    "jp": "ひこうき",
+    "kj": "飛行機",
+    "r": "hikouki",
+    "pt": "airplane; aircraft",
+    "en": "airplane; aircraft"
+  },
+  {
+    "jp": "ひま",
+    "kj": "暇",
+    "r": "hima",
+    "pt": "free time",
+    "en": "free time"
+  },
+  {
+    "jp": "ひる",
+    "kj": "昼",
+    "r": "hiru",
+    "pt": "noon; midday; lunch",
+    "en": "noon; midday; lunch"
+  },
+  {
+    "jp": "ひるごはん",
+    "kj": "昼ご飯",
+    "r": "hirugohan",
+    "pt": "lunch https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 // N5 Nouns List By: JLPT SENSEI",
+    "en": "lunch https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 //  N5 Nouns List By: JLPT SENSEI"
+  },
+  {
+    "jp": "ひと",
+    "kj": "人",
+    "r": "hito",
+    "pt": "person; human",
+    "en": "person; human"
+  },
+  {
+    "jp": "ひとり",
+    "kj": "一人",
+    "r": "hitori",
+    "pt": "one person ; alone; single",
+    "en": "one person ; alone; single"
+  },
+  {
+    "jp": "ひとつ",
+    "kj": "一つ",
+    "r": "hitotsu",
+    "pt": "one thing; only",
+    "en": "one thing; only"
+  },
+  {
+    "jp": "ほか",
+    "kj": null,
+    "r": "hoka",
+    "pt": "other (place, thing, person)",
+    "en": "other (place, thing, person)"
+  },
+  {
+    "jp": "ほん",
+    "kj": "本",
+    "r": "hon",
+    "pt": "book; volume; script",
+    "en": "book; volume; script"
+  },
+  {
+    "jp": "ほんだな",
+    "kj": "本棚",
+    "r": "hondana",
+    "pt": "bookshelf; bookcase",
+    "en": "bookshelf; bookcase"
+  },
+  {
+    "jp": "ほんとう",
+    "kj": "本当",
+    "r": "hontou",
+    "pt": "truth; reality; actuality; fact",
+    "en": "truth; reality; actuality; fact"
+  },
+  {
+    "jp": "ホテル",
+    "kj": null,
+    "r": "hoteru",
+    "pt": "hotel",
+    "en": "hotel"
+  },
+  {
+    "jp": "ひゃく",
+    "kj": "百",
+    "r": "hyaku",
+    "pt": "100; hundred",
+    "en": "100; hundred"
+  },
+  {
+    "jp": "いち",
+    "kj": "一",
+    "r": "ichi",
+    "pt": "one; best; first; foremost",
+    "en": "one; best; first; foremost"
+  },
+  {
+    "jp": "いちばん",
+    "kj": "一番",
+    "r": "ichiban",
+    "pt": "number one; 1st; best",
+    "en": "number one; 1st; best"
+  },
+  {
+    "jp": "いちにち",
+    "kj": "一日",
+    "r": "ichinichi",
+    "pt": "one day, all day",
+    "en": "one day, all day"
+  },
+  {
+    "jp": "いえ",
+    "kj": "家",
+    "r": "ie",
+    "pt": "house, residence, family",
+    "en": "house, residence, family"
+  },
+  {
+    "jp": "いけ",
+    "kj": "池",
+    "r": "ike",
+    "pt": "pond",
+    "en": "pond"
+  },
+  {
+    "jp": "いくら",
+    "kj": null,
+    "r": "ikura",
+    "pt": "how much?; how many?",
+    "en": "how much?; how many?"
+  },
+  {
+    "jp": "いま",
+    "kj": "今",
+    "r": "ima",
+    "pt": "now; soon",
+    "en": "now; soon"
+  },
+  {
+    "jp": "いみ",
+    "kj": "意味",
+    "r": "imi",
+    "pt": "meaning; significance",
+    "en": "meaning; significance"
+  },
+  {
+    "jp": "いもうと",
+    "kj": "妹",
+    "r": "imouto",
+    "pt": "younger sister",
+    "en": "younger sister"
+  },
+  {
+    "jp": "いぬ",
+    "kj": "犬",
+    "r": "inu",
+    "pt": "dog",
+    "en": "dog"
+  },
+  {
+    "jp": "いりぐち",
+    "kj": "入口",
+    "r": "iriguchi",
+    "pt": "entrance; entry; gate",
+    "en": "entrance; entry; gate"
+  },
+  {
+    "jp": "いろ",
+    "kj": "色",
+    "r": "iro",
+    "pt": "colour; color",
+    "en": "colour; color"
+  },
+  {
+    "jp": "いろいろ",
+    "kj": "色々",
+    "r": "iroiro",
+    "pt": "various",
+    "en": "various"
+  },
+  {
+    "jp": "いしゃ",
+    "kj": "医者",
+    "r": "isha",
+    "pt": "(medical) doctor; physician",
+    "en": "(medical) doctor; physician"
+  },
+  {
+    "jp": "いっしょ",
+    "kj": "一緒",
+    "r": "issho",
+    "pt": "together; same",
+    "en": "together; same"
+  },
+  {
+    "jp": "いす",
+    "kj": "椅子",
+    "r": "isu",
+    "pt": "chair",
+    "en": "chair"
+  },
+  {
+    "jp": "いつか",
+    "kj": "五日",
+    "r": "itsuka",
+    "pt": "the fifth day of the month",
+    "en": "the fifth day of the month"
+  },
+  {
+    "jp": "いつつ",
+    "kj": "五つ",
+    "r": "itsutsu",
+    "pt": "five; 5 https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 // N5 Nouns List By: JLPT SENSEI",
+    "en": "five; 5 https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 //  N5 Nouns List By: JLPT SENSEI"
+  },
+  {
+    "jp": "いや",
+    "kj": "嫌",
+    "r": "iya",
+    "pt": "unpleasant",
+    "en": "unpleasant"
+  },
+  {
+    "jp": "じびき",
+    "kj": "字引",
+    "r": "jibiki",
+    "pt": "dictionary",
+    "en": "dictionary"
+  },
+  {
+    "jp": "じどうしゃ",
+    "kj": "自動車",
+    "r": "jidousha",
+    "pt": "automobile",
+    "en": "automobile"
+  },
+  {
+    "jp": "じかん",
+    "kj": "時間",
+    "r": "jikan",
+    "pt": "time; hour(s)",
+    "en": "time; hour(s)"
+  },
+  {
+    "jp": "じしょ",
+    "kj": "辞書",
+    "r": "jisho",
+    "pt": "dictionary",
+    "en": "dictionary"
+  },
+  {
+    "jp": "じてんしゃ",
+    "kj": "自転車",
+    "r": "jitensha",
+    "pt": "bicycle",
+    "en": "bicycle"
+  },
+  {
+    "jp": "じょうず",
+    "kj": "上手",
+    "r": "jouzu",
+    "pt": "skillful; skilled; good (at)",
+    "en": "skillful; skilled; good (at)"
+  },
+  {
+    "jp": "じゅぎょう",
+    "kj": "授業",
+    "r": "jugyou",
+    "pt": "lesson; class work",
+    "en": "lesson; class work"
+  },
+  {
+    "jp": "じゅう",
+    "kj": "十",
+    "r": "juu",
+    "pt": "ten; 10",
+    "en": "ten; 10"
+  },
+  {
+    "jp": "かばん",
+    "kj": null,
+    "r": "kaban",
+    "pt": "bag; basket",
+    "en": "bag; basket"
+  },
+  {
+    "jp": "かびん",
+    "kj": "花瓶",
+    "r": "kabin",
+    "pt": "a vase",
+    "en": "a vase"
+  },
+  {
+    "jp": "かど",
+    "kj": "角",
+    "r": "kado",
+    "pt": "a corner; angle",
+    "en": "a corner; angle"
+  },
+  {
+    "jp": "かぎ",
+    "kj": "鍵",
+    "r": "kagi",
+    "pt": "key",
+    "en": "key"
+  },
+  {
+    "jp": "かいだん",
+    "kj": "階段",
+    "r": "kaidan",
+    "pt": "stairs; stairway; staircase",
+    "en": "stairs; stairway; staircase"
+  },
+  {
+    "jp": "かいもの",
+    "kj": "買い物",
+    "r": "kaimono",
+    "pt": "shopping",
+    "en": "shopping"
+  },
+  {
+    "jp": "かいしゃ",
+    "kj": "会社",
+    "r": "kaisha",
+    "pt": "company; corporation",
+    "en": "company; corporation"
+  },
+  {
+    "jp": "カメラ",
+    "kj": null,
+    "r": "kamera",
+    "pt": "camera",
+    "en": "camera"
+  },
+  {
+    "jp": "かみ",
+    "kj": "紙",
+    "r": "kami",
+    "pt": "paper",
+    "en": "paper"
+  },
+  {
+    "jp": "かんじ",
+    "kj": "漢字",
+    "r": "kanji",
+    "pt": "",
+    "en": ""
+  },
+  {
+    "jp": "カップ",
+    "kj": null,
+    "r": "kappu",
+    "pt": "cup",
+    "en": "cup"
+  },
+  {
+    "jp": "からだ",
+    "kj": "体",
+    "r": "karada",
+    "pt": "body",
+    "en": "body"
+  },
+  {
+    "jp": "カレー",
+    "kj": null,
+    "r": "karee",
+    "pt": "curry",
+    "en": "curry"
+  },
+  {
+    "jp": "カレンダー",
+    "kj": null,
+    "r": "karendaa",
+    "pt": "calendar",
+    "en": "calendar"
+  },
+  {
+    "jp": "かさ",
+    "kj": "傘",
+    "r": "kasa",
+    "pt": "umbrella",
+    "en": "umbrella"
+  },
+  {
+    "jp": "かた",
+    "kj": "方",
+    "r": "kata",
+    "pt": "way of doing something",
+    "en": "way of doing something"
+  },
+  {
+    "jp": "かてい",
+    "kj": "家庭",
+    "r": "katei",
+    "pt": "household",
+    "en": "household"
+  },
+  {
+    "jp": "かわ",
+    "kj": "川",
+    "r": "kawa",
+    "pt": "river; stream https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 // N5 Nouns List By: JLPT SENSEI",
+    "en": "river; stream https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 //  N5 Nouns List By: JLPT SENSEI"
+  },
+  {
+    "jp": "かようび",
+    "kj": "火曜日",
+    "r": "kayoubi",
+    "pt": "Tuesday",
+    "en": "Tuesday"
+  },
+  {
+    "jp": "かぜ",
+    "kj": "風邪",
+    "r": "kaze",
+    "pt": "a cold",
+    "en": "a cold"
+  },
+  {
+    "jp": "かぜ",
+    "kj": "風",
+    "r": "kaze",
+    "pt": "wind",
+    "en": "wind"
+  },
+  {
+    "jp": "かぞく",
+    "kj": "家族",
+    "r": "kazoku",
+    "pt": "family",
+    "en": "family"
+  },
+  {
+    "jp": "けいかん",
+    "kj": "警官",
+    "r": "keikan",
+    "pt": "policeman; police officer",
+    "en": "policeman; police officer"
+  },
+  {
+    "jp": "けっこん",
+    "kj": "結婚",
+    "r": "kekkon",
+    "pt": "marriage",
+    "en": "marriage"
+  },
+  {
+    "jp": "けっこう",
+    "kj": "結構",
+    "r": "kekkou",
+    "pt": "splendid, enough",
+    "en": "splendid, enough"
+  },
+  {
+    "jp": "けさ",
+    "kj": "今朝",
+    "r": "kesa",
+    "pt": "this morning",
+    "en": "this morning"
+  },
+  {
+    "jp": "き",
+    "kj": "木",
+    "r": "ki",
+    "pt": "tree; wood; timber",
+    "en": "tree; wood; timber"
+  },
+  {
+    "jp": "きのう",
+    "kj": "昨日",
+    "r": "kinou",
+    "pt": "yesterday",
+    "en": "yesterday"
+  },
+  {
+    "jp": "きんようび",
+    "kj": "金曜日",
+    "r": "kinyoubi",
+    "pt": "Friday",
+    "en": "Friday"
+  },
+  {
+    "jp": "きっぷ",
+    "kj": "切符",
+    "r": "kippu",
+    "pt": "ticket",
+    "en": "ticket"
+  },
+  {
+    "jp": "きらい",
+    "kj": "嫌い",
+    "r": "kirai",
+    "pt": "hate",
+    "en": "hate"
+  },
+  {
+    "jp": "キログラム",
+    "kj": null,
+    "r": "kiro guramu",
+    "pt": "kilogram",
+    "en": "kilogram"
+  },
+  {
+    "jp": "キロメートル",
+    "kj": null,
+    "r": "kiro meetoru",
+    "pt": "kilometer",
+    "en": "kilometer"
+  },
+  {
+    "jp": "きっさてん",
+    "kj": "喫茶店",
+    "r": "kissaten",
+    "pt": "coffee shop; tearoom; cafe",
+    "en": "coffee shop; tearoom; cafe"
+  },
+  {
+    "jp": "きた",
+    "kj": "北",
+    "r": "kita",
+    "pt": "north",
+    "en": "north"
+  },
+  {
+    "jp": "きって",
+    "kj": "切手",
+    "r": "kitte",
+    "pt": "stamp (postage)",
+    "en": "stamp (postage)"
+  },
+  {
+    "jp": "こっち",
+    "kj": null,
+    "r": "kocchi",
+    "pt": "this person or way",
+    "en": "this person or way"
+  },
+  {
+    "jp": "こちら",
+    "kj": null,
+    "r": "kochira",
+    "pt": "this way; this direction",
+    "en": "this way; this direction"
+  },
+  {
+    "jp": "こども",
+    "kj": "子供",
+    "r": "kodomo",
+    "pt": "child",
+    "en": "child"
+  },
+  {
+    "jp": "こえ",
+    "kj": "声",
+    "r": "koe",
+    "pt": "voice",
+    "en": "voice"
+  },
+  {
+    "jp": "ここのか",
+    "kj": "九日",
+    "r": "kokonoka",
+    "pt": "ninth day of the month",
+    "en": "ninth day of the month"
+  },
+  {
+    "jp": "ここのつ",
+    "kj": "九つ",
+    "r": "kokonotsu",
+    "pt": "nine; 9",
+    "en": "nine; 9"
+  },
+  {
+    "jp": "こんばん",
+    "kj": "今晩",
+    "r": "konban",
+    "pt": "tonight; this evening",
+    "en": "tonight; this evening"
+  },
+  {
+    "jp": "こんげつ",
+    "kj": "今月",
+    "r": "kongetsu",
+    "pt": "this month",
+    "en": "this month"
+  },
+  {
+    "jp": "こんしゅう",
+    "kj": "今週",
+    "r": "konshuu",
+    "pt": "this week https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 // N5 Nouns List By: JLPT SENSEI",
+    "en": "this week https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 //  N5 Nouns List By: JLPT SENSEI"
+  },
+  {
+    "jp": "コーヒー",
+    "kj": null,
+    "r": "koohii",
+    "pt": "Coffee",
+    "en": "Coffee"
+  },
+  {
+    "jp": "コート",
+    "kj": null,
+    "r": "kooto",
+    "pt": "coat",
+    "en": "coat"
+  },
+  {
+    "jp": "コピー",
+    "kj": null,
+    "r": "kopii",
+    "pt": "copy; photocopy",
+    "en": "copy; photocopy"
+  },
+  {
+    "jp": "コップ",
+    "kj": null,
+    "r": "koppu",
+    "pt": "glass (drinking vessel)",
+    "en": "glass (drinking vessel)"
+  },
+  {
+    "jp": "ことば",
+    "kj": "言葉",
+    "r": "kotoba",
+    "pt": "word; words",
+    "en": "word; words"
+  },
+  {
+    "jp": "ことし",
+    "kj": "今年",
+    "r": "kotoshi",
+    "pt": "this year",
+    "en": "this year"
+  },
+  {
+    "jp": "こうばん",
+    "kj": "交番",
+    "r": "kouban",
+    "pt": "police box",
+    "en": "police box"
+  },
+  {
+    "jp": "こうちゃ",
+    "kj": "紅茶",
+    "r": "koucha",
+    "pt": "black tea",
+    "en": "black tea"
+  },
+  {
+    "jp": "こうえん",
+    "kj": "公園",
+    "r": "kouen",
+    "pt": "park",
+    "en": "park"
+  },
+  {
+    "jp": "こうさてん",
+    "kj": "交差点",
+    "r": "kousaten",
+    "pt": "intersection",
+    "en": "intersection"
+  },
+  {
+    "jp": "くち",
+    "kj": "口",
+    "r": "kuchi",
+    "pt": "mouth, opening",
+    "en": "mouth, opening"
+  },
+  {
+    "jp": "くだもの",
+    "kj": "果物",
+    "r": "kudamono",
+    "pt": "fruit",
+    "en": "fruit"
+  },
+  {
+    "jp": "くもり",
+    "kj": "曇り",
+    "r": "kumori",
+    "pt": "cloudiness; cloudy weather",
+    "en": "cloudiness; cloudy weather"
+  },
+  {
+    "jp": "くに",
+    "kj": "国",
+    "r": "kuni",
+    "pt": "country; state; region",
+    "en": "country; state; region"
+  },
+  {
+    "jp": "クラス",
+    "kj": null,
+    "r": "kurasu",
+    "pt": "class",
+    "en": "class"
+  },
+  {
+    "jp": "くろ",
+    "kj": "黒",
+    "r": "kuro",
+    "pt": "black",
+    "en": "black"
+  },
+  {
+    "jp": "くるま",
+    "kj": "車",
+    "r": "kuruma",
+    "pt": "car; automobile; vehicle",
+    "en": "car; automobile; vehicle"
+  },
+  {
+    "jp": "くすり",
+    "kj": "薬",
+    "r": "kusuri",
+    "pt": "medicine",
+    "en": "medicine"
+  },
+  {
+    "jp": "くつ",
+    "kj": "靴",
+    "r": "kutsu",
+    "pt": "shoes",
+    "en": "shoes"
+  },
+  {
+    "jp": "くつした",
+    "kj": "靴下",
+    "r": "kutsushita",
+    "pt": "socks",
+    "en": "socks"
+  },
+  {
+    "jp": "きょねん",
+    "kj": "去年",
+    "r": "kyonen",
+    "pt": "last year",
+    "en": "last year"
+  },
+  {
+    "jp": "きょう",
+    "kj": "今日",
+    "r": "kyou",
+    "pt": "today; this day",
+    "en": "today; this day"
+  },
+  {
+    "jp": "きょうだい",
+    "kj": "兄弟",
+    "r": "kyoudai",
+    "pt": "siblings",
+    "en": "siblings"
+  },
+  {
+    "jp": "きょうしつ",
+    "kj": "教室",
+    "r": "kyoushitsu",
+    "pt": "classroom",
+    "en": "classroom"
+  },
+  {
+    "jp": "きゅう",
+    "kj": "九",
+    "r": "kyuu",
+    "pt": "nine; 9",
+    "en": "nine; 9"
+  },
+  {
+    "jp": "マッチ",
+    "kj": null,
+    "r": "macchi",
+    "pt": "match",
+    "en": "match"
+  },
+  {
+    "jp": "まち",
+    "kj": "町",
+    "r": "machi",
+    "pt": "town; block; neighborhood https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 // N5 Nouns List By: JLPT SENSEI",
+    "en": "town; block; neighborhood https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 //  N5 Nouns List By: JLPT SENSEI"
+  },
+  {
+    "jp": "まど",
+    "kj": "窓",
+    "r": "mado",
+    "pt": "window",
+    "en": "window"
+  },
+  {
+    "jp": "まえ",
+    "kj": "前",
+    "r": "mae",
+    "pt": "previous; before; in front",
+    "en": "previous; before; in front"
+  },
+  {
+    "jp": "まいあさ",
+    "kj": "毎朝",
+    "r": "maiasa",
+    "pt": "every morning",
+    "en": "every morning"
+  },
+  {
+    "jp": "まいばん",
+    "kj": "毎晩",
+    "r": "maiban",
+    "pt": "every night",
+    "en": "every night"
+  },
+  {
+    "jp": "まいにち",
+    "kj": "毎日",
+    "r": "mainichi",
+    "pt": "every day",
+    "en": "every day"
+  },
+  {
+    "jp": "まいしゅう",
+    "kj": "毎週",
+    "r": "maishuu",
+    "pt": "every week",
+    "en": "every week"
+  },
+  {
+    "jp": "まいとし",
+    "kj": "毎年",
+    "r": "maitoshi",
+    "pt": "every year; yearly; annually",
+    "en": "every year; yearly; annually"
+  },
+  {
+    "jp": "まいつき",
+    "kj": "毎月",
+    "r": "maitsuki",
+    "pt": "every month; monthly",
+    "en": "every month; monthly"
+  },
+  {
+    "jp": "まん",
+    "kj": "万",
+    "r": "man",
+    "pt": "10,000; ten thousand",
+    "en": "10,000; ten thousand"
+  },
+  {
+    "jp": "まんねんひつ",
+    "kj": "万年筆",
+    "r": "mannenhitsu",
+    "pt": "fountain pen",
+    "en": "fountain pen"
+  },
+  {
+    "jp": "まっすぐ",
+    "kj": "真っ直ぐ",
+    "r": "massugu",
+    "pt": "straight ahead,direct",
+    "en": "straight ahead,direct"
+  },
+  {
+    "jp": "め",
+    "kj": "目",
+    "r": "me",
+    "pt": "eye",
+    "en": "eye"
+  },
+  {
+    "jp": "メートル",
+    "kj": null,
+    "r": "meetoru",
+    "pt": "metre; meter",
+    "en": "metre; meter"
+  },
+  {
+    "jp": "めがね",
+    "kj": "眼鏡",
+    "r": "megane",
+    "pt": "glasses",
+    "en": "glasses"
+  },
+  {
+    "jp": "みち",
+    "kj": "道",
+    "r": "michi",
+    "pt": "road; street",
+    "en": "road; street"
+  },
+  {
+    "jp": "みどり",
+    "kj": "緑",
+    "r": "midori",
+    "pt": "green",
+    "en": "green"
+  },
+  {
+    "jp": "みぎ",
+    "kj": "右",
+    "r": "migi",
+    "pt": "right; right hand side",
+    "en": "right; right hand side"
+  },
+  {
+    "jp": "みっか",
+    "kj": "三日",
+    "r": "mikka",
+    "pt": "the third day of the month",
+    "en": "the third day of the month"
+  },
+  {
+    "jp": "みみ",
+    "kj": "耳",
+    "r": "mimi",
+    "pt": "ear; hearing",
+    "en": "ear; hearing"
+  },
+  {
+    "jp": "みなみ",
+    "kj": "南",
+    "r": "minami",
+    "pt": "south",
+    "en": "south"
+  },
+  {
+    "jp": "みなさん",
+    "kj": "皆さん",
+    "r": "minasan",
+    "pt": "everyone",
+    "en": "everyone"
+  },
+  {
+    "jp": "みんな",
+    "kj": null,
+    "r": "minna",
+    "pt": "all; everyone; everybody",
+    "en": "all; everyone; everybody"
+  },
+  {
+    "jp": "みせ",
+    "kj": "店",
+    "r": "mise",
+    "pt": "store; shop",
+    "en": "store; shop"
+  },
+  {
+    "jp": "みつ",
+    "kj": "三つ",
+    "r": "mitsu",
+    "pt": "three; 3",
+    "en": "three; 3"
+  },
+  {
+    "jp": "みず",
+    "kj": "水",
+    "r": "mizu",
+    "pt": "water; fluid; liquid",
+    "en": "water; fluid; liquid"
+  },
+  {
+    "jp": "もくようび",
+    "kj": "木曜日",
+    "r": "mokuyoubi",
+    "pt": "Thursday",
+    "en": "Thursday"
+  },
+  {
+    "jp": "もん",
+    "kj": "門",
+    "r": "mon",
+    "pt": "gate https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 // N5 Nouns List By: JLPT SENSEI",
+    "en": "gate https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 //  N5 Nouns List By: JLPT SENSEI"
+  },
+  {
+    "jp": "もんだい",
+    "kj": "問題",
+    "r": "mondai",
+    "pt": "problem; question",
+    "en": "problem; question"
+  },
+  {
+    "jp": "もの",
+    "kj": "物",
+    "r": "mono",
+    "pt": "thing",
+    "en": "thing"
+  },
+  {
+    "jp": "むいか",
+    "kj": "六日",
+    "r": "muika",
+    "pt": "sixth day of the month",
+    "en": "sixth day of the month"
+  },
+  {
+    "jp": "むこう",
+    "kj": "向こう",
+    "r": "mukou",
+    "pt": "over there",
+    "en": "over there"
+  },
+  {
+    "jp": "むら",
+    "kj": "村",
+    "r": "mura",
+    "pt": "village",
+    "en": "village"
+  },
+  {
+    "jp": "むっつ",
+    "kj": "六つ",
+    "r": "muttsu",
+    "pt": "six; 6",
+    "en": "six; 6"
+  },
+  {
+    "jp": "ナイフ",
+    "kj": null,
+    "r": "naifu",
+    "pt": "knife",
+    "en": "knife"
+  },
+  {
+    "jp": "なか",
+    "kj": "中",
+    "r": "naka",
+    "pt": "inside; in; within; center",
+    "en": "inside; in; within; center"
+  },
+  {
+    "jp": "なまえ",
+    "kj": "名前",
+    "r": "namae",
+    "pt": "name; full name",
+    "en": "name; full name"
+  },
+  {
+    "jp": "ななつ",
+    "kj": "七つ",
+    "r": "nanatsu",
+    "pt": "seven; 7",
+    "en": "seven; 7"
+  },
+  {
+    "jp": "なのか",
+    "kj": "七日",
+    "r": "nanoka",
+    "pt": "seventh day of the month",
+    "en": "seventh day of the month"
+  },
+  {
+    "jp": "なつ",
+    "kj": "夏",
+    "r": "natsu",
+    "pt": "summer",
+    "en": "summer"
+  },
+  {
+    "jp": "なつやすみ",
+    "kj": "夏休み",
+    "r": "natsuyasumi",
+    "pt": "summer vacation / holiday",
+    "en": "summer vacation / holiday"
+  },
+  {
+    "jp": "ねこ",
+    "kj": "猫",
+    "r": "neko",
+    "pt": "cat",
+    "en": "cat"
+  },
+  {
+    "jp": "ネクタイ",
+    "kj": null,
+    "r": "nekutai",
+    "pt": "tie; necktie",
+    "en": "tie; necktie"
+  },
+  {
+    "jp": "に",
+    "kj": "二",
+    "r": "ni",
+    "pt": "two; 2",
+    "en": "two; 2"
+  },
+  {
+    "jp": "にちようび",
+    "kj": "日曜日",
+    "r": "nichiyoubi",
+    "pt": "Sunday",
+    "en": "Sunday"
+  },
+  {
+    "jp": "にっき",
+    "kj": "日記",
+    "r": "nikki",
+    "pt": "diary; journal",
+    "en": "diary; journal"
+  },
+  {
+    "jp": "にく",
+    "kj": "肉",
+    "r": "niku",
+    "pt": "meat",
+    "en": "meat"
+  },
+  {
+    "jp": "にもつ",
+    "kj": "荷物",
+    "r": "nimotsu",
+    "pt": "luggage; baggage",
+    "en": "luggage; baggage"
+  },
+  {
+    "jp": "にし",
+    "kj": "西",
+    "r": "nishi",
+    "pt": "west",
+    "en": "west"
+  },
+  {
+    "jp": "にわ",
+    "kj": "庭",
+    "r": "niwa",
+    "pt": "garden",
+    "en": "garden"
+  },
+  {
+    "jp": "のみもの",
+    "kj": "飲み物",
+    "r": "nomimono",
+    "pt": "drink; beverage",
+    "en": "drink; beverage"
+  },
+  {
+    "jp": "ノート",
+    "kj": null,
+    "r": "nooto",
+    "pt": "notebook",
+    "en": "notebook"
+  },
+  {
+    "jp": "ニュース",
+    "kj": null,
+    "r": "nyuusu",
+    "pt": "news",
+    "en": "news"
+  },
+  {
+    "jp": "おばあさん",
+    "kj": null,
+    "r": "obaasan",
+    "pt": "grandmother",
+    "en": "grandmother"
+  },
+  {
+    "jp": "おばさん",
+    "kj": "伯母さん",
+    "r": "obasan",
+    "pt": "aunt; old lady https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 // N5 Nouns List By: JLPT SENSEI",
+    "en": "aunt; old lady https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 //  N5 Nouns List By: JLPT SENSEI"
+  },
+  {
+    "jp": "おべんとう",
+    "kj": "お弁当",
+    "r": "obentou",
+    "pt": "lunch box",
+    "en": "lunch box"
+  },
+  {
+    "jp": "おちゃ",
+    "kj": "お茶",
+    "r": "ocha",
+    "pt": "tea",
+    "en": "tea"
+  },
+  {
+    "jp": "おふろ",
+    "kj": "お風呂",
+    "r": "ofuro",
+    "pt": "bath",
+    "en": "bath"
+  },
+  {
+    "jp": "おじさん",
+    "kj": "伯父さん",
+    "r": "ojisan",
+    "pt": "uncle; old man; mister",
+    "en": "uncle; old man; mister"
+  },
+  {
+    "jp": "おかあさん",
+    "kj": "お母さん",
+    "r": "okaasan",
+    "pt": "mother; mom; mum; ma",
+    "en": "mother; mom; mum; ma"
+  },
+  {
+    "jp": "おかね",
+    "kj": "お金",
+    "r": "okane",
+    "pt": "money",
+    "en": "money"
+  },
+  {
+    "jp": "おかし",
+    "kj": "お菓子",
+    "r": "okashi",
+    "pt": "confections; sweets; candy",
+    "en": "confections; sweets; candy"
+  },
+  {
+    "jp": "おくさん",
+    "kj": "奥さん",
+    "r": "okusan",
+    "pt": "wife; your wife; his wife",
+    "en": "wife; your wife; his wife"
+  },
+  {
+    "jp": "おまわりさん",
+    "kj": "お巡りさん",
+    "r": "omawari san",
+    "pt": "police officer",
+    "en": "police officer"
+  },
+  {
+    "jp": "おなじ",
+    "kj": "同じ",
+    "r": "onaji",
+    "pt": "same",
+    "en": "same"
+  },
+  {
+    "jp": "おなか",
+    "kj": "お腹",
+    "r": "onaka",
+    "pt": "stomach",
+    "en": "stomach"
+  },
+  {
+    "jp": "おねえさん",
+    "kj": "お姉さん",
+    "r": "oneesan",
+    "pt": "elder sister; miss; ma'am",
+    "en": "elder sister; miss; ma'am"
+  },
+  {
+    "jp": "おんがく",
+    "kj": "音楽",
+    "r": "ongaku",
+    "pt": "music",
+    "en": "music"
+  },
+  {
+    "jp": "おにいさん",
+    "kj": "お兄さん",
+    "r": "oniisan",
+    "pt": "elder brother; young man",
+    "en": "elder brother; young man"
+  },
+  {
+    "jp": "おんな",
+    "kj": "女",
+    "r": "onna",
+    "pt": "woman; female sex",
+    "en": "woman; female sex"
+  },
+  {
+    "jp": "おんなのこ",
+    "kj": "女の子",
+    "r": "onnanoko",
+    "pt": "girl; young women",
+    "en": "girl; young women"
+  },
+  {
+    "jp": "おおぜい",
+    "kj": "大勢",
+    "r": "oozei",
+    "pt": "crowd of people",
+    "en": "crowd of people"
+  },
+  {
+    "jp": "おさけ",
+    "kj": "お酒",
+    "r": "osake",
+    "pt": "alcohol",
+    "en": "alcohol"
+  },
+  {
+    "jp": "おさら",
+    "kj": "お皿",
+    "r": "osara",
+    "pt": "plate, dish",
+    "en": "plate, dish"
+  },
+  {
+    "jp": "おてあらい",
+    "kj": "お手洗い",
+    "r": "otearai",
+    "pt": "toilet; restroom; bathroom",
+    "en": "toilet; restroom; bathroom"
+  },
+  {
+    "jp": "おとこ",
+    "kj": "男",
+    "r": "otoko",
+    "pt": "man; male",
+    "en": "man; male"
+  },
+  {
+    "jp": "おとこのこ",
+    "kj": "男の子",
+    "r": "otokonoko",
+    "pt": "boy; male child; baby boy",
+    "en": "boy; male child; baby boy"
+  },
+  {
+    "jp": "おとな",
+    "kj": "大人",
+    "r": "otona",
+    "pt": "adult",
+    "en": "adult"
+  },
+  {
+    "jp": "おととい",
+    "kj": "一昨日",
+    "r": "ototoi",
+    "pt": "day before yesterday",
+    "en": "day before yesterday"
+  },
+  {
+    "jp": "おととし",
+    "kj": "一昨年",
+    "r": "ototoshi",
+    "pt": "year before last",
+    "en": "year before last"
+  },
+  {
+    "jp": "おとうさん",
+    "kj": "お父さん",
+    "r": "otousan",
+    "pt": "father; dad",
+    "en": "father; dad"
+  },
+  {
+    "jp": "おとうと",
+    "kj": "弟",
+    "r": "otouto",
+    "pt": "younger brother https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 // N5 Nouns List By: JLPT SENSEI",
+    "en": "younger brother https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 //  N5 Nouns List By: JLPT SENSEI"
+  },
+  {
+    "jp": "パーティー",
+    "kj": null,
+    "r": "paatii",
+    "pt": "party",
+    "en": "party"
+  },
+  {
+    "jp": "パン",
+    "kj": null,
+    "r": "pan",
+    "pt": "bread",
+    "en": "bread"
+  },
+  {
+    "jp": "ページ",
+    "kj": null,
+    "r": "peeji",
+    "pt": "page",
+    "en": "page"
+  },
+  {
+    "jp": "ペン",
+    "kj": null,
+    "r": "pen",
+    "pt": "",
+    "en": ""
+  },
+  {
+    "jp": "ペット",
+    "kj": null,
+    "r": "petto",
+    "pt": "pet",
+    "en": "pet"
+  },
+  {
+    "jp": "ポケット",
+    "kj": null,
+    "r": "poketto",
+    "pt": "pocket",
+    "en": "pocket"
+  },
+  {
+    "jp": "ポスト",
+    "kj": null,
+    "r": "posuto",
+    "pt": "post",
+    "en": "post"
+  },
+  {
+    "jp": "プール",
+    "kj": null,
+    "r": "puuru",
+    "pt": "swimming pool",
+    "en": "swimming pool"
+  },
+  {
+    "jp": "らいげつ",
+    "kj": "来月",
+    "r": "raigetsu",
+    "pt": "next month",
+    "en": "next month"
+  },
+  {
+    "jp": "らいねん",
+    "kj": "来年",
+    "r": "rainen",
+    "pt": "next year",
+    "en": "next year"
+  },
+  {
+    "jp": "らいしゅう",
+    "kj": "来週",
+    "r": "raishuu",
+    "pt": "next week",
+    "en": "next week"
+  },
+  {
+    "jp": "ラジオ",
+    "kj": null,
+    "r": "rajiio",
+    "pt": "radio",
+    "en": "radio"
+  },
+  {
+    "jp": "れい",
+    "kj": "零",
+    "r": "rei",
+    "pt": "zero",
+    "en": "zero"
+  },
+  {
+    "jp": "れいぞうこ",
+    "kj": "冷蔵庫",
+    "r": "reizouko",
+    "pt": "refrigerator",
+    "en": "refrigerator"
+  },
+  {
+    "jp": "レコード",
+    "kj": null,
+    "r": "rekoodo",
+    "pt": "record",
+    "en": "record"
+  },
+  {
+    "jp": "れんしゅう",
+    "kj": "練習",
+    "r": "renshuu",
+    "pt": "practice; practicing",
+    "en": "practice; practicing"
+  },
+  {
+    "jp": "レストラン",
+    "kj": null,
+    "r": "resutoran",
+    "pt": "restaurant",
+    "en": "restaurant"
+  },
+  {
+    "jp": "ろく",
+    "kj": "六",
+    "r": "roku",
+    "pt": "six; 6",
+    "en": "six; 6"
+  },
+  {
+    "jp": "ろうか",
+    "kj": "廊下",
+    "r": "rouka",
+    "pt": "corridor; hallway",
+    "en": "corridor; hallway"
+  },
+  {
+    "jp": "りょこう",
+    "kj": "旅行",
+    "r": "ryokou",
+    "pt": "travel; trip; journey",
+    "en": "travel; trip; journey"
+  },
+  {
+    "jp": "りょうり",
+    "kj": "料理",
+    "r": "ryouri",
+    "pt": "cuisine; food",
+    "en": "cuisine; food"
+  },
+  {
+    "jp": "りょうしん",
+    "kj": "両親",
+    "r": "ryoushin",
+    "pt": "parents; both parents",
+    "en": "parents; both parents"
+  },
+  {
+    "jp": "りゅうがくせい",
+    "kj": "留学生",
+    "r": "ryuugakusei",
+    "pt": "exchange student",
+    "en": "exchange student"
+  },
+  {
+    "jp": "さいふ",
+    "kj": "財布",
+    "r": "saifu",
+    "pt": "purse; wallet",
+    "en": "purse; wallet"
+  },
+  {
+    "jp": "さかな",
+    "kj": "魚",
+    "r": "sakana",
+    "pt": "fish",
+    "en": "fish"
+  },
+  {
+    "jp": "さき",
+    "kj": "先",
+    "r": "saki",
+    "pt": "previous; prior; first; earlier",
+    "en": "previous; prior; first; earlier"
+  },
+  {
+    "jp": "さくぶん",
+    "kj": "作文",
+    "r": "sakubun",
+    "pt": "writing; composition https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 // N5 Nouns List By: JLPT SENSEI",
+    "en": "writing; composition https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 //  N5 Nouns List By: JLPT SENSEI"
+  },
+  {
+    "jp": "さん",
+    "kj": "三",
+    "r": "san",
+    "pt": "three; 3",
+    "en": "three; 3"
+  },
+  {
+    "jp": "さんぽ",
+    "kj": "散歩",
+    "r": "sanpo",
+    "pt": "walk; stroll",
+    "en": "walk; stroll"
+  },
+  {
+    "jp": "さらいねん",
+    "kj": "再来年",
+    "r": "sarainen",
+    "pt": "year after next",
+    "en": "year after next"
+  },
+  {
+    "jp": "さとう",
+    "kj": "砂糖",
+    "r": "satou",
+    "pt": "sugar",
+    "en": "sugar"
+  },
+  {
+    "jp": "せ",
+    "kj": "背",
+    "r": "se",
+    "pt": "height; stature; back; spine",
+    "en": "height; stature; back; spine"
+  },
+  {
+    "jp": "せびろ",
+    "kj": "背広",
+    "r": "sebiro",
+    "pt": "business suit",
+    "en": "business suit"
+  },
+  {
+    "jp": "セーター",
+    "kj": null,
+    "r": "seetaa",
+    "pt": "sweater; jumper",
+    "en": "sweater; jumper"
+  },
+  {
+    "jp": "せいと",
+    "kj": "生徒",
+    "r": "seito",
+    "pt": "pupil; student",
+    "en": "pupil; student"
+  },
+  {
+    "jp": "せっけん",
+    "kj": "石鹼",
+    "r": "sekken",
+    "pt": "soap",
+    "en": "soap"
+  },
+  {
+    "jp": "せん",
+    "kj": "千",
+    "r": "sen",
+    "pt": "1,000; thousand",
+    "en": "1,000; thousand"
+  },
+  {
+    "jp": "せんげつ",
+    "kj": "先月",
+    "r": "sengetsu",
+    "pt": "last month",
+    "en": "last month"
+  },
+  {
+    "jp": "せんせい",
+    "kj": "先生",
+    "r": "sensei",
+    "pt": "teacher; instructor; master",
+    "en": "teacher; instructor; master"
+  },
+  {
+    "jp": "せんしゅう",
+    "kj": "先週",
+    "r": "senshuu",
+    "pt": "last week",
+    "en": "last week"
+  },
+  {
+    "jp": "せんたく",
+    "kj": "洗濯",
+    "r": "sentaku",
+    "pt": "washing; laundry",
+    "en": "washing; laundry"
+  },
+  {
+    "jp": "しゃしん",
+    "kj": "写真",
+    "r": "shashin",
+    "pt": "photograph; photo",
+    "en": "photograph; photo"
+  },
+  {
+    "jp": "シャツ",
+    "kj": null,
+    "r": "shatsu",
+    "pt": "shirt",
+    "en": "shirt"
+  },
+  {
+    "jp": "シャワー",
+    "kj": null,
+    "r": "shawaa",
+    "pt": "shower",
+    "en": "shower"
+  },
+  {
+    "jp": "し",
+    "kj": "四",
+    "r": "shi",
+    "pt": "four; 4",
+    "en": "four; 4"
+  },
+  {
+    "jp": "しち",
+    "kj": "七",
+    "r": "shichi",
+    "pt": "seven; 7",
+    "en": "seven; 7"
+  },
+  {
+    "jp": "しごと",
+    "kj": "仕事",
+    "r": "shigoto",
+    "pt": "work; job; business",
+    "en": "work; job; business"
+  },
+  {
+    "jp": "しんぶん",
+    "kj": "新聞",
+    "r": "shinbun",
+    "pt": "newspaper",
+    "en": "newspaper"
+  },
+  {
+    "jp": "しお",
+    "kj": "塩",
+    "r": "shio",
+    "pt": "salt",
+    "en": "salt"
+  },
+  {
+    "jp": "しろ",
+    "kj": "白",
+    "r": "shiro",
+    "pt": "white; innocence",
+    "en": "white; innocence"
+  },
+  {
+    "jp": "した",
+    "kj": "下",
+    "r": "shita",
+    "pt": "below; down; under",
+    "en": "below; down; under"
+  },
+  {
+    "jp": "しつもん",
+    "kj": "質問",
+    "r": "shitsumon",
+    "pt": "question; inquiry",
+    "en": "question; inquiry"
+  },
+  {
+    "jp": "しょくどう",
+    "kj": "食堂",
+    "r": "shokudou",
+    "pt": "cafeteria; dining room",
+    "en": "cafeteria; dining room"
+  },
+  {
+    "jp": "しょうゆ",
+    "kj": "醬油",
+    "r": "shouyu",
+    "pt": "soy sauce https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 // N5 Nouns List By: JLPT SENSEI",
+    "en": "soy sauce https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 //  N5 Nouns List By: JLPT SENSEI"
+  },
+  {
+    "jp": "しゅくだい",
+    "kj": "宿題",
+    "r": "shukudai",
+    "pt": "homework; assignment",
+    "en": "homework; assignment"
+  },
+  {
+    "jp": "そば",
+    "kj": null,
+    "r": "soba",
+    "pt": "near; beside",
+    "en": "near; beside"
+  },
+  {
+    "jp": "そら",
+    "kj": "空",
+    "r": "sora",
+    "pt": "sky; the air",
+    "en": "sky; the air"
+  },
+  {
+    "jp": "そと",
+    "kj": "外",
+    "r": "soto",
+    "pt": "outside; exterior;",
+    "en": "outside; exterior;"
+  },
+  {
+    "jp": "そうじ",
+    "kj": "掃除",
+    "r": "souji",
+    "pt": "to clean, to sweep",
+    "en": "to clean, to sweep"
+  },
+  {
+    "jp": "すいようび",
+    "kj": "水曜日",
+    "r": "suiyoubi",
+    "pt": "Wednesday",
+    "en": "Wednesday"
+  },
+  {
+    "jp": "スカート",
+    "kj": null,
+    "r": "sukaato",
+    "pt": "skirt",
+    "en": "skirt"
+  },
+  {
+    "jp": "すき",
+    "kj": "好き",
+    "r": "suki",
+    "pt": "like",
+    "en": "like"
+  },
+  {
+    "jp": "すこし",
+    "kj": "少し",
+    "r": "sukoshi",
+    "pt": "a little (bit); small quantity",
+    "en": "a little (bit); small quantity"
+  },
+  {
+    "jp": "スポーツ",
+    "kj": null,
+    "r": "supootsu",
+    "pt": "sport; sports",
+    "en": "sport; sports"
+  },
+  {
+    "jp": "スプーン",
+    "kj": null,
+    "r": "supuun",
+    "pt": "spoon",
+    "en": "spoon"
+  },
+  {
+    "jp": "スリッパ",
+    "kj": null,
+    "r": "surippa",
+    "pt": "slipper; slippers",
+    "en": "slipper; slippers"
+  },
+  {
+    "jp": "ストーブ",
+    "kj": null,
+    "r": "sutoobu",
+    "pt": "heater; stove",
+    "en": "heater; stove"
+  },
+  {
+    "jp": "たばこ",
+    "kj": null,
+    "r": "tabako",
+    "pt": "tobacco; cigarette",
+    "en": "tobacco; cigarette"
+  },
+  {
+    "jp": "たいへん",
+    "kj": "大変",
+    "r": "taihen",
+    "pt": "very; greatly; difficult",
+    "en": "very; greatly; difficult"
+  },
+  {
+    "jp": "たいせつ",
+    "kj": "大切",
+    "r": "taisetsu",
+    "pt": "important; indispensable",
+    "en": "important; indispensable"
+  },
+  {
+    "jp": "たいしかん",
+    "kj": "大使館",
+    "r": "taishikan",
+    "pt": "embassy",
+    "en": "embassy"
+  },
+  {
+    "jp": "たくさん",
+    "kj": "沢山",
+    "r": "takusan",
+    "pt": "many",
+    "en": "many"
+  },
+  {
+    "jp": "タクシー",
+    "kj": null,
+    "r": "takushii",
+    "pt": "taxi",
+    "en": "taxi"
+  },
+  {
+    "jp": "たまご",
+    "kj": "卵",
+    "r": "tamago",
+    "pt": "eggs; egg",
+    "en": "eggs; egg"
+  },
+  {
+    "jp": "たんじょうび",
+    "kj": "誕生日",
+    "r": "tanjoubi",
+    "pt": "birthday",
+    "en": "birthday"
+  },
+  {
+    "jp": "たて",
+    "kj": "縦",
+    "r": "tate",
+    "pt": "length; height",
+    "en": "length; height"
+  },
+  {
+    "jp": "たてもの",
+    "kj": "建物",
+    "r": "tatemono",
+    "pt": "building",
+    "en": "building"
+  },
+  {
+    "jp": "て",
+    "kj": "手",
+    "r": "te",
+    "pt": "hand; arm",
+    "en": "hand; arm"
+  },
+  {
+    "jp": "テーブル",
+    "kj": null,
+    "r": "teeburu",
+    "pt": "table",
+    "en": "table"
+  },
+  {
+    "jp": "テープ",
+    "kj": null,
+    "r": "teepu",
+    "pt": "tape",
+    "en": "tape"
+  },
+  {
+    "jp": "テープレコーダー",
+    "kj": "名詞リスト",
+    "r": "teepu rekoodaa",
+    "pt": "tape recorder https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 // N5 Nouns List By: JLPT SENSEI",
+    "en": "tape recorder https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 //  N5 Nouns List By: JLPT SENSEI"
+  },
+  {
+    "jp": "てがみ",
+    "kj": "手紙",
+    "r": "tegami",
+    "pt": "Letter (message)",
+    "en": "Letter (message)"
+  },
+  {
+    "jp": "てんき",
+    "kj": "天気",
+    "r": "tenki",
+    "pt": "weather; the elements",
+    "en": "weather; the elements"
+  },
+  {
+    "jp": "テレビ",
+    "kj": null,
+    "r": "terebi",
+    "pt": "television; TV",
+    "en": "television; TV"
+  },
+  {
+    "jp": "テスト",
+    "kj": null,
+    "r": "tesuto",
+    "pt": "examination; quiz; test",
+    "en": "examination; quiz; test"
+  },
+  {
+    "jp": "と",
+    "kj": "戸",
+    "r": "to",
+    "pt": "Japanese style door",
+    "en": "Japanese style door"
+  },
+  {
+    "jp": "トイレ",
+    "kj": null,
+    "r": "toire",
+    "pt": "toilet",
+    "en": "toilet"
+  },
+  {
+    "jp": "とけい",
+    "kj": "時計",
+    "r": "tokei",
+    "pt": "watch; clock; timepiece",
+    "en": "watch; clock; timepiece"
+  },
+  {
+    "jp": "とき",
+    "kj": "時",
+    "r": "toki",
+    "pt": "time; moment",
+    "en": "time; moment"
+  },
+  {
+    "jp": "ときどき",
+    "kj": "時々",
+    "r": "tokidoki",
+    "pt": "sometimes; at times",
+    "en": "sometimes; at times"
+  },
+  {
+    "jp": "ところ",
+    "kj": "所",
+    "r": "tokoro",
+    "pt": "place",
+    "en": "place"
+  },
+  {
+    "jp": "ともだち",
+    "kj": "友達",
+    "r": "tomodachi",
+    "pt": "friend; companion",
+    "en": "friend; companion"
+  },
+  {
+    "jp": "となり",
+    "kj": "隣",
+    "r": "tonari",
+    "pt": "next door to",
+    "en": "next door to"
+  },
+  {
+    "jp": "とおか",
+    "kj": "十日",
+    "r": "tooka",
+    "pt": "tenth day of the month",
+    "en": "tenth day of the month"
+  },
+  {
+    "jp": "とり",
+    "kj": "鳥",
+    "r": "tori",
+    "pt": "bird",
+    "en": "bird"
+  },
+  {
+    "jp": "とりにく",
+    "kj": "鶏肉",
+    "r": "toriniku",
+    "pt": "chicken meat",
+    "en": "chicken meat"
+  },
+  {
+    "jp": "とし",
+    "kj": "年",
+    "r": "toshi",
+    "pt": "year; age",
+    "en": "year; age"
+  },
+  {
+    "jp": "としょかん",
+    "kj": "図書館",
+    "r": "toshokan",
+    "pt": "library",
+    "en": "library"
+  },
+  {
+    "jp": "つぎ",
+    "kj": "次",
+    "r": "tsugi",
+    "pt": "next",
+    "en": "next"
+  },
+  {
+    "jp": "ついたち",
+    "kj": "一日",
+    "r": "tsuitachi",
+    "pt": "first day of the month",
+    "en": "first day of the month"
+  },
+  {
+    "jp": "つくえ",
+    "kj": "机",
+    "r": "tsukue",
+    "pt": "desk",
+    "en": "desk"
+  },
+  {
+    "jp": "うえ",
+    "kj": "上",
+    "r": "ue",
+    "pt": "above; up; over; top",
+    "en": "above; up; over; top"
+  },
+  {
+    "jp": "うみ",
+    "kj": "海",
+    "r": "umi",
+    "pt": "sea",
+    "en": "sea"
+  },
+  {
+    "jp": "うしろ",
+    "kj": "後ろ",
+    "r": "ushiro",
+    "pt": "back; behind; rear",
+    "en": "back; behind; rear"
+  },
+  {
+    "jp": "うた",
+    "kj": "歌",
+    "r": "uta",
+    "pt": "song",
+    "en": "song"
+  },
+  {
+    "jp": "うわぎ",
+    "kj": "上着",
+    "r": "uwagi",
+    "pt": "coat; jacket",
+    "en": "coat; jacket"
+  },
+  {
+    "jp": "ワイシャツ",
+    "kj": null,
+    "r": "wai shatsu",
+    "pt": "shirt",
+    "en": "shirt"
+  },
+  {
+    "jp": "やま",
+    "kj": "山",
+    "r": "yama",
+    "pt": "mountain; hill https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 // N5 Nouns List By: JLPT SENSEI",
+    "en": "mountain; hill https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/ N5 //  N5 Nouns List By: JLPT SENSEI"
+  },
+  {
+    "jp": "やおや",
+    "kj": "八百屋",
+    "r": "yaoya",
+    "pt": "greengrocer",
+    "en": "greengrocer"
+  },
+  {
+    "jp": "やさい",
+    "kj": "野菜",
+    "r": "yasai",
+    "pt": "vegetable",
+    "en": "vegetable"
+  },
+  {
+    "jp": "やすみ",
+    "kj": "休み",
+    "r": "yasumi",
+    "pt": "rest; vacation; holiday",
+    "en": "rest; vacation; holiday"
+  },
+  {
+    "jp": "やっつ",
+    "kj": "八つ",
+    "r": "yattsu",
+    "pt": "eight: 8",
+    "en": "eight: 8"
+  },
+  {
+    "jp": "よっか",
+    "kj": "四日",
+    "r": "yokka",
+    "pt": "fourth day of the month",
+    "en": "fourth day of the month"
+  },
+  {
+    "jp": "よこ",
+    "kj": "横",
+    "r": "yoko",
+    "pt": "beside,side,width",
+    "en": "beside,side,width"
+  },
+  {
+    "jp": "よる",
+    "kj": "夜",
+    "r": "yoru",
+    "pt": "evening; night",
+    "en": "evening; night"
+  },
+  {
+    "jp": "よつ",
+    "kj": "四つ",
+    "r": "yotsu",
+    "pt": "four; 4",
+    "en": "four; 4"
+  },
+  {
+    "jp": "ようふく",
+    "kj": "洋服",
+    "r": "youfuku",
+    "pt": "western clothes",
+    "en": "western clothes"
+  },
+  {
+    "jp": "ようか",
+    "kj": "八日",
+    "r": "youka",
+    "pt": "eighth day of the month",
+    "en": "eighth day of the month"
+  },
+  {
+    "jp": "ゆき",
+    "kj": "雪",
+    "r": "yuki",
+    "pt": "snow",
+    "en": "snow"
+  },
+  {
+    "jp": "ゆうべ",
+    "kj": "昨夜",
+    "r": "yuube",
+    "pt": "last night",
+    "en": "last night"
+  },
+  {
+    "jp": "ゆうびんきょく",
+    "kj": "郵便局",
+    "r": "yuubinkyoku",
+    "pt": "post office",
+    "en": "post office"
+  },
+  {
+    "jp": "ゆうがた",
+    "kj": "夕方",
+    "r": "yuugata",
+    "pt": "evening; dusk",
+    "en": "evening; dusk"
+  },
+  {
+    "jp": "ゆうはん",
+    "kj": "夕飯",
+    "r": "yuuhan",
+    "pt": "evening meal",
+    "en": "evening meal"
+  },
+  {
+    "jp": "ゆうめい",
+    "kj": "有名",
+    "r": "yuumei",
+    "pt": "famous",
+    "en": "famous"
+  },
+  {
+    "jp": "ざっし",
+    "kj": "雑誌",
+    "r": "zasshi",
+    "pt": "magazine",
+    "en": "magazine"
+  },
+  {
+    "jp": "ぜんぶ",
+    "kj": "全部",
+    "r": "zenbu",
+    "pt": "all",
+    "en": "all"
+  },
+  {
+    "jp": "ゼロ",
+    "kj": null,
+    "r": "zero",
+    "pt": "",
+    "en": ""
+  },
+  {
+    "jp": "ズボン",
+    "kj": null,
+    "r": "zubon",
+    "pt": "trousers; pants https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/",
+    "en": "trousers; pants https://jlptsensei.com/jlpt-n5-nouns-vocabulary-list/"
+  }
+]

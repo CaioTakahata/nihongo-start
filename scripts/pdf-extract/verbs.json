@@ -1,0 +1,638 @@
+[
+  {
+    "r": "abiru",
+    "m": "shower",
+    "masu": "あびます",
+    "dict": "浴びる"
+  },
+  {
+    "r": "ageru",
+    "m": "to raise; to elevate",
+    "masu": "あげます",
+    "dict": "上げる"
+  },
+  {
+    "r": "akeru",
+    "m": "to open",
+    "masu": null,
+    "dict": "開ける"
+  },
+  {
+    "r": "aku",
+    "m": "to open",
+    "masu": "あきます",
+    "dict": "開く"
+  },
+  {
+    "r": "arau",
+    "m": "to wash",
+    "masu": "あらいます",
+    "dict": "洗う"
+  },
+  {
+    "r": "aru",
+    "m": "",
+    "masu": "あります",
+    "dict": "ある"
+  },
+  {
+    "r": "aruku",
+    "m": "to walk",
+    "masu": "あるきます",
+    "dict": "歩く"
+  },
+  {
+    "r": "asobu",
+    "m": "to play",
+    "masu": "あそびます",
+    "dict": "遊ぶ"
+  },
+  {
+    "r": "au",
+    "m": "to meet",
+    "masu": "あいます",
+    "dict": "会う"
+  },
+  {
+    "r": "chigau",
+    "m": "to differ",
+    "masu": "ちがいます",
+    "dict": "違う"
+  },
+  {
+    "r": "dasu",
+    "m": "to take out; to get out;",
+    "masu": "だします",
+    "dict": "出す"
+  },
+  {
+    "r": "dekakeru",
+    "m": "to go out; to leave; to depart",
+    "masu": "でかけます",
+    "dict": "出かける"
+  },
+  {
+    "r": "deru",
+    "m": "to leave; to exit Present Positive Dictionary Form Meaning Present Positive form Present Negative form Past Positive form",
+    "masu": "でます",
+    "dict": "出る"
+  },
+  {
+    "r": "fuku",
+    "m": "to blow",
+    "masu": "ふきます",
+    "dict": "吹く"
+  },
+  {
+    "r": "furu",
+    "m": "to fall",
+    "masu": "ふります",
+    "dict": "降る"
+  },
+  {
+    "r": "hairu",
+    "m": "to enter; to go into",
+    "masu": "はいります",
+    "dict": "入る"
+  },
+  {
+    "r": "hajimaru",
+    "m": "to begin",
+    "masu": "はじまります",
+    "dict": "始まる"
+  },
+  {
+    "r": "haku",
+    "m": "trousers",
+    "masu": "はきます",
+    "dict": "履く"
+  },
+  {
+    "r": "hanasu",
+    "m": "to speak; to talk",
+    "masu": "はなします",
+    "dict": "話す"
+  },
+  {
+    "r": "hareru",
+    "m": "to be sunny",
+    "masu": "はれます",
+    "dict": "晴れる"
+  },
+  {
+    "r": "haru",
+    "m": "to stick; to paste",
+    "masu": "はります",
+    "dict": "貼る"
+  },
+  {
+    "r": "hashiru",
+    "m": "to run",
+    "masu": "はしります",
+    "dict": "走る"
+  },
+  {
+    "r": "hataraku",
+    "m": "to work",
+    "masu": "はたらきます",
+    "dict": "働く"
+  },
+  {
+    "r": "hiku",
+    "m": "to pull",
+    "masu": "ひきます",
+    "dict": "引く"
+  },
+  {
+    "r": "hiku",
+    "m": "to play",
+    "masu": "ひきます",
+    "dict": "弾く"
+  },
+  {
+    "r": "iku",
+    "m": "to go; to move",
+    "masu": "いきます",
+    "dict": "行く"
+  },
+  {
+    "r": "ireru",
+    "m": "to put in; to let in",
+    "masu": "いれます",
+    "dict": "入れる"
+  },
+  {
+    "r": "iru",
+    "m": "",
+    "masu": "います",
+    "dict": "居る"
+  },
+  {
+    "r": "iru",
+    "m": "to be needed Present Positive Dictionary Form Meaning Present Positive form Present Negative form Past Positive form",
+    "masu": "いります",
+    "dict": "要る"
+  },
+  {
+    "r": "iu",
+    "m": "to say; to call",
+    "masu": "いいます",
+    "dict": "言う"
+  },
+  {
+    "r": "kaeru",
+    "m": "to go back",
+    "masu": "かえります",
+    "dict": "帰る"
+  },
+  {
+    "r": "kaesu",
+    "m": "to return something",
+    "masu": "かえします",
+    "dict": "返す"
+  },
+  {
+    "r": "kakaru",
+    "m": "",
+    "masu": "かかります",
+    "dict": "掛かる"
+  },
+  {
+    "r": "kakeru",
+    "m": "to hang up; to",
+    "masu": "かけます",
+    "dict": "掛ける"
+  },
+  {
+    "r": "kaku",
+    "m": "to write",
+    "masu": "かきます",
+    "dict": "書く"
+  },
+  {
+    "r": "kariru",
+    "m": "to borrow",
+    "masu": "かります",
+    "dict": "借りる"
+  },
+  {
+    "r": "kasu",
+    "m": "to lend; to loan",
+    "masu": "かします",
+    "dict": "貸す"
+  },
+  {
+    "r": "kau",
+    "m": "to buy; to purchase",
+    "masu": "かいます",
+    "dict": "買う"
+  },
+  {
+    "r": "kesu",
+    "m": "off power",
+    "masu": "けします",
+    "dict": "消す"
+  },
+  {
+    "r": "kieru",
+    "m": "to disappear",
+    "masu": "きえます",
+    "dict": "消える"
+  },
+  {
+    "r": "kiku",
+    "m": "to hear; to listen; to ask",
+    "masu": "ききます",
+    "dict": "聞く"
+  },
+  {
+    "r": "kiru",
+    "m": "to cut",
+    "masu": "きります",
+    "dict": "切る"
+  },
+  {
+    "r": "kiru",
+    "m": "to wear Present Positive Dictionary Form Meaning Present Positive form Present Negative form Past Positive form",
+    "masu": "きます",
+    "dict": "着る"
+  },
+  {
+    "r": "komaru",
+    "m": "to be troubled",
+    "masu": "こまります",
+    "dict": "困る"
+  },
+  {
+    "r": "kotaeru",
+    "m": "to answer",
+    "masu": "こたえます",
+    "dict": "答える"
+  },
+  {
+    "r": "kumoru",
+    "m": "to become cloudy",
+    "masu": "くもります",
+    "dict": "曇る"
+  },
+  {
+    "r": "kuru",
+    "m": "to come",
+    "masu": "きます",
+    "dict": "来る"
+  },
+  {
+    "r": "magaru",
+    "m": "",
+    "masu": "まがります",
+    "dict": "曲がる"
+  },
+  {
+    "r": "matsu",
+    "m": "to wait",
+    "masu": "まちます",
+    "dict": "待つ"
+  },
+  {
+    "r": "migaku",
+    "m": "to polish; to",
+    "masu": "みがきます",
+    "dict": "磨く"
+  },
+  {
+    "r": "miru",
+    "m": "to see; to look",
+    "masu": "みます",
+    "dict": "見る"
+  },
+  {
+    "r": "miseru",
+    "m": "to show; to display",
+    "masu": "みせます",
+    "dict": "見せる"
+  },
+  {
+    "r": "motsu",
+    "m": "to hold",
+    "masu": "もちます",
+    "dict": "持つ"
+  },
+  {
+    "r": "naku",
+    "m": "animal noise. to chirp",
+    "masu": "なきます",
+    "dict": "鳴く"
+  },
+  {
+    "r": "nakusu",
+    "m": "to lose",
+    "masu": "なくします",
+    "dict": "無くす"
+  },
+  {
+    "r": "naraberu",
+    "m": "up",
+    "masu": "ならべます",
+    "dict": "並べる"
+  },
+  {
+    "r": "narabu",
+    "m": "to line up",
+    "masu": "ならびます",
+    "dict": "並ぶ"
+  },
+  {
+    "r": "narau",
+    "m": "to be taught; to learn Present Positive Dictionary Form Meaning Present Positive form Present Negative form Past Positive form",
+    "masu": "ならいます",
+    "dict": "習う"
+  },
+  {
+    "r": "neru",
+    "m": "to sleep",
+    "masu": "ねます",
+    "dict": "寝る"
+  },
+  {
+    "r": "noboru",
+    "m": "to climb",
+    "masu": "のぼります",
+    "dict": "登る"
+  },
+  {
+    "r": "nomu",
+    "m": "to drink",
+    "masu": "のみます",
+    "dict": "飲む"
+  },
+  {
+    "r": "noru",
+    "m": "",
+    "masu": "のります",
+    "dict": "乗る"
+  },
+  {
+    "r": "nugu",
+    "m": "to take off clothes",
+    "masu": "ぬぎます",
+    "dict": "脱ぐ"
+  },
+  {
+    "r": "oboeru",
+    "m": "to remember",
+    "masu": "おぼえます",
+    "dict": "覚える"
+  },
+  {
+    "r": "okiru",
+    "m": "to get up; to wake up",
+    "masu": "おきます",
+    "dict": "起きる"
+  },
+  {
+    "r": "oku",
+    "m": "to put; to place",
+    "masu": "おきます",
+    "dict": "置く"
+  },
+  {
+    "r": "oriru",
+    "m": "to get off",
+    "masu": "おります",
+    "dict": "降りる"
+  },
+  {
+    "r": "oshieru",
+    "m": "to teach",
+    "masu": "おしえます",
+    "dict": "教える"
+  },
+  {
+    "r": "osu",
+    "m": "to push; to press",
+    "masu": "おします",
+    "dict": "押す"
+  },
+  {
+    "r": "owaru",
+    "m": "to finish; to end",
+    "masu": "おわります",
+    "dict": "終る"
+  },
+  {
+    "r": "oyogu",
+    "m": "to swim",
+    "masu": "およぎます",
+    "dict": "泳ぐ"
+  },
+  {
+    "r": "form",
+    "m": "Present Negative form Past Positive form",
+    "masu": "りょうりをします",
+    "dict": "料理をする"
+  },
+  {
+    "r": "saku",
+    "m": "to bloom",
+    "masu": "さきます",
+    "dict": "咲く"
+  },
+  {
+    "r": "sasu",
+    "m": "to stretch out umbrella",
+    "masu": "さします",
+    "dict": "差す"
+  },
+  {
+    "r": "shimaru",
+    "m": "closed",
+    "masu": "しまります",
+    "dict": "閉まる"
+  },
+  {
+    "r": "shimeru",
+    "m": "to tie; to fasten; to tighten",
+    "masu": "しめます",
+    "dict": "締める"
+  },
+  {
+    "r": "shimeru",
+    "m": "to close; to shut",
+    "masu": "しめます",
+    "dict": "閉める"
+  },
+  {
+    "r": "shinu",
+    "m": "to die",
+    "masu": "しにます",
+    "dict": "死ぬ"
+  },
+  {
+    "r": "shiru",
+    "m": "to know",
+    "masu": "しります",
+    "dict": "知る"
+  },
+  {
+    "r": "sumu",
+    "m": "to live in",
+    "masu": "すみます",
+    "dict": "住む"
+  },
+  {
+    "r": "suu",
+    "m": "",
+    "masu": "すいます",
+    "dict": "吸う"
+  },
+  {
+    "r": "suwaru",
+    "m": "to sit",
+    "masu": "すわります",
+    "dict": "座る"
+  },
+  {
+    "r": "taberu",
+    "m": "to eat Present Positive Dictionary Form Meaning Present Positive form Present Negative form Past Positive form",
+    "masu": "たべます",
+    "dict": "食べる"
+  },
+  {
+    "r": "tanomu",
+    "m": "to ask",
+    "masu": "たのみます",
+    "dict": "頼む"
+  },
+  {
+    "r": "tatsu",
+    "m": "to stand",
+    "masu": "たちます",
+    "dict": "立つ"
+  },
+  {
+    "r": "tobu",
+    "m": "to fly; to hop",
+    "masu": "とびます",
+    "dict": "飛ぶ"
+  },
+  {
+    "r": "tomaru",
+    "m": "to stop",
+    "masu": "とまります",
+    "dict": "止まる"
+  },
+  {
+    "r": "toru",
+    "m": "to take a photo or record a film",
+    "masu": "とります",
+    "dict": "撮る"
+  },
+  {
+    "r": "toru",
+    "m": "to take",
+    "masu": "とります",
+    "dict": "取る"
+  },
+  {
+    "r": "tsukareru",
+    "m": "to get tired",
+    "masu": "つかれます",
+    "dict": "疲れる"
+  },
+  {
+    "r": "tsukau",
+    "m": "to use",
+    "masu": "つかいます",
+    "dict": "使う"
+  },
+  {
+    "r": "tsukeru",
+    "m": "to turn on",
+    "masu": "つけます",
+    "dict": "付ける"
+  },
+  {
+    "r": "tsuku",
+    "m": "to arrive at",
+    "masu": "つきます",
+    "dict": "着く"
+  },
+  {
+    "r": "tsukuru",
+    "m": "to make",
+    "masu": "つくります",
+    "dict": "作る"
+  },
+  {
+    "r": "tsutomeru",
+    "m": "to work for someone",
+    "masu": "つとめます",
+    "dict": "勤める"
+  },
+  {
+    "r": "umareru",
+    "m": "to be born",
+    "masu": "うまれます",
+    "dict": "生まれる"
+  },
+  {
+    "r": "uru",
+    "m": "to sell",
+    "masu": "うります",
+    "dict": "売る"
+  },
+  {
+    "r": "utau",
+    "m": "to sing Present Positive Dictionary Form Meaning Present Positive form Present Negative form Past Positive form",
+    "masu": "うたいます",
+    "dict": "歌う"
+  },
+  {
+    "r": "wakaru",
+    "m": "to understand",
+    "masu": "わかります",
+    "dict": "分かる"
+  },
+  {
+    "r": "wasureru",
+    "m": "to forget",
+    "masu": "わすれます",
+    "dict": "忘れる"
+  },
+  {
+    "r": "wataru",
+    "m": "to go across",
+    "masu": "わたります",
+    "dict": "渡る"
+  },
+  {
+    "r": "watasu",
+    "m": "to hand over",
+    "masu": "わたします",
+    "dict": "渡す"
+  },
+  {
+    "r": "yaru",
+    "m": "to do",
+    "masu": "やります",
+    "dict": "やる"
+  },
+  {
+    "r": "yasumu",
+    "m": "to be absent; to rest",
+    "masu": "やすみます",
+    "dict": "休む"
+  },
+  {
+    "r": "yobu",
+    "m": "to call out",
+    "masu": "よびます",
+    "dict": "呼ぶ"
+  },
+  {
+    "r": "yomu",
+    "m": "to read",
+    "masu": "よみます",
+    "dict": "読む"
+  }
+]
